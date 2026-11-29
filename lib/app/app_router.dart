@@ -48,13 +48,13 @@ import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_02_request_f
 import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_03_request_confirmation_screen.dart';
 import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_04_my_requests_screen.dart';
 import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_05_request_detail_screen.dart';
-import 'package:fp_tekber_kel5/features/job_referral/screens/job_01_referral_list_screen.dart';
-import 'package:fp_tekber_kel5/features/job_referral/screens/job_02_job_detail_screen.dart';
-import 'package:fp_tekber_kel5/features/job_referral/screens/job_03_referral_request_form_screen.dart';
+import 'package:fp_tekber_kel5/features/job_referral/screens/job_01_referrals_screen.dart';
+import 'package:fp_tekber_kel5/features/job_referral/screens/job_02_detail_screen.dart';
+import 'package:fp_tekber_kel5/features/job_referral/screens/job_03_referral_form_screen.dart';
 import 'package:fp_tekber_kel5/features/job_referral/screens/job_04_referral_confirmation_screen.dart';
-import 'package:fp_tekber_kel5/features/job_referral/screens/job_05_my_requests_screen.dart';
+import 'package:fp_tekber_kel5/features/job_referral/screens/job_05_submissions_screen.dart';
 import 'package:fp_tekber_kel5/features/job_referral/screens/job_06_referral_status_screen.dart';
-import 'package:fp_tekber_kel5/features/job_referral/screens/job_07_create_job_screen.dart';
+import 'package:fp_tekber_kel5/features/job_referral/screens/job_07_add_referral_screen.dart';
 import 'package:fp_tekber_kel5/features/ikasi_activities/screens/ikasi_01_activity_list_screen.dart';
 import 'package:fp_tekber_kel5/features/ikasi_activities/screens/ikasi_02_activity_detail_screen.dart';
 import 'package:fp_tekber_kel5/features/ikasi_activities/screens/ikasi_03_create_activity_screen.dart';
@@ -114,13 +114,13 @@ class AppRouter {
     '/mentoring/men_03': (_) => const Mentoring03RequestConfirmationScreen(),
     '/mentoring/men_04': (_) => const Mentoring04MyRequestsScreen(),
     '/mentoring/men_05': (_) => const Mentoring05RequestDetailScreen(),
-    '/job_referral/job_01': (_) => const Job01ReferralListScreen(),
-    '/job_referral/job_02': (_) => const Job02JobDetailScreen(),
-    '/job_referral/job_03': (_) => const Job03ReferralRequestFormScreen(),
-    '/job_referral/job_04': (_) => const Job04ReferralConfirmationScreen(),
-    '/job_referral/job_05': (_) => const Job05MyRequestsScreen(),
-    '/job_referral/job_06': (_) => const Job06ReferralStatusScreen(),
-    '/job_referral/job_07': (_) => const Job07CreateJobScreen(),
+    '/job_referral/job_01': (_) => const JobReferralsScreen(),
+    '/job_referral/job_02': (_) => const JobDetailScreen(),
+    '/job_referral/job_03': (_) => const ReferralFormScreen(),
+    '/job_referral/job_04': (_) => const ReferralConfirmationScreen(),
+    '/job_referral/job_05': (_) => const ReferralSubmissionsScreen(),
+    '/job_referral/job_06': (_) => const ReferralStatusScreen(),
+    '/job_referral/job_07': (_) => const AddJobReferralScreen(),
     '/ikasi_activities/iks_01': (_) => const Ikasi01ActivityListScreen(),
     '/ikasi_activities/iks_02': (_) => const Ikasi02ActivityDetailScreen(),
     '/ikasi_activities/iks_03': (_) => const Ikasi03CreateActivityScreen(),
