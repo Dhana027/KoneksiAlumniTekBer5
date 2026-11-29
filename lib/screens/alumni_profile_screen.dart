@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../models/alumni_personal_info.dart';
-import '../theme/app_colors.dart';
-import '../widgets/info_notice_box.dart';
-import '../widgets/koneksi_app_bar.dart';
-import '../widgets/profile_info_row.dart';
-import '../widgets/sub_page_header.dart';
+import '../core/theme/app_colors.dart';
+import '../core/widgets/info_notice_box.dart';
+import '../core/widgets/koneksi_app_bar.dart';
+import '../core/widgets/profile_info_row.dart';
+import '../core/widgets/sub_page_header.dart';
 
 class AlumniProfileScreen extends StatelessWidget {
   final AlumniPersonalInfo info;
