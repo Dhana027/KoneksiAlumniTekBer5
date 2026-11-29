@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'screens/direktori_alumni_screen.dart';
+import 'direktori_alumni_screen.dart';
 
 const Color primaryTeal = Color(0xFF087D95);
 const Color darkTeal = Color(0xFF075766);
@@ -390,7 +389,7 @@ class LandingPage extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.09),
+              color: color.withValues(alpha: 0.09),
               borderRadius: BorderRadius.circular(9),
             ),
             child: Icon(

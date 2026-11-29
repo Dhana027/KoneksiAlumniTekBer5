@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../models/alumni.dart';
+import 'alumni.dart';
 
 const _utama = Color(0xFF087D95);
 const _teks = Color(0xFF1E293B);
