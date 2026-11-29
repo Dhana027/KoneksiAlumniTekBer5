@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/alumni_account_summary.dart';
 import '../models/alumni_personal_info.dart';
-import '../theme/app_colors.dart';
-import '../widgets/account_menu_tile.dart';
-import '../widgets/koneksi_app_bar.dart';
+import '../core/theme/app_colors.dart';
+import '../core/widgets/account_menu_tile.dart';
+import '../core/widgets/koneksi_app_bar.dart';
 import 'alumni_profile_screen.dart';
 
 class AlumniAccountScreen extends StatelessWidget {
