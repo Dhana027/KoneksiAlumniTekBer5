@@ -38,11 +38,11 @@ import 'package:fp_tekber_kel5/features/directory/screens/directory_09_filtered_
 import 'package:fp_tekber_kel5/features/directory/screens/directory_10_alumni_profile_screen.dart';
 import 'package:fp_tekber_kel5/features/directory/screens/directory_11_no_alumni_found_screen.dart';
 import 'package:fp_tekber_kel5/features/directory/screens/directory_12_load_error_screen.dart';
+import 'package:fp_tekber_kel5/features/portfolio/models/portfolio.dart';
 import 'package:fp_tekber_kel5/features/portfolio/screens/portfolio_01_list_screen.dart';
 import 'package:fp_tekber_kel5/features/portfolio/screens/portfolio_02_detail_screen.dart';
 import 'package:fp_tekber_kel5/features/portfolio/screens/portfolio_03_create_screen.dart';
 import 'package:fp_tekber_kel5/features/portfolio/screens/portfolio_04_edit_screen.dart';
-import 'package:fp_tekber_kel5/features/portfolio/screens/portfolio_05_delete_confirmation.dart';
 import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_01_hub_screen.dart';
 import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_02_request_form_screen.dart';
 import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_03_request_confirmation_screen.dart';
@@ -104,11 +104,14 @@ class AppRouter {
     '/directory/dir_10': (_) => const Directory10AlumniProfileScreen(),
     '/directory/dir_11': (_) => const Directory11NoAlumniFoundScreen(),
     '/directory/dir_12': (_) => const Directory12LoadErrorScreen(),
-    '/portfolio/prt_01': (_) => const Portfolio01ListScreen(),
-    '/portfolio/prt_02': (_) => const Portfolio02DetailScreen(),
-    '/portfolio/prt_03': (_) => const Portfolio03CreateScreen(),
-    '/portfolio/prt_04': (_) => const Portfolio04EditScreen(),
-    '/portfolio/prt_05': (_) => const Portfolio05DeleteConfirmation(),
+    '/portfolio/prt_01': (_) => const PortfolioListScreen(),
+    '/portfolio/prt_02': (context) => PortfolioDetailScreen(
+          portfolio: ModalRoute.of(context)!.settings.arguments! as Portfolio,
+        ),
+    '/portfolio/prt_03': (_) => const PortfolioCreateScreen(),
+    '/portfolio/prt_04': (context) => PortfolioEditScreen(
+          portfolio: ModalRoute.of(context)!.settings.arguments! as Portfolio,
+        ),
     '/mentoring/men_01': (_) => const Mentoring01HubScreen(),
     '/mentoring/men_02': (_) => const Mentoring02RequestFormScreen(),
     '/mentoring/men_03': (_) => const Mentoring03RequestConfirmationScreen(),
