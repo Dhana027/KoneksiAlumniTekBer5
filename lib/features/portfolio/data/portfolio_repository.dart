@@ -31,7 +31,7 @@ class PortfolioRepository {
   final SupabaseClient _client;
 
   PortfolioRepository({SupabaseClient? client})
-      : _client = client ?? Supabase.instance.client;
+    : _client = client ?? Supabase.instance.client;
 
   /// Mengambil portofolio milik pengguna yang sedang login, terbaru dulu.
   /// Akses dibatasi RLS di database, filter user_id hanya untuk memastikan
@@ -145,10 +145,11 @@ class PortfolioRepository {
         final image = images[index];
         final position = index + 1;
         final stamp = DateTime.now().millisecondsSinceEpoch;
-        final path =
-            '$userId/$createdId/${position}_$stamp.${image.extension}';
+        final path = '$userId/$createdId/${position}_$stamp.${image.extension}';
 
-        await _client.storage.from(_storageBucket).uploadBinary(
+        await _client.storage
+            .from(_storageBucket)
+            .uploadBinary(
               path,
               image.bytes,
               fileOptions: FileOptions(
@@ -246,8 +247,8 @@ class PortfolioRepository {
   /// Menghapus satu portofolio milik pengguna yang sedang login.
   ///
   /// Baris `portfolio_files` ikut terhapus otomatis (on delete cascade),
-  /// sedangkan file di bucket `portfolios` dihapus manual setelah baris
-  /// portofolio berhasil dihapus. Hanya portofolio dengan [portfolioId] ini
+  /// sedangkan file di bucket `portfolios` dihapus saat baris induk
+  /// masih ada agar lolos kebijakan Storage. Hanya portofolio dengan [portfolioId] ini
   /// yang terhapus.
   Future<void> deletePortfolio(String portfolioId) async {
     final userId = _client.auth.currentUser?.id;
@@ -263,9 +264,14 @@ class PortfolioRepository {
           .from('portfolio_files')
           .select('storage_path')
           .eq('portfolio_id', portfolioId);
-      storagePaths =
-          fileRows.map((row) => row['storage_path'] as String).toList();
+      storagePaths = fileRows
+          .map((row) => row['storage_path'] as String)
+          .toList();
 
+      // Delete while the parent still exists: Storage policy checks portfolio ownership.
+      if (storagePaths.isNotEmpty) {
+        await _client.storage.from(_storageBucket).remove(storagePaths);
+      }
       final deletedRows = await _client
           .from('portfolios')
           .delete()
@@ -286,10 +292,6 @@ class PortfolioRepository {
       throw const PortfolioException(
         'Portofolio belum dapat dihapus. Periksa koneksi internetmu.',
       );
-    }
-
-    if (storagePaths.isNotEmpty) {
-      await _removeStorageObjects(storagePaths);
     }
   }
 
@@ -313,7 +315,9 @@ class PortfolioRepository {
     final stamp = DateTime.now().millisecondsSinceEpoch;
     final newPath = '$userId/$portfolioId/1_$stamp.${image.extension}';
 
-    await _client.storage.from(_storageBucket).uploadBinary(
+    await _client.storage
+        .from(_storageBucket)
+        .uploadBinary(
           newPath,
           image.bytes,
           fileOptions: FileOptions(contentType: image.mimeType, upsert: false),
@@ -331,12 +335,15 @@ class PortfolioRepository {
           'position': 1,
         });
       } else {
-        await _client.from('portfolio_files').update({
-          'file_name': fileName,
-          'storage_path': newPath,
-          'mime_type': image.mimeType,
-          'file_size': image.sizeInBytes,
-        }).eq('id', existing['id'] as String);
+        await _client
+            .from('portfolio_files')
+            .update({
+              'file_name': fileName,
+              'storage_path': newPath,
+              'mime_type': image.mimeType,
+              'file_size': image.sizeInBytes,
+            })
+            .eq('id', existing['id'] as String);
       }
     } catch (_) {
       // Metadata gagal disimpan: hapus file baru agar tidak jadi file yatim.
