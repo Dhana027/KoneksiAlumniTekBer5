@@ -1,0 +1,236 @@
+{
+  "id": "2481:5638",
+  "name": "AUTH-01 · Splash Screen",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 845.2,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:5639",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:5640",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:5641",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:5642",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:5643",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:5648",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:5650",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:5654",
+      "name": "div.col",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 724.2,
+      "children": [
+        {
+          "id": "2481:5655",
+          "name": "div",
+          "x": 147.0,
+          "y": 251.6,
+          "w": 96.0,
+          "h": 96.0,
+          "bg": 4293392125,
+          "radius": 24.0,
+          "children": [
+            {
+              "id": "2481:5656",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 24.0,
+              "w": 48.0,
+              "h": 48.0,
+              "asset": "assets/figma/c734f.svg"
+            }
+          ]
+        },
+        {
+          "id": "2481:5659",
+          "name": "div.col",
+          "x": 127.0,
+          "y": 367.6,
+          "w": 136.0,
+          "h": 62.0,
+          "children": [
+            {
+              "id": "2481:5660",
+              "name": "span",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 136.0,
+              "h": 40.0,
+              "children": [
+                {
+                  "id": "2481:5661",
+                  "name": "KonekSI",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 136.0,
+                  "h": 40.0,
+                  "fontSize": 34.0,
+                  "letterSpacing": -0.5,
+                  "weight": 800,
+                  "align": "center",
+                  "text": "KonekSI",
+                  "lineHeight": 40.0
+                }
+              ]
+            },
+            {
+              "id": "2481:5662",
+              "name": "span",
+              "x": 0.0,
+              "y": 44.0,
+              "w": 136.0,
+              "h": 18.0,
+              "children": [
+                {
+                  "id": "2481:5663",
+                  "name": "ALUMNI",
+                  "x": 33.5,
+                  "y": 0.0,
+                  "w": 69.0,
+                  "h": 18.0,
+                  "fontSize": 15.0,
+                  "letterSpacing": 2.0,
+                  "weight": 600,
+                  "align": "center",
+                  "text": "ALUMNI",
+                  "lineHeight": 18.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:5664",
+          "name": "span.body",
+          "x": 69.5,
+          "y": 449.6,
+          "w": 251.0,
+          "h": 23.0,
+          "children": [
+            {
+              "id": "2481:5665",
+              "name": "Satu Jaringan, Sejuta Kesempatan",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 251.0,
+              "h": 23.0,
+              "fontSize": 15.0,
+              "weight": 400,
+              "align": "center",
+              "text": "Satu Jaringan, Sejuta Kesempatan",
+              "lineHeight": 22.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:5666",
+      "name": "div.col",
+      "x": 0.0,
+      "y": 768.2,
+      "w": 390.0,
+      "h": 77.0,
+      "children": [
+        {
+          "id": "2481:5667",
+          "name": "div.progress",
+          "x": 135.0,
+          "y": 0.0,
+          "w": 120.0,
+          "h": 6.0,
+          "bg": 4293783279,
+          "radius": 3.0,
+          "clip": true
+        },
+        {
+          "id": "2481:5669",
+          "name": "span.cap",
+          "x": 133.5,
+          "y": 12.0,
+          "w": 123.0,
+          "h": 17.0,
+          "children": [
+            {
+              "id": "2481:5670",
+              "name": "Sistem Informasi ITS",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 123.0,
+              "h": 17.0,
+              "fontSize": 12.0,
+              "weight": 400,
+              "text": "Sistem Informasi ITS",
+              "lineHeight": 16.8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

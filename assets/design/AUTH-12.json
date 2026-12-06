@@ -1,0 +1,255 @@
+{
+  "id": "2481:6518",
+  "name": "AUTH-12 · Verifikasi Berhasil",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 844.0,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:6519",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:6520",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:6521",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6522",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:6523",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:6528",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:6530",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6534",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 647.0,
+      "children": [
+        {
+          "id": "2481:6535",
+          "name": "div.empty",
+          "x": 16.0,
+          "y": 177.5,
+          "w": 358.0,
+          "h": 284.0,
+          "children": [
+            {
+              "id": "2481:6536",
+              "name": "div.circ",
+              "x": 135.0,
+              "y": 32.0,
+              "w": 88.0,
+              "h": 88.0,
+              "bg": 4292735974,
+              "radius": 44.0,
+              "children": [
+                {
+                  "id": "2481:6537",
+                  "name": "Frame",
+                  "x": 22.0,
+                  "y": 22.0,
+                  "w": 44.0,
+                  "h": 44.0,
+                  "asset": "assets/figma/5c888.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6540",
+              "name": "span.chip",
+              "x": 113.0,
+              "y": 132.0,
+              "w": 132.0,
+              "h": 28.0,
+              "bg": 4292735974,
+              "radius": 999.0,
+              "children": [
+                {
+                  "id": "2481:6541",
+                  "name": "Email terverifikasi",
+                  "x": 12.0,
+                  "y": 7.0,
+                  "w": 108.0,
+                  "h": 14.0,
+                  "fontSize": 12.0,
+                  "weight": 600,
+                  "align": "center",
+                  "text": "Email terverifikasi",
+                  "lineHeight": 14.0
+                }
+              ]
+            },
+            {
+              "id": "2481:6542",
+              "name": "Akunmu siap terhubung.",
+              "x": 58.0,
+              "y": 172.0,
+              "w": 242.0,
+              "h": 26.0,
+              "fontSize": 20.0,
+              "weight": 700,
+              "align": "center",
+              "text": "Akunmu siap terhubung.",
+              "lineHeight": 26.0
+            },
+            {
+              "id": "2481:6543",
+              "name": "div.body",
+              "x": 7.77,
+              "y": 210.0,
+              "w": 342.46,
+              "h": 42.0,
+              "children": [
+                {
+                  "id": "2481:6544",
+                  "name": "Lengkapi profil agar teman dan alumni lebih mudah mengenalmu.",
+                  "x": 19.73,
+                  "y": 0.0,
+                  "w": 303.0,
+                  "h": 42.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "align": "center",
+                  "text": "Lengkapi profil agar teman dan alumni lebih\nmudah mengenalmu.",
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6545",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 691.0,
+      "w": 390.0,
+      "h": 153.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:6546",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6547",
+              "name": "Lengkapi profil",
+              "x": 123.5,
+              "y": 15.0,
+              "w": 111.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Lengkapi profil",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6548",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 73.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4294967295,
+          "border": 4278215809,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6549",
+              "name": "Jelajahi KonekSI",
+              "x": 118.0,
+              "y": 15.0,
+              "w": 122.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Jelajahi KonekSI",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

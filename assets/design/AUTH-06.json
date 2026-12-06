@@ -1,0 +1,243 @@
+{
+  "id": "2481:6070",
+  "name": "AUTH-06 · Tautan Reset Terkirim",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 844.0,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:6071",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:6072",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:6073",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6074",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:6075",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:6080",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:6082",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6086",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 647.0,
+      "children": [
+        {
+          "id": "2481:6087",
+          "name": "div.empty",
+          "x": 16.0,
+          "y": 187.0,
+          "w": 358.0,
+          "h": 265.0,
+          "children": [
+            {
+              "id": "2481:6088",
+              "name": "div.circ",
+              "x": 135.0,
+              "y": 32.0,
+              "w": 88.0,
+              "h": 88.0,
+              "bg": 4292735974,
+              "radius": 44.0,
+              "children": [
+                {
+                  "id": "2481:6089",
+                  "name": "Frame",
+                  "x": 24.0,
+                  "y": 24.0,
+                  "w": 40.0,
+                  "h": 40.0,
+                  "asset": "assets/figma/1e790.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6092",
+              "name": "Cek email kamu",
+              "x": 99.5,
+              "y": 132.0,
+              "w": 159.0,
+              "h": 26.0,
+              "fontSize": 20.0,
+              "weight": 700,
+              "align": "center",
+              "text": "Cek email kamu",
+              "lineHeight": 26.0
+            },
+            {
+              "id": "2481:6093",
+              "name": "div.body",
+              "x": 7.725,
+              "y": 170.0,
+              "w": 342.55,
+              "h": 63.0,
+              "fontSize": 14.0,
+              "align": "center",
+              "children": [
+                {
+                  "id": "2481:6094",
+                  "name": "Tautan atur ulang kata sandi sudah dikirim ke",
+                  "x": 14.27,
+                  "y": 0.0,
+                  "w": 314.0,
+                  "h": 21.0,
+                  "color": 4282271822,
+                  "weight": 400,
+                  "text": "Tautan atur ulang kata sandi sudah dikirim ke",
+                  "fontSize": 14,
+                  "lineHeight": 21.0
+                },
+                {
+                  "id": "2481:6095",
+                  "name": "nadia.putri@example.com. Tautan berlaku 30 menit.",
+                  "x": 14.77,
+                  "y": 21.0,
+                  "w": 313.0,
+                  "h": 42.0,
+                  "color": 4279835677,
+                  "weight": 700,
+                  "text": "nadia.putri@example.com. Tautan berlaku 30\nmenit.",
+                  "fontSize": 14,
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6096",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 691.0,
+      "w": 390.0,
+      "h": 153.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "children": [
+        {
+          "id": "2481:6097",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6098",
+              "name": "Kembali ke Masuk",
+              "x": 111.5,
+              "y": 15.0,
+              "w": 135.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Kembali ke Masuk",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6099",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 73.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4294967295,
+          "border": 4290693327,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:6100",
+              "name": "Kirim ulang tautan",
+              "x": 110.0,
+              "y": 15.0,
+              "w": 138.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Kirim ulang tautan",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "id": "2481:6104",
+  "name": "AUTH-07 · Pilih Peran (Select User Role)",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 844.0,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:6105",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:6106",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:6107",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6108",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:6109",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:6114",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:6116",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6120",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:6121",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 134.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:6122",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:6123",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6126",
+              "name": "Buat akun",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 90.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Buat akun",
+              "lineHeight": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6127",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 651.0,
+      "children": [
+        {
+          "id": "2481:6128",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 16.0,
+          "w": 358.0,
+          "h": 29.0,
+          "children": [
+            {
+              "id": "2481:6129",
+              "name": "span.cap",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 17.0,
+              "children": [
+                {
+                  "id": "2481:6130",
+                  "name": "Langkah 1 dari 3",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 17.0,
+                  "fontSize": 12.0,
+                  "weight": 600,
+                  "text": "Langkah 1 dari 3",
+                  "lineHeight": 16.8
+                }
+              ]
+            },
+            {
+              "id": "2481:6131",
+              "name": "div.steps",
+              "x": 0.0,
+              "y": 25.0,
+              "w": 358.0,
+              "h": 4.0,
+              "children": [
+                {
+                  "id": "2481:6132",
+                  "name": "i",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 115.333,
+                  "h": 4.0,
+                  "bg": 4278215809,
+                  "radius": 2.0
+                },
+                {
+                  "id": "2481:6133",
+                  "name": "i",
+                  "x": 121.333,
+                  "y": 0.0,
+                  "w": 115.333,
+                  "h": 4.0,
+                  "bg": 4293783279,
+                  "radius": 2.0
+                },
+                {
+                  "id": "2481:6134",
+                  "name": "i",
+                  "x": 242.667,
+                  "y": 0.0,
+                  "w": 115.333,
+                  "h": 4.0,
+                  "bg": 4293783279,
+                  "radius": 2.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6135",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 64.145,
+          "w": 358.0,
+          "h": 92.0,
+          "children": [
+            {
+              "id": "2481:6136",
+              "name": "div",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 63.0,
+              "children": [
+                {
+                  "id": "2481:6137",
+                  "name": "Kamu bergabung sebagai apa?",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 63.0,
+                  "fontSize": 26.0,
+                  "letterSpacing": -0.3,
+                  "weight": 700,
+                  "text": "Kamu bergabung sebagai\napa?",
+                  "lineHeight": 31.2
+                }
+              ]
+            },
+            {
+              "id": "2481:6138",
+              "name": "div.body",
+              "x": 0.0,
+              "y": 71.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:6139",
+                  "name": "Pilih statusmu agar informasi yang diminta sesuai.",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Pilih statusmu agar informasi yang diminta sesuai.",
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6140",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 176.19,
+          "w": 358.0,
+          "h": 95.4,
+          "bg": 4294114045,
+          "border": 4278215809,
+          "radius": 12.0,
+          "borderWidth": 2.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6141",
+              "name": "div.menu-ic",
+              "x": 18.0,
+              "y": 23.7,
+              "w": 48.0,
+              "h": 48.0,
+              "bg": 4293326331,
+              "radius": 10.0,
+              "children": [
+                {
+                  "id": "2481:6142",
+                  "name": "Frame",
+                  "x": 12.0,
+                  "y": 12.0,
+                  "w": 24.0,
+                  "h": 24.0,
+                  "asset": "assets/figma/3c5c1.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6146",
+              "name": "div.col",
+              "x": 80.0,
+              "y": 18.0,
+              "w": 224.0,
+              "h": 59.4,
+              "children": [
+                {
+                  "id": "2481:6147",
+                  "name": "span",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 224.0,
+                  "h": 22.0,
+                  "children": [
+                    {
+                      "id": "2481:6148",
+                      "name": "Mahasiswa",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 224.0,
+                      "h": 22.0,
+                      "fontSize": 16.0,
+                      "weight": 700,
+                      "text": "Mahasiswa",
+                      "lineHeight": 21.6
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6149",
+                  "name": "span.cap",
+                  "x": 0.0,
+                  "y": 25.4,
+                  "w": 224.0,
+                  "h": 34.0,
+                  "children": [
+                    {
+                      "id": "2481:6150",
+                      "name": "Masih aktif kuliah di Sistem Informasi ITS",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 224.0,
+                      "h": 34.0,
+                      "fontSize": 12.0,
+                      "weight": 400,
+                      "text": "Masih aktif kuliah di Sistem Informasi\nITS",
+                      "lineHeight": 16.8
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:6151",
+              "name": "div",
+              "x": 318.0,
+              "y": 36.7,
+              "w": 22.0,
+              "h": 22.0,
+              "border": 4278215809,
+              "radius": 11.0,
+              "borderWidth": 2.0,
+              "children": [
+                {
+                  "id": "2481:6152",
+                  "name": "div",
+                  "x": 5.0,
+                  "y": 5.0,
+                  "w": 12.0,
+                  "h": 12.0,
+                  "bg": 4278215809,
+                  "radius": 6.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6153",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 291.37,
+          "w": 358.0,
+          "h": 93.405,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6154",
+              "name": "div.menu-ic",
+              "x": 17.0,
+              "y": 22.702,
+              "w": 48.0,
+              "h": 48.0,
+              "bg": 4293326331,
+              "radius": 10.0,
+              "children": [
+                {
+                  "id": "2481:6155",
+                  "name": "Frame",
+                  "x": 12.0,
+                  "y": 12.0,
+                  "w": 24.0,
+                  "h": 24.0,
+                  "asset": "assets/figma/c5f3c.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6158",
+              "name": "div.col",
+              "x": 79.0,
+              "y": 17.0,
+              "w": 226.0,
+              "h": 59.405,
+              "children": [
+                {
+                  "id": "2481:6159",
+                  "name": "span",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 226.0,
+                  "h": 22.0,
+                  "children": [
+                    {
+                      "id": "2481:6160",
+                      "name": "Alumni",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 226.0,
+                      "h": 22.0,
+                      "fontSize": 16.0,
+                      "weight": 700,
+                      "text": "Alumni",
+                      "lineHeight": 21.6
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6161",
+                  "name": "span.cap",
+                  "x": 0.0,
+                  "y": 25.405,
+                  "w": 226.0,
+                  "h": 34.0,
+                  "children": [
+                    {
+                      "id": "2481:6162",
+                      "name": "Sudah lulus dan ingin kembali terhubung",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 226.0,
+                      "h": 34.0,
+                      "fontSize": 12.0,
+                      "weight": 400,
+                      "text": "Sudah lulus dan ingin kembali\nterhubung",
+                      "lineHeight": 16.8
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:6163",
+              "name": "div",
+              "x": 319.0,
+              "y": 35.702,
+              "w": 22.0,
+              "h": 22.0,
+              "border": 4290693327,
+              "radius": 11.0,
+              "borderWidth": 2.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6164",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 404.56,
+          "w": 358.0,
+          "h": 78.4,
+          "bg": 4293326331,
+          "border": 4291685366,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:6165",
+              "name": "span:margin",
+              "x": 13.0,
+              "y": 13.0,
+              "w": 18.0,
+              "h": 19.0,
+              "children": [
+                {
+                  "id": "2481:6166",
+                  "name": "Frame",
+                  "x": 0.0,
+                  "y": 1.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/ef09e.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6170",
+              "name": "div.col",
+              "x": 41.0,
+              "y": 13.0,
+              "w": 303.0,
+              "h": 52.4,
+              "children": [
+                {
+                  "id": "2481:6171",
+                  "name": "span",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 303.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:6172",
+                      "name": "Satu akun untuk semua koneksi",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 206.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 700,
+                      "text": "Satu akun untuk semua koneksi",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6173",
+                  "name": "span.cap",
+                  "x": 0.0,
+                  "y": 18.4,
+                  "w": 303.0,
+                  "h": 34.0,
+                  "children": [
+                    {
+                      "id": "2481:6174",
+                      "name": "Status mahasiswa dapat diperbarui menjadi alumni setelah lulus.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 303.0,
+                      "h": 34.0,
+                      "fontSize": 12.0,
+                      "weight": 400,
+                      "text": "Status mahasiswa dapat diperbarui menjadi alumni\nsetelah lulus.",
+                      "lineHeight": 16.8
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6175",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 751.0,
+      "w": 390.0,
+      "h": 93.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "children": [
+        {
+          "id": "2481:6176",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6177",
+              "name": "Lanjutkan",
+              "x": 142.0,
+              "y": 15.0,
+              "w": 74.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Lanjutkan",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
