@@ -1,0 +1,1239 @@
+{
+  "id": "2481:12490",
+  "name": "JOB-07 · Tambah Job Referral (Alumni)",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 1364.24,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:12491",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:12492",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:12493",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12494",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:12495",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:12500",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:12502",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12506",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:12507",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 219.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:12508",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:12509",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12512",
+              "name": "Tambah job referral",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 175.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Tambah job referral",
+              "lineHeight": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12513",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 1171.24,
+      "children": [
+        {
+          "id": "2481:12514",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 15.25,
+          "w": 358.0,
+          "h": 81.99,
+          "children": [
+            {
+              "id": "2481:12515",
+              "name": "div.primary",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 32.0,
+              "children": [
+                {
+                  "id": "2481:12516",
+                  "name": "Bagikan peluang karier",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 32.0,
+                  "fontSize": 26.0,
+                  "letterSpacing": -0.3,
+                  "weight": 700,
+                  "text": "Bagikan peluang karier",
+                  "lineHeight": 31.2
+                }
+              ]
+            },
+            {
+              "id": "2481:12517",
+              "name": "div.body",
+              "x": 0.0,
+              "y": 39.99,
+              "w": 358.0,
+              "h": 42.0,
+              "children": [
+                {
+                  "id": "2481:12518",
+                  "name": "Bantu mahasiswa & alumni KonekSI menemukan pekerjaan.",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 42.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Bantu mahasiswa & alumni KonekSI menemukan\npekerjaan.",
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12519",
+          "name": "span",
+          "x": 16.0,
+          "y": 113.24,
+          "w": 358.0,
+          "h": 22.0,
+          "children": [
+            {
+              "id": "2481:12520",
+              "name": "Informasi Dasar",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 22.0,
+              "fontSize": 16.0,
+              "weight": 700,
+              "text": "Informasi Dasar",
+              "lineHeight": 21.6
+            }
+          ]
+        },
+        {
+          "id": "2481:12521",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 151.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:12522",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12523",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12524",
+                      "name": "Nama perusahaan *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Nama perusahaan *",
+                      "runs": [
+                        {
+                          "text": "Nama perusahaan ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12525",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12526",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 328.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:12527",
+                      "name": "Contoh: PT KonekSI Teknologi",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 328.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Contoh: PT KonekSI Teknologi",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12528",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 236.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:12529",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12530",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12531",
+                      "name": "Posisi / jabatan *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Posisi / jabatan *",
+                      "runs": [
+                        {
+                          "text": "Posisi / jabatan ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12532",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12533",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 328.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:12534",
+                      "name": "Contoh: Software Engineer",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 328.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Contoh: Software Engineer",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12535",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 321.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:12536",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12537",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12538",
+                      "name": "Lokasi kerja *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Lokasi kerja *",
+                      "runs": [
+                        {
+                          "text": "Lokasi kerja ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12539",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12540",
+                  "name": "Frame",
+                  "x": 15.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/bbcb8.svg"
+                },
+                {
+                  "id": "2481:12543",
+                  "name": "span.grow",
+                  "x": 43.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:12544",
+                      "name": "Contoh: Jakarta Selatan / Remote",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Contoh: Jakarta Selatan / Remote",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12545",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 406.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:12546",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12547",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12548",
+                      "name": "Tipe pekerjaan *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Tipe pekerjaan *",
+                      "runs": [
+                        {
+                          "text": "Tipe pekerjaan ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12549",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12550",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:12551",
+                      "name": "Pilih tipe pekerjaan",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Pilih tipe pekerjaan",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12552",
+                  "name": "Frame",
+                  "x": 325.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/1e561.svg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12554",
+          "name": "span",
+          "x": 16.0,
+          "y": 491.24,
+          "w": 358.0,
+          "h": 22.0,
+          "children": [
+            {
+              "id": "2481:12555",
+              "name": "Detail Pekerjaan",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 22.0,
+              "fontSize": 16.0,
+              "weight": 700,
+              "text": "Detail Pekerjaan",
+              "lineHeight": 21.6
+            }
+          ]
+        },
+        {
+          "id": "2481:12556",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 529.24,
+          "w": 358.0,
+          "h": 109.0,
+          "children": [
+            {
+              "id": "2481:12557",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12558",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12559",
+                      "name": "Deskripsi pekerjaan *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Deskripsi pekerjaan *",
+                      "runs": [
+                        {
+                          "text": "Deskripsi pekerjaan ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12560",
+              "name": "div.textarea",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 88.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12561",
+                  "name": "Jelaskan gambaran umum peran ini…",
+                  "x": 15.0,
+                  "y": 12.25,
+                  "w": 258.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Jelaskan gambaran umum peran ini…",
+                  "lineHeight": 20.3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12562",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 654.24,
+          "w": 358.0,
+          "h": 109.0,
+          "children": [
+            {
+              "id": "2481:12563",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12564",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12565",
+                      "name": "Tanggung jawab utama *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Tanggung jawab utama *",
+                      "runs": [
+                        {
+                          "text": "Tanggung jawab utama ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12566",
+              "name": "div.textarea",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 88.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12567",
+                  "name": "Daftarkan tanggung jawab utama…",
+                  "x": 15.0,
+                  "y": 12.25,
+                  "w": 239.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Daftarkan tanggung jawab utama…",
+                  "lineHeight": 20.3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12568",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 779.24,
+          "w": 358.0,
+          "h": 109.0,
+          "children": [
+            {
+              "id": "2481:12569",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12570",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12571",
+                      "name": "Kualifikasi / persyaratan *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Kualifikasi / persyaratan *",
+                      "runs": [
+                        {
+                          "text": "Kualifikasi / persyaratan ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12572",
+              "name": "div.textarea",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 88.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12573",
+                  "name": "Keterampilan dan pengalaman…",
+                  "x": 15.0,
+                  "y": 12.25,
+                  "w": 221.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Keterampilan dan pengalaman…",
+                  "lineHeight": 20.3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12574",
+          "name": "span",
+          "x": 16.0,
+          "y": 904.24,
+          "w": 358.0,
+          "h": 22.0,
+          "children": [
+            {
+              "id": "2481:12575",
+              "name": "Keuntungan & Batas Waktu",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 22.0,
+              "fontSize": 16.0,
+              "weight": 700,
+              "text": "Keuntungan & Batas Waktu",
+              "lineHeight": 21.6
+            }
+          ]
+        },
+        {
+          "id": "2481:12576",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 942.24,
+          "w": 358.0,
+          "h": 120.0,
+          "children": [
+            {
+              "id": "2481:12577",
+              "name": "div.checkrow",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12578",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "bg": 4278215809,
+                  "border": 4278215809,
+                  "radius": 4.0,
+                  "borderWidth": 2.0,
+                  "children": [
+                    {
+                      "id": "2481:12579",
+                      "name": "Frame",
+                      "x": 3.0,
+                      "y": 3.0,
+                      "w": 14.0,
+                      "h": 14.0,
+                      "asset": "assets/figma/5be24.svg"
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12581",
+                  "name": "Asuransi kesehatan",
+                  "x": 30.0,
+                  "y": 0.0,
+                  "w": 134.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Asuransi kesehatan",
+                  "lineHeight": 20.3
+                }
+              ]
+            },
+            {
+              "id": "2481:12582",
+              "name": "div.checkrow",
+              "x": 0.0,
+              "y": 33.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12583",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "bg": 4278215809,
+                  "border": 4278215809,
+                  "radius": 4.0,
+                  "borderWidth": 2.0,
+                  "children": [
+                    {
+                      "id": "2481:12584",
+                      "name": "Frame",
+                      "x": 3.0,
+                      "y": 3.0,
+                      "w": 14.0,
+                      "h": 14.0,
+                      "asset": "assets/figma/5be24.svg"
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12586",
+                  "name": "Bekerja remote / hybrid",
+                  "x": 30.0,
+                  "y": 0.0,
+                  "w": 163.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Bekerja remote / hybrid",
+                  "lineHeight": 20.3
+                }
+              ]
+            },
+            {
+              "id": "2481:12587",
+              "name": "div.checkrow",
+              "x": 0.0,
+              "y": 66.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12588",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "bg": 4294967295,
+                  "border": 4290693327,
+                  "radius": 4.0,
+                  "borderWidth": 2.0
+                },
+                {
+                  "id": "2481:12589",
+                  "name": "Cuti tahunan berbayar",
+                  "x": 30.0,
+                  "y": 0.0,
+                  "w": 154.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Cuti tahunan berbayar",
+                  "lineHeight": 20.3
+                }
+              ]
+            },
+            {
+              "id": "2481:12590",
+              "name": "div.checkrow",
+              "x": 0.0,
+              "y": 99.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12591",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "bg": 4294967295,
+                  "border": 4290693327,
+                  "radius": 4.0,
+                  "borderWidth": 2.0
+                },
+                {
+                  "id": "2481:12592",
+                  "name": "Tunjangan peralatan kerja",
+                  "x": 30.0,
+                  "y": 0.0,
+                  "w": 177.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Tunjangan peralatan kerja",
+                  "lineHeight": 20.3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12593",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 1078.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:12594",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:12595",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:12596",
+                      "name": "Batas waktu lamaran *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Batas waktu lamaran *",
+                      "runs": [
+                        {
+                          "text": "Batas waktu lamaran ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12597",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12598",
+                  "name": "Frame",
+                  "x": 15.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/7c4ed.svg"
+                },
+                {
+                  "id": "2481:12609",
+                  "name": "span.grow",
+                  "x": 43.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:12610",
+                      "name": "dd/mm/yyyy",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "dd/mm/yyyy",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12611",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 1271.24,
+      "w": 390.0,
+      "h": 93.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:12612",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 169.79,
+          "h": 48.0,
+          "bg": 4294967295,
+          "border": 4290693327,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12613",
+              "name": "Batal",
+              "x": 65.395,
+              "y": 15.0,
+              "w": 39.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Batal",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12614",
+          "name": "div.btn",
+          "x": 197.79,
+          "y": 13.0,
+          "w": 176.21,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12615",
+              "name": "Publish Lowongan",
+              "x": 20.605,
+              "y": 15.0,
+              "w": 135.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Publish Lowongan",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

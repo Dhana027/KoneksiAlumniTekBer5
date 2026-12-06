@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/koneksi_app_bar.dart';
 import '../../../core/widgets/bottom_navigation.dart';
@@ -9,13 +10,19 @@ class ReferralSubmissionsScreen extends StatefulWidget {
   const ReferralSubmissionsScreen({super.key});
 
   @override
-  State<ReferralSubmissionsScreen> createState() => _ReferralSubmissionsScreenState();
+  State<ReferralSubmissionsScreen> createState() =>
+      _ReferralSubmissionsScreenState();
 }
 
 class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
   int _tabIndex = 1; // Pengajuan Saya active
   int _filterIndex = 0;
-  final List<String> _filters = ['Semua (4)', 'Menunggu', 'Ditinjau', 'Direferensikan'];
+  final List<String> _filters = [
+    'Semua (4)',
+    'Menunggu',
+    'Ditinjau',
+    'Direferensikan',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -33,18 +40,41 @@ class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
                 children: [
                   _buildFilterChips(),
                   const SizedBox(height: 16),
-                  _buildSubmissionCard('Senior Frontend Engineer', 'Tokopedia', '2 hari lalu', ReferralStatus.menunggu),
+                  _buildSubmissionCard(
+                    'Senior Frontend Engineer',
+                    'Tokopedia',
+                    '2 hari lalu',
+                    ReferralStatus.menunggu,
+                  ),
                   const SizedBox(height: 12),
-                  _buildSubmissionCard('Data Analyst', 'PT Nusantara Data', '5 hari lalu', ReferralStatus.ditinjau),
+                  _buildSubmissionCard(
+                    'Data Analyst',
+                    'PT Nusantara Data',
+                    '5 hari lalu',
+                    ReferralStatus.ditinjau,
+                  ),
                   const SizedBox(height: 12),
-                  _buildSubmissionCard('UI/UX Designer Intern', 'Starlight Systems', '1 minggu lalu', ReferralStatus.direferensikan),
+                  _buildSubmissionCard(
+                    'UI/UX Designer Intern',
+                    'Starlight Systems',
+                    '1 minggu lalu',
+                    ReferralStatus.direferensikan,
+                  ),
                   const SizedBox(height: 12),
-                  _buildSubmissionCard('Backend Engineer', 'GoTo Financial', '2 minggu lalu', ReferralStatus.ditolak),
+                  _buildSubmissionCard(
+                    'Backend Engineer',
+                    'GoTo Financial',
+                    '2 minggu lalu',
+                    ReferralStatus.ditolak,
+                  ),
                 ],
               ),
             ),
           ),
-          KoneksiBottomNavigation(selectedIndex: 2, onDestinationSelected: (_) {}),
+          KoneksiBottomNavigation(
+            selectedIndex: 2,
+            onDestinationSelected: (_) {},
+          ),
         ],
       ),
     );
@@ -61,10 +91,7 @@ class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
-          children: [
-            _buildTab('Lowongan', 0),
-            _buildTab('Pengajuan Saya', 1),
-          ],
+          children: [_buildTab('Lowongan', 0), _buildTab('Pengajuan Saya', 1)],
         ),
       ),
     );
@@ -82,7 +109,12 @@ class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
             color: isActive ? AppColors.surface : Colors.transparent,
             borderRadius: BorderRadius.circular(6),
             boxShadow: isActive
-                ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 2)]
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.08),
+                      blurRadius: 2,
+                    ),
+                  ]
                 : null,
           ),
           child: Text(
@@ -104,7 +136,7 @@ class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: _filters.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (_, i) {
           final isActive = _filterIndex == i;
           return GestureDetector(
@@ -132,7 +164,12 @@ class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
     );
   }
 
-  Widget _buildSubmissionCard(String title, String company, String time, ReferralStatus status) {
+  Widget _buildSubmissionCard(
+    String title,
+    String company,
+    String time,
+    ReferralStatus status,
+  ) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -153,16 +190,32 @@ class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: AppColors.avatarBorder),
                 ),
-                child: const Icon(Icons.business, size: 18, color: AppColors.primary),
+                child: const Icon(
+                  Icons.business,
+                  size: 18,
+                  color: AppColors.primary,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: GoogleFonts.workSans(fontSize: 14, fontWeight: FontWeight.w600)),
+                    Text(
+                      title,
+                      style: GoogleFonts.workSans(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     const SizedBox(height: 2),
-                    Text(company, style: GoogleFonts.workSans(fontSize: 12, color: AppColors.textSecondary)),
+                    Text(
+                      company,
+                      style: GoogleFonts.workSans(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -173,7 +226,13 @@ class _ReferralSubmissionsScreenState extends State<ReferralSubmissionsScreen> {
             children: [
               StatusChip(status: status),
               const Spacer(),
-              Text(time, style: GoogleFonts.workSans(fontSize: 11, color: AppColors.textHint)),
+              Text(
+                time,
+                style: GoogleFonts.workSans(
+                  fontSize: 11,
+                  color: AppColors.textHint,
+                ),
+              ),
             ],
           ),
         ],
