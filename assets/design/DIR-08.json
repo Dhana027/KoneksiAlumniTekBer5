@@ -1,0 +1,703 @@
+{
+  "id": "2481:9587",
+  "name": "DIR-08 · Filter Alumni – Pilihan Aktif",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 844.05,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:9588",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:9589",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:9590",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:9591",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:9592",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:9597",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:9599",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:9603",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:9604",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 157.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:9605",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:9606",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:9609",
+              "name": "Filter alumni",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 113.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Filter alumni",
+              "lineHeight": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:9610",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 651.05,
+      "children": [
+        {
+          "id": "2481:9611",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 15.25,
+          "w": 358.0,
+          "h": 60.99,
+          "children": [
+            {
+              "id": "2481:9612",
+              "name": "div",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 32.0,
+              "children": [
+                {
+                  "id": "2481:9613",
+                  "name": "Persempit pencarianmu",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 32.0,
+                  "fontSize": 26.0,
+                  "letterSpacing": -0.3,
+                  "weight": 700,
+                  "text": "Persempit pencarianmu",
+                  "lineHeight": 31.2
+                }
+              ]
+            },
+            {
+              "id": "2481:9614",
+              "name": "div.body",
+              "x": 0.0,
+              "y": 39.99,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:9615",
+                  "name": "Pilih kriteria alumni yang ingin kamu temukan.",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Pilih kriteria alumni yang ingin kamu temukan.",
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:9616",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 96.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:9617",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:9618",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:9619",
+                      "name": "Angkatan (tahun masuk)",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Angkatan (tahun masuk)",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:9620",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:9621",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:9622",
+                      "name": "Semua angkatan",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Semua angkatan",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:9623",
+                  "name": "Frame",
+                  "x": 325.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/1e561.svg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:9625",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 185.24,
+          "w": 358.0,
+          "h": 101.0,
+          "children": [
+            {
+              "id": "2481:9626",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:9627",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:9628",
+                      "name": "Bidang keahlian",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Bidang keahlian",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:9629",
+              "name": "div.row",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 80.0,
+              "children": [
+                {
+                  "id": "2481:9630",
+                  "name": "span.chip",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 142.0,
+                  "h": 36.0,
+                  "bg": 4278215809,
+                  "radius": 999.0,
+                  "children": [
+                    {
+                      "id": "2481:9631",
+                      "name": "Frame",
+                      "x": 16.0,
+                      "y": 11.0,
+                      "w": 14.0,
+                      "h": 14.0,
+                      "asset": "assets/figma/13bfd.svg"
+                    },
+                    {
+                      "id": "2481:9633",
+                      "name": "Data Analytics",
+                      "x": 34.0,
+                      "y": 10.5,
+                      "w": 92.0,
+                      "h": 15.0,
+                      "color": 4294967295,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Data Analytics",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:9634",
+                  "name": "span.chip",
+                  "x": 149.74,
+                  "y": 0.0,
+                  "w": 117.0,
+                  "h": 36.0,
+                  "bg": 4294967295,
+                  "border": 4290693327,
+                  "radius": 999.0,
+                  "borderWidth": 1,
+                  "children": [
+                    {
+                      "id": "2481:9635",
+                      "name": "UI/UX Design",
+                      "x": 17.0,
+                      "y": 10.5,
+                      "w": 83.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 500,
+                      "text": "UI/UX Design",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:9636",
+                  "name": "span.chip",
+                  "x": 0.0,
+                  "y": 44.0,
+                  "w": 123.0,
+                  "h": 36.0,
+                  "bg": 4294967295,
+                  "border": 4290693327,
+                  "radius": 999.0,
+                  "borderWidth": 1,
+                  "children": [
+                    {
+                      "id": "2481:9637",
+                      "name": "Software Eng.",
+                      "x": 17.0,
+                      "y": 10.5,
+                      "w": 89.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 500,
+                      "text": "Software Eng.",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:9638",
+                  "name": "span.chip",
+                  "x": 130.41,
+                  "y": 44.0,
+                  "w": 85.0,
+                  "h": 36.0,
+                  "bg": 4294967295,
+                  "border": 4290693327,
+                  "radius": 999.0,
+                  "borderWidth": 1,
+                  "children": [
+                    {
+                      "id": "2481:9639",
+                      "name": "Product",
+                      "x": 17.0,
+                      "y": 10.5,
+                      "w": 51.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 500,
+                      "text": "Product",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:9640",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 306.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:9641",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:9642",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:9643",
+                      "name": "Perusahaan alumni",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Perusahaan alumni",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:9644",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4278215809,
+              "radius": 8.0,
+              "borderWidth": 2.0,
+              "children": [
+                {
+                  "id": "2481:9645",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:9646",
+                      "name": "Nusa Digital",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Nusa Digital",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:9647",
+                  "name": "Frame",
+                  "x": 325.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/1e561.svg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:9649",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 395.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:9650",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:9651",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:9652",
+                      "name": "Posisi alumni",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Posisi alumni",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:9653",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:9654",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:9655",
+                      "name": "Semua posisi",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Semua posisi",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:9656",
+                  "name": "Frame",
+                  "x": 325.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/1e561.svg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:9658",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 751.05,
+      "w": 390.0,
+      "h": 93.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:9659",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 162.23,
+          "h": 48.0,
+          "bg": 4294967295,
+          "border": 4290693327,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:9660",
+              "name": "Reset",
+              "x": 60.115,
+              "y": 15.0,
+              "w": 42.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Reset",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:9661",
+          "name": "div.btn",
+          "x": 190.23,
+          "y": 13.0,
+          "w": 183.77,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:9662",
+              "name": "Tampilkan 1 alumni",
+              "x": 20.885,
+              "y": 15.0,
+              "w": 142.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Tampilkan 1 alumni",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

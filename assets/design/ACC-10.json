@@ -1,0 +1,703 @@
+{
+  "id": "2481:8071",
+  "name": "ACC-10 · Preferensi Notifikasi",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 846.58,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:8072",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:8073",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:8074",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:8075",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:8076",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:8081",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:8083",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:8087",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:8088",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 129.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:8089",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:8090",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:8093",
+              "name": "Notifikasi",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 85.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Notifikasi",
+              "lineHeight": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:8094",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 653.58,
+      "children": [
+        {
+          "id": "2481:8095",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 15.35,
+          "w": 358.0,
+          "h": 92.0,
+          "children": [
+            {
+              "id": "2481:8096",
+              "name": "div",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 63.0,
+              "children": [
+                {
+                  "id": "2481:8097",
+                  "name": "Kabar yang relevan, sesuai pilihanmu.",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 63.0,
+                  "fontSize": 26.0,
+                  "letterSpacing": -0.3,
+                  "weight": 700,
+                  "text": "Kabar yang relevan, sesuai\npilihanmu.",
+                  "lineHeight": 31.2
+                }
+              ]
+            },
+            {
+              "id": "2481:8098",
+              "name": "div.body",
+              "x": 0.0,
+              "y": 71.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:8099",
+                  "name": "Pilih pemberitahuan yang ingin kamu terima.",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 21.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Pilih pemberitahuan yang ingin kamu terima.",
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:8100",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 119.35,
+          "w": 358.0,
+          "h": 256.0,
+          "children": [
+            {
+              "id": "2481:8101",
+              "name": "div.between",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 64.0,
+              "border": 4292994020,
+              "borderWidth": 1,
+              "borderEdge": "b",
+              "children": [
+                {
+                  "id": "2481:8102",
+                  "name": "div.col",
+                  "x": 0.0,
+                  "y": 12.0,
+                  "w": 215.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:8103",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 215.0,
+                      "h": 18.0,
+                      "children": [
+                        {
+                          "id": "2481:8104",
+                          "name": "Koneksi & pesan",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 121.0,
+                          "h": 18.0,
+                          "fontSize": 15.0,
+                          "weight": 600,
+                          "text": "Koneksi & pesan",
+                          "lineHeight": 18.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:8105",
+                      "name": "span.cap",
+                      "x": 0.0,
+                      "y": 22.0,
+                      "w": 215.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:8106",
+                          "name": "Permintaan koneksi dan pesan baru.",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 215.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Permintaan koneksi dan pesan baru.",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:8107",
+                  "name": "div.toggle",
+                  "x": 314.0,
+                  "y": 18.5,
+                  "w": 44.0,
+                  "h": 26.0,
+                  "bg": 4278215809,
+                  "radius": 13.0,
+                  "children": [
+                    {
+                      "id": "2481:8108",
+                      "name": "::after",
+                      "x": 21.0,
+                      "y": 3.0,
+                      "w": 20.0,
+                      "h": 20.0,
+                      "bg": 4294967295,
+                      "radius": 10.0,
+                      "shadow": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:8109",
+              "name": "div.between",
+              "x": 0.0,
+              "y": 64.0,
+              "w": 358.0,
+              "h": 64.0,
+              "border": 4292994020,
+              "borderWidth": 1,
+              "borderEdge": "b",
+              "children": [
+                {
+                  "id": "2481:8110",
+                  "name": "div.col",
+                  "x": 0.0,
+                  "y": 12.0,
+                  "w": 233.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:8111",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 233.0,
+                      "h": 18.0,
+                      "children": [
+                        {
+                          "id": "2481:8112",
+                          "name": "Mentoring",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 75.0,
+                          "h": 18.0,
+                          "fontSize": 15.0,
+                          "weight": 600,
+                          "text": "Mentoring",
+                          "lineHeight": 18.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:8113",
+                      "name": "span.cap",
+                      "x": 0.0,
+                      "y": 22.0,
+                      "w": 233.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:8114",
+                          "name": "Permintaan, jadwal, dan pengingat sesi.",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 233.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Permintaan, jadwal, dan pengingat sesi.",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:8115",
+                  "name": "div.toggle",
+                  "x": 314.0,
+                  "y": 18.5,
+                  "w": 44.0,
+                  "h": 26.0,
+                  "bg": 4278215809,
+                  "radius": 13.0,
+                  "children": [
+                    {
+                      "id": "2481:8116",
+                      "name": "::after",
+                      "x": 21.0,
+                      "y": 3.0,
+                      "w": 20.0,
+                      "h": 20.0,
+                      "bg": 4294967295,
+                      "radius": 10.0,
+                      "shadow": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:8117",
+              "name": "div.between",
+              "x": 0.0,
+              "y": 128.0,
+              "w": 358.0,
+              "h": 64.0,
+              "border": 4292994020,
+              "borderWidth": 1,
+              "borderEdge": "b",
+              "children": [
+                {
+                  "id": "2481:8118",
+                  "name": "div.col",
+                  "x": 0.0,
+                  "y": 12.0,
+                  "w": 205.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:8119",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 205.0,
+                      "h": 18.0,
+                      "children": [
+                        {
+                          "id": "2481:8120",
+                          "name": "Peluang karier",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 107.0,
+                          "h": 18.0,
+                          "fontSize": 15.0,
+                          "weight": 600,
+                          "text": "Peluang karier",
+                          "lineHeight": 18.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:8121",
+                      "name": "span.cap",
+                      "x": 0.0,
+                      "y": 22.0,
+                      "w": 205.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:8122",
+                          "name": "Lowongan dan job referral terbaru.",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 205.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Lowongan dan job referral terbaru.",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:8123",
+                  "name": "div.toggle",
+                  "x": 314.0,
+                  "y": 18.5,
+                  "w": 44.0,
+                  "h": 26.0,
+                  "bg": 4278215809,
+                  "radius": 13.0,
+                  "children": [
+                    {
+                      "id": "2481:8124",
+                      "name": "::after",
+                      "x": 21.0,
+                      "y": 3.0,
+                      "w": 20.0,
+                      "h": 20.0,
+                      "bg": 4294967295,
+                      "radius": 10.0,
+                      "shadow": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:8125",
+              "name": "div.between",
+              "x": 0.0,
+              "y": 192.0,
+              "w": 358.0,
+              "h": 64.0,
+              "border": 4292994020,
+              "borderWidth": 1,
+              "borderEdge": "b",
+              "children": [
+                {
+                  "id": "2481:8126",
+                  "name": "div.col",
+                  "x": 0.0,
+                  "y": 12.0,
+                  "w": 177.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:8127",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 177.0,
+                      "h": 18.0,
+                      "children": [
+                        {
+                          "id": "2481:8128",
+                          "name": "Kabar melalui email",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 147.0,
+                          "h": 18.0,
+                          "fontSize": 15.0,
+                          "weight": 600,
+                          "text": "Kabar melalui email",
+                          "lineHeight": 18.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:8129",
+                      "name": "span.cap",
+                      "x": 0.0,
+                      "y": 22.0,
+                      "w": 177.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:8130",
+                          "name": "Ringkasan aktivitas mingguan.",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 177.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Ringkasan aktivitas mingguan.",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:8131",
+                  "name": "div.toggle",
+                  "x": 314.0,
+                  "y": 18.5,
+                  "w": 44.0,
+                  "h": 26.0,
+                  "bg": 4291416534,
+                  "radius": 13.0,
+                  "children": [
+                    {
+                      "id": "2481:8132",
+                      "name": "::after",
+                      "x": 3.0,
+                      "y": 3.0,
+                      "w": 20.0,
+                      "h": 20.0,
+                      "bg": 4294967295,
+                      "radius": 10.0,
+                      "shadow": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:8133",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 387.35,
+          "w": 358.0,
+          "h": 78.4,
+          "bg": 4293326331,
+          "border": 4291685366,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:8134",
+              "name": "span:margin",
+              "x": 13.0,
+              "y": 13.0,
+              "w": 18.0,
+              "h": 19.0,
+              "children": [
+                {
+                  "id": "2481:8135",
+                  "name": "Frame",
+                  "x": 0.0,
+                  "y": 1.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/fc303.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:8138",
+              "name": "div.col",
+              "x": 41.0,
+              "y": 13.0,
+              "w": 299.0,
+              "h": 52.4,
+              "children": [
+                {
+                  "id": "2481:8139",
+                  "name": "span",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 299.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:8140",
+                      "name": "Notifikasi keamanan tetap dikirim",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 220.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 700,
+                      "text": "Notifikasi keamanan tetap dikirim",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:8141",
+                  "name": "span.cap",
+                  "x": 0.0,
+                  "y": 18.4,
+                  "w": 299.0,
+                  "h": 34.0,
+                  "children": [
+                    {
+                      "id": "2481:8142",
+                      "name": "Pemberitahuan terkait keamanan akun tidak dapat dimatikan.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 299.0,
+                      "h": 34.0,
+                      "fontSize": 12.0,
+                      "weight": 400,
+                      "text": "Pemberitahuan terkait keamanan akun tidak dapat\ndimatikan.",
+                      "lineHeight": 16.8
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:8143",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 753.58,
+      "w": 390.0,
+      "h": 93.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "children": [
+        {
+          "id": "2481:8144",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:8145",
+              "name": "Simpan pengaturan",
+              "x": 107.0,
+              "y": 15.0,
+              "w": 144.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Simpan pengaturan",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

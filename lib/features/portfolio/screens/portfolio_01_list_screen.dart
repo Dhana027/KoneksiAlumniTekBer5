@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:fp_tekber_kel5/core/theme/app_colors.dart';
@@ -6,6 +5,7 @@ import '../data/portfolio_repository.dart';
 import '../models/portfolio.dart';
 import '../widgets/portfolio_app_bar.dart';
 import 'portfolio_02_detail_screen.dart';
+import 'portfolio_03_create_screen.dart';
 
 class PortfolioListScreen extends StatefulWidget {
   final PortfolioRepository? repository;
@@ -67,21 +67,17 @@ class _PortfolioListScreenState extends State<PortfolioListScreen> {
   List<Portfolio> get _visiblePortfolios =>
       _portfolios.where(_selectedFilter.matches).toList();
 
-  void _showNotReadyMessage(String screenName) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('Screen $screenName belum tersedia.')),
-      );
-  }
-
   Future<void> _handleAddTap() async {
     final onAddTap = widget.onAddTap;
-    if (onAddTap == null) {
-      _showNotReadyMessage('Tambah Portofolio');
-      return;
+    if (onAddTap != null) {
+      await onAddTap();
+    } else {
+      await Navigator.of(context).push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (_) => PortfolioCreateScreen(repository: _repository),
+        ),
+      );
     }
-    await onAddTap();
     if (mounted) _loadPortfolios();
   }
 

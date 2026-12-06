@@ -1,0 +1,225 @@
+part of '../../../app/progress/app_view.dart';
+
+mixin AccountActions on FigmaActionHost {
+  @override
+  Future<void> saveAccount() async {
+    await run(() async {
+      if (s.screen == 'ACC-11') {
+        validatePassword(s.value('password'));
+        if (s.value('password') != s.value('confirm_password')) {
+          throw StateError('Konfirmasi kata sandi tidak sama.');
+        }
+        await s.repo.password(s.value('current_password'), s.value('password'));
+        toast('Kata sandi diperbarui.');
+        await s.go('ACC-01');
+        return;
+      }
+      if (['ACC-09', 'ACC-10'].contains(s.screen)) {
+        await s.repo.save('profile_settings', {
+          'user_id': s.repo.uid,
+          ...{for (final k in settingFields[s.screen]!) k: s.setting(k)},
+        }, conflict: 'user_id');
+        await s.refresh('profile_settings');
+        toast('Pengaturan tersimpan.');
+        return;
+      }
+      final row = <String, dynamic>{'id': s.repo.uid};
+      for (final k in formFields[s.screen] ?? <String>[]) {
+        final value = s.value(k).trim();
+        if (k == 'full_name') require(value, 'Nama tidak boleh kosong.');
+        row[k] = k.endsWith('_year')
+            ? year(value)
+            : k == 'interests'
+            ? value
+                  .split(',')
+                  .map((v) => v.trim())
+                  .where((v) => v.isNotEmpty)
+                  .toList()
+            : value.isEmpty
+            ? null
+            : k.endsWith('_url')
+            ? normalizeUrl(value)
+            : value;
+      }
+      await s.repo.save('profiles', row, conflict: 'id');
+      await s.refresh('profiles');
+      s.changed('profiles');
+      toast('Perubahan tersimpan.');
+      await s.go('ACC-02');
+    });
+  }
+
+  @override
+  Future<void> upload(DesignNode node) async {
+    final bucket = s.screen.startsWith('PRT-')
+        ? 'portfolio-files'
+        : s.screen == 'IKS-03'
+        ? 'activity-photos'
+        : node.plainText == 'Ubah foto'
+        ? 'avatars'
+        : 'cv-documents';
+    final maxCount = bucket == 'activity-photos'
+        ? 5
+        : bucket == 'portfolio-files'
+        ? 3
+        : 1;
+    final result = await FilePicker.platform.pickFiles(
+      allowMultiple: maxCount > 1,
+      withData: true,
+      type: FileType.custom,
+      allowedExtensions: bucket == 'cv-documents'
+          ? ['pdf', 'docx']
+          : bucket == 'portfolio-files'
+          ? ['pdf', 'jpg', 'jpeg', 'png']
+          : ['jpg', 'jpeg', 'png'],
+    );
+    if (result == null) return;
+    if (result.files.length > maxCount) {
+      toast('Maksimal $maxCount file.');
+      return;
+    }
+    final maxMB = bucket == 'cv-documents' && !s.screen.startsWith('MEN-')
+        ? 10
+        : 5;
+    for (final f in result.files) {
+      if (f.bytes == null || f.size == 0 || f.size > maxMB * 1024 * 1024) {
+        toast('Setiap file harus berukuran 1 byte hingga $maxMB MB.');
+        return;
+      }
+    }
+    if (['portfolio-files', 'activity-photos'].contains(bucket)) {
+      pendingFiles[bucket] = result.files;
+      toast(
+        '${result.files.length} file dipilih. File disimpan saat form dikirim.',
+      );
+      return;
+    }
+    await run(() async {
+      final f = result.files.single;
+      final path = await s.repo.upload(bucket, f.name, f.bytes!, maxMB: maxMB);
+      try {
+        if (bucket == 'avatars') {
+          await s.repo.save('profiles', {
+            'id': s.repo.uid,
+            'avatar_path': path,
+          }, conflict: 'id');
+          await s.refresh('profiles');
+          s.changed('profiles');
+          toast('Foto diperbarui.');
+        } else {
+          final old = (await s.repo.load('cv_documents')).firstOrNull;
+          await s.repo.save('cv_documents', {
+            'user_id': s.repo.uid,
+            'file_name': f.name,
+            'storage_path': path,
+            'file_size': f.size,
+          }, conflict: 'user_id');
+          if (old != null) {
+            try {
+              await s.repo.deleteFiles(bucket, [old['storage_path']]);
+            } catch (_) {
+              /* Dokumen baru sudah tersimpan; dokumen lama bisa dibersihkan kemudian. */
+            }
+          }
+          await s.refresh('cv_documents');
+          uploadedCvName = f.name;
+          s.changed('cv_documents');
+          if (s.screen.startsWith('ACC-')) await s.go('ACC-07');
+          toast('CV tersimpan.');
+        }
+      } catch (e) {
+        await s.repo.deleteFiles(bucket, [path]);
+        rethrow;
+      }
+    });
+  }
+
+  @override
+  Future<void> attachFiles(String bucket, String parent) async {
+    final files = pendingFiles[bucket] ?? [];
+    final uploaded = <String>[];
+    final records = <String>[];
+    final table = bucket == 'portfolio-files'
+        ? 'portfolio_files'
+        : 'activity_photos';
+    try {
+      for (var i = 0; i < files.length; i++) {
+        final f = files[i];
+        final path = await s.repo.upload(
+          bucket,
+          f.name,
+          f.bytes!,
+          maxMB: 5,
+          parentId: parent,
+        );
+        uploaded.add(path);
+        final ext = f.extension?.toLowerCase();
+        final mime = ext == 'pdf'
+            ? 'application/pdf'
+            : ext == 'png'
+            ? 'image/png'
+            : 'image/jpeg';
+        final row = await s.repo.insert(table, {
+          if (bucket == 'portfolio-files') 'portfolio_id': parent,
+          if (bucket == 'activity-photos') 'activity_id': parent,
+          if (bucket == 'portfolio-files') 'user_id': s.repo.uid,
+          if (bucket == 'activity-photos') 'uploaded_by': s.repo.uid,
+          if (bucket == 'portfolio-files') 'file_name': f.name,
+          'storage_path': path,
+          'file_size': f.size,
+          'mime_type': mime,
+          'position': i + 1,
+        });
+        records.add(row['id']);
+      }
+    } catch (e) {
+      for (final id in records) {
+        await s.repo.remove(table, id);
+      }
+      await s.repo.deleteFiles(bucket, uploaded);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> openCv({String? userId}) async {
+    await run(() async {
+      if (s.repo.demo) {
+        await s.go('ACC-08');
+        return;
+      }
+      final rows = userId == null
+          ? await s.repo.load('cv_documents')
+          : await s.repo.profileDetails(userId, 'cv_documents');
+      if (rows.isEmpty) {
+        throw StateError(
+          'CV belum tersedia atau pemilik belum mengizinkan akses.',
+        );
+      }
+      final url = await s.repo.signedUrl(
+        'cv-documents',
+        rows.first['storage_path'],
+      );
+      await openLink(url);
+    });
+  }
+
+  @override
+  Future<void> deleteCv() async {
+    await run(() async {
+      final rows = await s.repo.load('cv_documents');
+      if (rows.isEmpty) return;
+      if (!s.repo.demo) {
+        await s.repo.client!
+            .from('cv_documents')
+            .delete()
+            .eq('user_id', s.repo.uid);
+      } else {
+        s.repo.local['cv_documents'] = [];
+      }
+      await s.repo.deleteFiles('cv-documents', [rows.first['storage_path']]);
+      s.changed('cv_documents');
+      await s.go('ACC-06');
+    });
+  }
+}
