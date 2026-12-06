@@ -1,0 +1,790 @@
+{
+  "id": "2481:7453",
+  "name": "ACC-04 · Pendidikan & Karier (Alumni)",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 844.0,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:7454",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:7455",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:7456",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:7457",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:7458",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:7463",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:7465",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:7469",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:7470",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 217.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:7471",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:7472",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:7475",
+              "name": "Pendidikan & karier",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 173.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Pendidikan & karier",
+              "lineHeight": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:7476",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 650.86,
+      "children": [
+        {
+          "id": "2481:7477",
+          "name": "div.col",
+          "x": 16.0,
+          "y": 15.25,
+          "w": 358.0,
+          "h": 81.99,
+          "children": [
+            {
+              "id": "2481:7478",
+              "name": "div",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 32.0,
+              "children": [
+                {
+                  "id": "2481:7479",
+                  "name": "Cerita profesionalmu.",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 32.0,
+                  "fontSize": 26.0,
+                  "letterSpacing": -0.3,
+                  "weight": 700,
+                  "text": "Cerita profesionalmu.",
+                  "lineHeight": 31.2
+                }
+              ]
+            },
+            {
+              "id": "2481:7480",
+              "name": "div.body",
+              "x": 0.0,
+              "y": 39.99,
+              "w": 358.0,
+              "h": 42.0,
+              "children": [
+                {
+                  "id": "2481:7481",
+                  "name": "Lengkapi informasi agar mahasiswa dapat belajar dari pengalamanmu.",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 42.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "text": "Lengkapi informasi agar mahasiswa dapat belajar\ndari pengalamanmu.",
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:7482",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 113.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:7483",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:7484",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:7485",
+                      "name": "Departemen *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Departemen *",
+                      "runs": [
+                        {
+                          "text": "Departemen ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:7486",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:7487",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:7488",
+                      "name": "Sistem Informasi",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Sistem Informasi",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:7489",
+                  "name": "Frame",
+                  "x": 325.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/1e561.svg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:7491",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 198.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:7492",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:7493",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:7494",
+                      "name": "Tahun lulus *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Tahun lulus *",
+                      "runs": [
+                        {
+                          "text": "Tahun lulus ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:7495",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:7496",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:7497",
+                      "name": "2022",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "2022",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:7498",
+                  "name": "Frame",
+                  "x": 325.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/1e561.svg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:7500",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 283.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:7501",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:7502",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:7503",
+                      "name": "Posisi saat ini",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Posisi saat ini",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:7504",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:7505",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 328.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:7506",
+                      "name": "Product Designer",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 328.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Product Designer",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:7507",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 368.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:7508",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:7509",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:7510",
+                      "name": "Perusahaan / organisasi",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Perusahaan / organisasi",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:7511",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:7512",
+                  "name": "Frame",
+                  "x": 15.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/f124a.svg"
+                },
+                {
+                  "id": "2481:7518",
+                  "name": "span.grow",
+                  "x": 43.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:7519",
+                      "name": "Studio Reka",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Studio Reka",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:7520",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 453.24,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "2481:7521",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "2481:7522",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:7523",
+                      "name": "LinkedIn / portofolio",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "LinkedIn / portofolio",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:7524",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:7525",
+                  "name": "Frame",
+                  "x": 15.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/de8d9.svg"
+                },
+                {
+                  "id": "2481:7528",
+                  "name": "span.grow",
+                  "x": 43.0,
+                  "y": 16.0,
+                  "w": 300.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:7529",
+                      "name": "linkedin.com/in/nadia-putri",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 300.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "linkedin.com/in/nadia-putri",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:7530",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 538.24,
+          "w": 358.0,
+          "h": 78.4,
+          "bg": 4293326331,
+          "border": 4291685366,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:7531",
+              "name": "span:margin",
+              "x": 13.0,
+              "y": 13.0,
+              "w": 18.0,
+              "h": 19.0,
+              "children": [
+                {
+                  "id": "2481:7532",
+                  "name": "Frame",
+                  "x": 0.0,
+                  "y": 1.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/ef09e.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:7536",
+              "name": "div.col",
+              "x": 41.0,
+              "y": 13.0,
+              "w": 297.0,
+              "h": 52.4,
+              "children": [
+                {
+                  "id": "2481:7537",
+                  "name": "span",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 297.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "2481:7538",
+                      "name": "Data akademik",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 97.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 700,
+                      "text": "Data akademik",
+                      "lineHeight": 15.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:7539",
+                  "name": "span.cap",
+                  "x": 0.0,
+                  "y": 18.4,
+                  "w": 297.0,
+                  "h": 34.0,
+                  "children": [
+                    {
+                      "id": "2481:7540",
+                      "name": "Jika NRP atau tahun lulus perlu dikoreksi, hubungi pengelola.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 297.0,
+                      "h": 34.0,
+                      "fontSize": 12.0,
+                      "weight": 400,
+                      "text": "Jika NRP atau tahun lulus perlu dikoreksi, hubungi\npengelola.",
+                      "lineHeight": 16.8
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:7541",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 750.86,
+      "w": 390.0,
+      "h": 93.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "children": [
+        {
+          "id": "2481:7542",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7543",
+              "name": "Simpan perubahan",
+              "x": 109.5,
+              "y": 15.0,
+              "w": 139.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Simpan perubahan",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

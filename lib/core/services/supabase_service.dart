@@ -10,7 +10,7 @@ class SupabaseService {
     required String anonKey,
   }) async {
     if (_initialized) return;
-    await Supabase.initialize(url: url, anonKey: anonKey);
+    await Supabase.initialize(url: url, publishableKey: anonKey);
     _initialized = true;
   }
 
