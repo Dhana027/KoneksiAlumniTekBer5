@@ -102,7 +102,10 @@ class _Mentoring02RequestFormScreenState
   }
 
   Future<void> _pickStart() async {
-    final picked = await pickMentoringDateTime(context, initial: _proposedStart);
+    final picked = await pickMentoringDateTime(
+      context,
+      initial: _proposedStart,
+    );
     if (picked == null) return;
     setState(() {
       _proposedStart = picked;
@@ -339,7 +342,10 @@ class _Mentoring02RequestFormScreenState
             const SizedBox(height: 8),
             Text(
               _slotError!,
-              style: GoogleFonts.workSans(fontSize: 12, color: AppColors.warning),
+              style: GoogleFonts.workSans(
+                fontSize: 12,
+                color: AppColors.warning,
+              ),
             ),
           ],
           if (_scheduleError != null) ...[
@@ -367,9 +373,9 @@ class _Mentoring02RequestFormScreenState
         borderRadius: BorderRadius.circular(8),
         onTap: enabled
             ? () => setState(() {
-                  _mode = mode;
-                  _scheduleError = null;
-                })
+                _mode = mode;
+                _scheduleError = null;
+              })
             : null,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -572,7 +578,8 @@ class _MentorSummary extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 6,
                     children: [
-                      for (final t in mentor.topics.take(3)) TopicChip(label: t),
+                      for (final t in mentor.topics.take(3))
+                        TopicChip(label: t),
                     ],
                   ),
                 ],
@@ -625,7 +632,9 @@ class _DateTimeBox extends StatelessWidget {
               style: GoogleFonts.workSans(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: value == null ? AppColors.textHint : AppColors.textPrimary,
+                color: value == null
+                    ? AppColors.textHint
+                    : AppColors.textPrimary,
               ),
             ),
           ],

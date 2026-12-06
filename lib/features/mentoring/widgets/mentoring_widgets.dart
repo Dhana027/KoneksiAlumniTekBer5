@@ -39,8 +39,18 @@ void navigateFromMentoringTab(BuildContext context, int index) {
 
 const _days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 const _months = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'Mei',
+  'Jun',
+  'Jul',
+  'Agu',
+  'Sep',
+  'Okt',
+  'Nov',
+  'Des',
 ];
 
 String _two(int n) => n.toString().padLeft(2, '0');
@@ -50,12 +60,14 @@ String formatMentoringDate(DateTime date) =>
     '${_days[date.weekday - 1]}, ${date.day} ${_months[date.month - 1]} ${date.year}';
 
 /// Contoh: "14.00".
-String formatMentoringTime(DateTime date) => '${_two(date.hour)}.${_two(date.minute)}';
+String formatMentoringTime(DateTime date) =>
+    '${_two(date.hour)}.${_two(date.minute)}';
 
 /// Contoh: "Sen, 8 Des 2026 • 14.00–15.00 WIB".
 String formatMentoringRange(DateTime? start, DateTime? end) {
   if (start == null) return 'Belum dijadwalkan';
-  final sameDay = end != null &&
+  final sameDay =
+      end != null &&
       start.year == end.year &&
       start.month == end.month &&
       start.day == end.day;
@@ -116,16 +128,31 @@ class MentoringStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (IconData icon, Color bg, Color fg) = switch (status) {
-      MentoringStatus.pending =>
-        (Icons.hourglass_empty, AppColors.warningLight, AppColors.warning),
-      MentoringStatus.accepted =>
-        (Icons.event_available, AppColors.lightBlue, AppColors.primaryDark),
-      MentoringStatus.completed =>
-        (Icons.check_circle_outline, AppColors.successLight, AppColors.success),
-      MentoringStatus.rejected =>
-        (Icons.cancel_outlined, AppColors.errorLight, AppColors.error),
-      MentoringStatus.cancelled =>
-        (Icons.block, AppColors.tagBg, AppColors.textSecondary),
+      MentoringStatus.pending => (
+        Icons.hourglass_empty,
+        AppColors.warningLight,
+        AppColors.warning,
+      ),
+      MentoringStatus.accepted => (
+        Icons.event_available,
+        AppColors.lightBlue,
+        AppColors.primaryDark,
+      ),
+      MentoringStatus.completed => (
+        Icons.check_circle_outline,
+        AppColors.successLight,
+        AppColors.success,
+      ),
+      MentoringStatus.rejected => (
+        Icons.cancel_outlined,
+        AppColors.errorLight,
+        AppColors.error,
+      ),
+      MentoringStatus.cancelled => (
+        Icons.block,
+        AppColors.tagBg,
+        AppColors.textSecondary,
+      ),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -309,7 +336,8 @@ class MentoringInfoRow extends StatelessWidget {
 }
 
 /// Judul halaman dengan tombol kembali, gaya sub-halaman.
-class MentoringSubAppBar extends StatelessWidget implements PreferredSizeWidget {
+class MentoringSubAppBar extends StatelessWidget
+    implements PreferredSizeWidget {
   const MentoringSubAppBar({required this.title, super.key});
 
   final String title;

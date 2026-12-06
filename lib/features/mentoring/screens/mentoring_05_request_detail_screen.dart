@@ -54,7 +54,8 @@ class _Mentoring05RequestDetailScreenState
     super.didChangeDependencies();
     if (_requestId != null) return;
     final arg = ModalRoute.of(context)?.settings.arguments;
-    _requestId = widget.requestId ??
+    _requestId =
+        widget.requestId ??
         (arg is String ? arg : (arg is MentoringRequest ? arg.id : null));
     if (_requestId == null) {
       _isLoading = false;
@@ -107,9 +108,8 @@ class _Mentoring05RequestDetailScreenState
         meetingUrl: meetingUrl,
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(successMessage)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(successMessage)));
       await _load();
     } on MentoringException catch (e) {
       if (!mounted) return;
@@ -146,7 +146,11 @@ class _Mentoring05RequestDetailScreenState
       destructive: true,
     );
     if (note == null) return;
-    await _runAction('reject', note: note, successMessage: 'Pengajuan ditolak.');
+    await _runAction(
+      'reject',
+      note: note,
+      successMessage: 'Pengajuan ditolak.',
+    );
   }
 
   Future<void> _onAccept() async {
@@ -209,7 +213,11 @@ class _Mentoring05RequestDetailScreenState
       confirmLabel: 'Tandai Selesai',
     );
     if (note == null) return;
-    await _runAction('complete', note: note, successMessage: 'Sesi ditandai selesai.');
+    await _runAction(
+      'complete',
+      note: note,
+      successMessage: 'Sesi ditandai selesai.',
+    );
   }
 
   /// Mengembalikan isi catatan ('' jika kosong), atau null bila dibatalkan.
@@ -226,7 +234,10 @@ class _Mentoring05RequestDetailScreenState
       builder: (ctx) => AlertDialog(
         title: Text(
           title,
-          style: GoogleFonts.workSans(fontSize: 18, fontWeight: FontWeight.w700),
+          style: GoogleFonts.workSans(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -256,8 +267,9 @@ class _Mentoring05RequestDetailScreenState
           FilledButton(
             style: FilledButton.styleFrom(
               minimumSize: const Size(0, 44),
-              backgroundColor:
-                  destructive ? AppColors.error : AppColors.primary,
+              backgroundColor: destructive
+                  ? AppColors.error
+                  : AppColors.primary,
             ),
             onPressed: () => Navigator.pop(ctx, controller.text.trim()),
             child: Text(confirmLabel),
@@ -334,11 +346,16 @@ class _Mentoring05RequestDetailScreenState
                   MentoringInfoRow(
                     icon: Icons.event_available,
                     label: 'Jadwal terkonfirmasi',
-                    value: formatMentoringRange(r.confirmedStart, r.confirmedEnd),
+                    value: formatMentoringRange(
+                      r.confirmedStart,
+                      r.confirmedEnd,
+                    ),
                   ),
                 MentoringInfoRow(
                   icon: Icons.schedule,
-                  label: r.slotId != null ? 'Slot mentor dipilih' : 'Waktu diusulkan',
+                  label: r.slotId != null
+                      ? 'Slot mentor dipilih'
+                      : 'Waktu diusulkan',
                   value: r.proposedStart == null
                       ? 'Didiskusikan lewat catatan ketersediaan'
                       : formatMentoringRange(r.proposedStart, r.proposedEnd),
@@ -412,12 +429,14 @@ class _Mentoring05RequestDetailScreenState
 
   Widget _buildStatusBanner(MentoringRequest r, bool asMentor) {
     final text = switch (r.status) {
-      MentoringStatus.pending => asMentor
-          ? 'Mahasiswa menunggu responsmu. Terima atau tolak pengajuan ini.'
-          : 'Pengajuanmu sedang ditinjau mentor.',
-      MentoringStatus.accepted => asMentor
-          ? 'Sesi sudah diterima. Pastikan tautan pertemuan sudah diisi.'
-          : 'Pengajuanmu diterima! Cek jadwal dan tautan pertemuan di bawah.',
+      MentoringStatus.pending =>
+        asMentor
+            ? 'Mahasiswa menunggu responsmu. Terima atau tolak pengajuan ini.'
+            : 'Pengajuanmu sedang ditinjau mentor.',
+      MentoringStatus.accepted =>
+        asMentor
+            ? 'Sesi sudah diterima. Pastikan tautan pertemuan sudah diisi.'
+            : 'Pengajuanmu diterima! Cek jadwal dan tautan pertemuan di bawah.',
       MentoringStatus.rejected => 'Pengajuan ini ditolak oleh mentor.',
       MentoringStatus.cancelled => 'Sesi ini sudah dibatalkan.',
       MentoringStatus.completed => 'Sesi mentoring sudah selesai.',
@@ -499,9 +518,9 @@ class _Mentoring05RequestDetailScreenState
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: url));
               if (!mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Tautan disalin.')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('Tautan disalin.')));
             },
           ),
         ],
@@ -518,32 +537,42 @@ class _Mentoring05RequestDetailScreenState
         r.confirmedEnd != null && r.confirmedEnd!.isBefore(DateTime.now());
 
     if (asMentor && r.status == MentoringStatus.pending) {
-      buttons.add(Row(
-        children: [
-          Expanded(child: _outlined('Tolak', _onReject, destructive: true)),
-          const SizedBox(width: 12),
-          Expanded(child: _filled('Terima', _onAccept)),
-        ],
-      ));
+      buttons.add(
+        Row(
+          children: [
+            Expanded(child: _outlined('Tolak', _onReject, destructive: true)),
+            const SizedBox(width: 12),
+            Expanded(child: _filled('Terima', _onAccept)),
+          ],
+        ),
+      );
     } else if (asMentor && r.status == MentoringStatus.accepted) {
       if (sessionOver) {
         buttons.add(_filled('Tandai Selesai', _onComplete));
       } else {
-        buttons.add(_filled(
-          (r.meetingUrl ?? '').isEmpty ? 'Isi Tautan Pertemuan' : 'Ubah Info Pertemuan',
-          _onSetMeeting,
-        ));
+        buttons.add(
+          _filled(
+            (r.meetingUrl ?? '').isEmpty
+                ? 'Isi Tautan Pertemuan'
+                : 'Ubah Info Pertemuan',
+            _onSetMeeting,
+          ),
+        );
       }
       buttons.add(const SizedBox(height: 8));
       buttons.add(_outlined('Batalkan Sesi', _onCancel, destructive: true));
     } else if (!asMentor &&
         (r.status == MentoringStatus.pending ||
             r.status == MentoringStatus.accepted)) {
-      buttons.add(_outlined(
-        r.status == MentoringStatus.pending ? 'Batalkan Pengajuan' : 'Batalkan Sesi',
-        _onCancel,
-        destructive: true,
-      ));
+      buttons.add(
+        _outlined(
+          r.status == MentoringStatus.pending
+              ? 'Batalkan Pengajuan'
+              : 'Batalkan Sesi',
+          _onCancel,
+          destructive: true,
+        ),
+      );
     }
 
     if (buttons.isEmpty) return null;
@@ -567,14 +596,21 @@ class _Mentoring05RequestDetailScreenState
         child: _isActing
             ? const SizedBox.square(
                 dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
               )
             : Text(label),
       ),
     );
   }
 
-  Widget _outlined(String label, VoidCallback onPressed, {bool destructive = false}) {
+  Widget _outlined(
+    String label,
+    VoidCallback onPressed, {
+    bool destructive = false,
+  }) {
     final color = destructive ? AppColors.error : AppColors.primary;
     return SizedBox(
       width: double.infinity,
@@ -585,7 +621,10 @@ class _Mentoring05RequestDetailScreenState
           foregroundColor: color,
           side: BorderSide(color: color),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: GoogleFonts.workSans(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.workSans(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         child: Text(label),
       ),
@@ -738,7 +777,8 @@ class _AcceptSheetState extends State<_AcceptSheet> {
       error = 'Waktu mulai harus di masa depan.';
     } else if (!_end!.isAfter(_start!)) {
       error = 'Waktu selesai harus setelah waktu mulai.';
-    } else if (url.isNotEmpty && !RegExp(r'^https?://', caseSensitive: false).hasMatch(url)) {
+    } else if (url.isNotEmpty &&
+        !RegExp(r'^https?://', caseSensitive: false).hasMatch(url)) {
       error = 'Tautan harus diawali http:// atau https://';
     }
     if (error != null) {
@@ -772,14 +812,18 @@ class _AcceptSheetState extends State<_AcceptSheet> {
           children: [
             Text(
               'Terima Pengajuan',
-              style: GoogleFonts.workSans(fontSize: 18, fontWeight: FontWeight.w700),
+              style: GoogleFonts.workSans(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 4),
             Text(
-              widget.lockTime
-                  ? 'Waktu mengikuti slot yang dipilih mahasiswa.'
-                  : 'Konfirmasi waktu sesi. Kamu bisa menyesuaikan dari usulan mahasiswa.',
-              style: GoogleFonts.workSans(fontSize: 13, color: AppColors.textSecondary),
+              widget.lockTime ? 'Waktu mengikuti slot yang dipilih mahasiswa.' : 'Konfirmasi waktu sesi. Kamu bisa menyesuaikan dari usulan mahasiswa.',
+              style: GoogleFonts.workSans(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+              ),
             ),
             const SizedBox(height: 16),
             Row(
@@ -815,17 +859,25 @@ class _AcceptSheetState extends State<_AcceptSheet> {
               controller: _noteController,
               maxLines: 2,
               style: GoogleFonts.workSans(fontSize: 14),
-              decoration: mentoringInputDecoration('Pesan untuk mahasiswa (opsional)'),
+              decoration: mentoringInputDecoration(
+                'Pesan untuk mahasiswa (opsional)',
+              ),
             ),
             if (_error != null) ...[
               const SizedBox(height: 8),
               Text(
                 _error!,
-                style: GoogleFonts.workSans(fontSize: 12, color: AppColors.error),
+                style: GoogleFonts.workSans(
+                  fontSize: 12,
+                  color: AppColors.error,
+                ),
               ),
             ],
             const SizedBox(height: 16),
-            FilledButton(onPressed: _submit, child: const Text('Terima Pengajuan')),
+            FilledButton(
+              onPressed: _submit,
+              child: const Text('Terima Pengajuan'),
+            ),
           ],
         ),
       ),
@@ -845,10 +897,12 @@ class _MeetingSheet extends StatefulWidget {
 }
 
 class _MeetingSheetState extends State<_MeetingSheet> {
-  late final TextEditingController _url =
-      TextEditingController(text: widget.initialUrl);
-  late final TextEditingController _notes =
-      TextEditingController(text: widget.initialNotes);
+  late final TextEditingController _url = TextEditingController(
+    text: widget.initialUrl,
+  );
+  late final TextEditingController _notes = TextEditingController(
+    text: widget.initialNotes,
+  );
   String? _error;
 
   @override
@@ -860,7 +914,8 @@ class _MeetingSheetState extends State<_MeetingSheet> {
 
   void _submit() {
     final url = _url.text.trim();
-    if (url.isNotEmpty && !RegExp(r'^https?://', caseSensitive: false).hasMatch(url)) {
+    if (url.isNotEmpty &&
+        !RegExp(r'^https?://', caseSensitive: false).hasMatch(url)) {
       setState(() => _error = 'Tautan harus diawali http:// atau https://');
       return;
     }
@@ -882,7 +937,10 @@ class _MeetingSheetState extends State<_MeetingSheet> {
         children: [
           Text(
             'Informasi Pertemuan',
-            style: GoogleFonts.workSans(fontSize: 18, fontWeight: FontWeight.w700),
+            style: GoogleFonts.workSans(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: 16),
           TextField(
@@ -937,7 +995,13 @@ class _TimeTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: GoogleFonts.workSans(fontSize: 12, color: AppColors.textSecondary)),
+            Text(
+              label,
+              style: GoogleFonts.workSans(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+              ),
+            ),
             const SizedBox(height: 4),
             Text(
               value == null
@@ -946,7 +1010,9 @@ class _TimeTile extends StatelessWidget {
               style: GoogleFonts.workSans(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: value == null ? AppColors.textHint : AppColors.textPrimary,
+                color: value == null
+                    ? AppColors.textHint
+                    : AppColors.textPrimary,
               ),
             ),
           ],

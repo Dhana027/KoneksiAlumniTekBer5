@@ -190,20 +190,23 @@ class _Mentoring01HubScreenState extends State<Mentoring01HubScreen> {
           controller: _searchController,
           onChanged: (v) => setState(() => _query = v),
           style: GoogleFonts.workSans(fontSize: 14),
-          decoration: mentoringInputDecoration(
-            'Cari nama, perusahaan, atau topik...',
-          ).copyWith(
-            prefixIcon: const Icon(Icons.search, color: AppColors.textSecondary),
-            suffixIcon: _query.isEmpty
-                ? null
-                : IconButton(
-                    icon: const Icon(Icons.close, size: 18),
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() => _query = '');
-                    },
+          decoration:
+              mentoringInputDecoration('Cari nama, perusahaan, atau topik...')
+                  .copyWith(
+                    prefixIcon: const Icon(
+                      Icons.search,
+                      color: AppColors.textSecondary,
+                    ),
+                    suffixIcon: _query.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.close, size: 18),
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _query = '');
+                            },
+                          ),
                   ),
-          ),
         ),
         if (_allTopics.isNotEmpty) ...[
           const SizedBox(height: 12),

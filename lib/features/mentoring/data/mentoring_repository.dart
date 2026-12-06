@@ -26,7 +26,7 @@ class MentoringException implements Exception {
 /// Screen tidak boleh memanggil Supabase langsung, cukup lewat class ini.
 class MentoringRepository {
   MentoringRepository({SupabaseClient? client})
-      : _client = client ?? Supabase.instance.client;
+    : _client = client ?? Supabase.instance.client;
 
   final SupabaseClient _client;
 
@@ -93,8 +93,9 @@ class MentoringRepository {
           .from('mentoring_requests')
           .select(MentoringRequest.columns)
           .order('created_at', ascending: false);
-      final requests =
-          rows.map<MentoringRequest>(MentoringRequest.fromMap).toList();
+      final requests = rows
+          .map<MentoringRequest>(MentoringRequest.fromMap)
+          .toList();
       return _attachNames(requests);
     }, fallback: 'Daftar pengajuan belum dapat dimuat.');
   }
@@ -129,17 +130,22 @@ class MentoringRepository {
   }) async {
     _requireLogin();
     return _guard(() async {
-      final result = await _client.rpc('request_mentoring', params: {
-        'p_mentor_id': mentorId,
-        'p_goals': goals.trim(),
-        'p_preparation': preparation.trim(),
-        'p_availability_notes': availabilityNotes.trim(),
-        'p_slot_id': slotId,
-        'p_proposed_start':
-            slotId == null ? proposedStart?.toUtc().toIso8601String() : null,
-        'p_proposed_end':
-            slotId == null ? proposedEnd?.toUtc().toIso8601String() : null,
-      });
+      final result = await _client.rpc(
+        'request_mentoring',
+        params: {
+          'p_mentor_id': mentorId,
+          'p_goals': goals.trim(),
+          'p_preparation': preparation.trim(),
+          'p_availability_notes': availabilityNotes.trim(),
+          'p_slot_id': slotId,
+          'p_proposed_start': slotId == null
+              ? proposedStart?.toUtc().toIso8601String()
+              : null,
+          'p_proposed_end': slotId == null
+              ? proposedEnd?.toUtc().toIso8601String()
+              : null,
+        },
+      );
       return result.toString();
     }, fallback: 'Pengajuan belum dapat dikirim.');
   }
@@ -156,14 +162,17 @@ class MentoringRepository {
   }) async {
     _requireLogin();
     await _guard(() async {
-      await _client.rpc('respond_mentoring', params: {
-        'p_request_id': requestId,
-        'p_action': action,
-        'p_note': _nullIfBlank(note),
-        'p_start': start?.toUtc().toIso8601String(),
-        'p_end': end?.toUtc().toIso8601String(),
-        'p_meeting_url': _nullIfBlank(meetingUrl),
-      });
+      await _client.rpc(
+        'respond_mentoring',
+        params: {
+          'p_request_id': requestId,
+          'p_action': action,
+          'p_note': _nullIfBlank(note),
+          'p_start': start?.toUtc().toIso8601String(),
+          'p_end': end?.toUtc().toIso8601String(),
+          'p_meeting_url': _nullIfBlank(meetingUrl),
+        },
+      );
     }, fallback: 'Aksi belum dapat diproses.');
   }
 
@@ -217,7 +226,10 @@ class MentoringRepository {
     return value.trim();
   }
 
-  Future<T> _guard<T>(Future<T> Function() run, {required String fallback}) async {
+  Future<T> _guard<T>(
+    Future<T> Function() run, {
+    required String fallback,
+  }) async {
     try {
       return await run();
     } on MentoringException {

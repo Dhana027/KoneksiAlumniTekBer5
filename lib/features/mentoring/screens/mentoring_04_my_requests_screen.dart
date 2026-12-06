@@ -72,10 +72,8 @@ class _Mentoring04MyRequestsScreenState
       : _requests.where((r) => r.status == status).length;
 
   Future<void> _openDetail(MentoringRequest request) async {
-    await Navigator.of(context).pushNamed(
-      MentoringRoutes.detail,
-      arguments: request.id,
-    );
+    await Navigator.of(context)
+        .pushNamed(MentoringRoutes.detail, arguments: request.id);
     // Status bisa berubah di halaman detail, jadi muat ulang.
     if (mounted) _load();
   }
@@ -171,9 +169,8 @@ class _Mentoring04MyRequestsScreenState
           actionLabel: _requests.isEmpty ? 'Cari Mentor' : null,
           onAction: _requests.isEmpty
               ? () => Navigator.of(context).popUntil(
-                    (r) =>
-                        r.settings.name == MentoringRoutes.hub || r.isFirst,
-                  )
+                  (r) => r.settings.name == MentoringRoutes.hub || r.isFirst,
+                )
               : null,
         ),
       );
@@ -250,7 +247,8 @@ class _RequestCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          request.otherPartyName ?? (asMentor ? 'Mahasiswa' : 'Mentor'),
+                          request.otherPartyName ??
+                              (asMentor ? 'Mahasiswa' : 'Mentor'),
                           style: GoogleFonts.workSans(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,

@@ -77,8 +77,8 @@ class Mentoring03RequestConfirmationScreen extends StatelessWidget {
                 data == null
                     ? 'Pengajuan mentoringmu sudah dikirim ke mentor.'
                     : 'Pengajuan mentoringmu sudah dikirim ke '
-                        '${data.mentor.fullName}. Kamu akan mendapat '
-                        'notifikasi saat mentor merespons.',
+                          '${data.mentor.fullName}. Kamu akan mendapat '
+                          'notifikasi saat mentor merespons.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.workSans(
                   fontSize: 14,
@@ -98,7 +98,8 @@ class Mentoring03RequestConfirmationScreen extends StatelessWidget {
                       MentoringInfoRow(
                         icon: Icons.person_outline,
                         label: 'Mentor',
-                        value: '${data.mentor.fullName}\n${data.mentor.roleLine}',
+                        value:
+                            '${data.mentor.fullName}\n${data.mentor.roleLine}',
                       ),
                       MentoringInfoRow(
                         icon: Icons.event_outlined,
@@ -120,13 +121,11 @@ class Mentoring03RequestConfirmationScreen extends StatelessWidget {
                 title: 'Langkah Selanjutnya',
                 child: Column(
                   children: [
-                    _StepRow(
-                      number: '1',
-                      text: 'Mentor meninjau pengajuanmu.',
-                    ),
+                    _StepRow(number: '1', text: 'Mentor meninjau pengajuanmu.'),
                     _StepRow(
                       number: '2',
-                      text: 'Jika diterima, jadwal dan tautan pertemuan '
+                      text:
+                          'Jika diterima, jadwal dan tautan pertemuan '
                           'akan dikonfirmasi.',
                     ),
                     _StepRow(

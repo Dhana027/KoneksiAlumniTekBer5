@@ -21,7 +21,8 @@ class MentorSlot {
   final String meetingMode;
   final bool isOpen;
 
-  String get meetingModeLabel => meetingMode == 'offline' ? 'Tatap muka' : 'Online';
+  String get meetingModeLabel =>
+      meetingMode == 'offline' ? 'Tatap muka' : 'Online';
 
   factory MentorSlot.fromMap(Map<String, dynamic> map) {
     return MentorSlot(
