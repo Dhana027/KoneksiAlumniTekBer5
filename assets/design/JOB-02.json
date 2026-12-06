@@ -1,0 +1,1668 @@
+{
+  "id": "2481:11828",
+  "name": "JOB-02 · Detail Lowongan",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 1372.5,
+  "bg": 4294507002,
+  "children": [
+    {
+      "id": "2481:11829",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294507002,
+      "children": [
+        {
+          "id": "2481:11830",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:11831",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:11832",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:11833",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:11838",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:11840",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:11844",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:11845",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 187.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:11846",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:11847",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:11850",
+              "name": "Detail lowongan",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 143.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Detail lowongan",
+              "lineHeight": 21.0
+            }
+          ]
+        },
+        {
+          "id": "2481:11851",
+          "name": "div.iconbtn",
+          "x": 334.0,
+          "y": 7.5,
+          "w": 40.0,
+          "h": 40.0,
+          "radius": 20.0,
+          "children": [
+            {
+              "id": "2481:11852",
+              "name": "Frame",
+              "x": 9.0,
+              "y": 9.0,
+              "w": 22.0,
+              "h": 22.0,
+              "asset": "assets/figma/47c8a.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:11854",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 1091.5,
+      "children": [
+        {
+          "id": "2481:11855",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 16.0,
+          "w": 358.0,
+          "h": 266.0,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:11856",
+              "name": "div.col",
+              "x": 17.0,
+              "y": 17.0,
+              "w": 324.0,
+              "h": 232.0,
+              "children": [
+                {
+                  "id": "2481:11857",
+                  "name": "div.row",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 324.0,
+                  "h": 73.0,
+                  "children": [
+                    {
+                      "id": "2481:11858",
+                      "name": "company_logo.jpg",
+                      "x": 0.0,
+                      "y": 8.5,
+                      "w": 56.0,
+                      "h": 56.0,
+                      "radius": 12.0,
+                      "asset": "assets/figma/d08d7.png"
+                    },
+                    {
+                      "id": "2481:11859",
+                      "name": "div.col",
+                      "x": 68.0,
+                      "y": 0.0,
+                      "w": 250.61,
+                      "h": 73.0,
+                      "children": [
+                        {
+                          "id": "2481:11860",
+                          "name": "div.row",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 250.61,
+                          "h": 28.0,
+                          "children": [
+                            {
+                              "id": "2481:11861",
+                              "name": "span.chip",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 70.0,
+                              "h": 28.0,
+                              "bg": 4290701823,
+                              "radius": 999.0,
+                              "children": [
+                                {
+                                  "id": "2481:11862",
+                                  "name": "Remote",
+                                  "x": 12.0,
+                                  "y": 7.0,
+                                  "w": 46.0,
+                                  "h": 14.0,
+                                  "fontSize": 12.0,
+                                  "weight": 600,
+                                  "text": "Remote",
+                                  "lineHeight": 14.0
+                                }
+                              ]
+                            },
+                            {
+                              "id": "2481:11863",
+                              "name": "span.chip",
+                              "x": 78.0,
+                              "y": 0.0,
+                              "w": 78.0,
+                              "h": 28.0,
+                              "bg": 4293783279,
+                              "radius": 999.0,
+                              "children": [
+                                {
+                                  "id": "2481:11864",
+                                  "name": "Full-time",
+                                  "x": 12.0,
+                                  "y": 7.0,
+                                  "w": 54.0,
+                                  "h": 14.0,
+                                  "fontSize": 12.0,
+                                  "weight": 500,
+                                  "text": "Full-time",
+                                  "lineHeight": 14.0
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11865",
+                          "name": "span:margin",
+                          "x": 0.0,
+                          "y": 28.0,
+                          "w": 250.61,
+                          "h": 30.0,
+                          "children": [
+                            {
+                              "id": "2481:11866",
+                              "name": "span",
+                              "x": 0.0,
+                              "y": 4.0,
+                              "w": 250.61,
+                              "h": 26.0,
+                              "children": [
+                                {
+                                  "id": "2481:11867",
+                                  "name": "Senior Frontend Engineer",
+                                  "x": 0.0,
+                                  "y": 0.0,
+                                  "w": 250.61,
+                                  "h": 26.0,
+                                  "fontSize": 20.0,
+                                  "weight": 700,
+                                  "text": "Senior Frontend Engineer",
+                                  "lineHeight": 26.0
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11868",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 58.0,
+                          "w": 250.61,
+                          "h": 15.0,
+                          "children": [
+                            {
+                              "id": "2481:11869",
+                              "name": "TechInnovate Inc.",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 112.0,
+                              "h": 15.0,
+                              "fontSize": 13.0,
+                              "weight": 600,
+                              "text": "TechInnovate Inc.",
+                              "lineHeight": 15.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:11870",
+                  "name": "div.col",
+                  "x": 0.0,
+                  "y": 85.0,
+                  "w": 324.0,
+                  "h": 147.0,
+                  "children": [
+                    {
+                      "id": "2481:11871",
+                      "name": "div",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 37.0,
+                      "border": 4292994020,
+                      "borderWidth": 1,
+                      "borderEdge": "b",
+                      "children": [
+                        {
+                          "id": "2481:11872",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 10.0,
+                          "w": 44.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11873",
+                              "name": "Lokasi",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 44.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 400,
+                              "text": "Lokasi",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11874",
+                          "name": "span",
+                          "x": 160.0,
+                          "y": 10.0,
+                          "w": 164.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11875",
+                              "name": "San Francisco (Remote)",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 164.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 600,
+                              "align": "right",
+                              "text": "San Francisco (Remote)",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11876",
+                      "name": "div",
+                      "x": 0.0,
+                      "y": 37.0,
+                      "w": 324.0,
+                      "h": 37.0,
+                      "border": 4292994020,
+                      "borderWidth": 1,
+                      "borderEdge": "b",
+                      "children": [
+                        {
+                          "id": "2481:11877",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 10.0,
+                          "w": 29.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11878",
+                              "name": "Tipe",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 29.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 400,
+                              "text": "Tipe",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11879",
+                          "name": "span",
+                          "x": 260.0,
+                          "y": 10.0,
+                          "w": 64.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11880",
+                              "name": "Full-time",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 64.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 600,
+                              "align": "right",
+                              "text": "Full-time",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11881",
+                      "name": "div",
+                      "x": 0.0,
+                      "y": 74.0,
+                      "w": 324.0,
+                      "h": 37.0,
+                      "border": 4292994020,
+                      "borderWidth": 1,
+                      "borderEdge": "b",
+                      "children": [
+                        {
+                          "id": "2481:11882",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 10.0,
+                          "w": 99.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11883",
+                              "name": "Batas lamaran",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 99.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 400,
+                              "text": "Batas lamaran",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11884",
+                          "name": "span",
+                          "x": 241.0,
+                          "y": 10.0,
+                          "w": 83.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11885",
+                              "name": "21 Des 2026",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 83.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 600,
+                              "align": "right",
+                              "text": "21 Des 2026",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11886",
+                      "name": "div",
+                      "x": 0.0,
+                      "y": 111.0,
+                      "w": 324.0,
+                      "h": 36.0,
+                      "children": [
+                        {
+                          "id": "2481:11887",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 10.0,
+                          "w": 64.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11888",
+                              "name": "Diposting",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 64.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 400,
+                              "text": "Diposting",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11889",
+                          "name": "span",
+                          "x": 254.0,
+                          "y": 10.0,
+                          "w": 70.0,
+                          "h": 16.0,
+                          "children": [
+                            {
+                              "id": "2481:11890",
+                              "name": "2 hari lalu",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 70.0,
+                              "h": 16.0,
+                              "fontSize": 14.0,
+                              "weight": 600,
+                              "align": "right",
+                              "text": "2 hari lalu",
+                              "lineHeight": 16.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:11891",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 298.0,
+          "w": 358.0,
+          "h": 100.0,
+          "bg": 4293326331,
+          "border": 4291685366,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:11892",
+              "name": "div.col",
+              "x": 17.0,
+              "y": 17.0,
+              "w": 324.0,
+              "h": 66.0,
+              "children": [
+                {
+                  "id": "2481:11893",
+                  "name": "span.overline",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 324.0,
+                  "h": 14.0,
+                  "children": [
+                    {
+                      "id": "2481:11894",
+                      "name": "Direferensikan oleh",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 14.0,
+                      "fontSize": 12.0,
+                      "letterSpacing": 0.6,
+                      "weight": 700,
+                      "text": "Direferensikan oleh",
+                      "lineHeight": 14.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:11895",
+                  "name": "div.row",
+                  "x": 0.0,
+                  "y": 22.0,
+                  "w": 324.0,
+                  "h": 44.0,
+                  "children": [
+                    {
+                      "id": "2481:11896",
+                      "name": "michael_ojang.jpg",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 44.0,
+                      "h": 44.0,
+                      "radius": 999.0,
+                      "asset": "assets/figma/27976.png"
+                    },
+                    {
+                      "id": "2481:11897",
+                      "name": "div.col",
+                      "x": 56.0,
+                      "y": 3.475,
+                      "w": 170.93,
+                      "h": 37.05,
+                      "children": [
+                        {
+                          "id": "2481:11898",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": -0.75,
+                          "w": 170.93,
+                          "h": 21.0,
+                          "children": [
+                            {
+                              "id": "2481:11899",
+                              "name": "Michael Chang",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 109.0,
+                              "h": 21.0,
+                              "fontSize": 15.0,
+                              "weight": 700,
+                              "text": "Michael Chang",
+                              "lineHeight": 20.25
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11900",
+                          "name": "span.cap",
+                          "x": 0.0,
+                          "y": 20.25,
+                          "w": 170.93,
+                          "h": 17.0,
+                          "children": [
+                            {
+                              "id": "2481:11901",
+                              "name": "Alumni ’15 · Engineering Lead",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 171.0,
+                              "h": 17.0,
+                              "fontSize": 12.0,
+                              "weight": 400,
+                              "text": "Alumni ’15 · Engineering Lead",
+                              "lineHeight": 16.8
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:11902",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 414.0,
+          "w": 358.0,
+          "h": 148.01,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:11903",
+              "name": "div.col",
+              "x": 17.0,
+              "y": 17.0,
+              "w": 324.0,
+              "h": 114.01,
+              "children": [
+                {
+                  "id": "2481:11904",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 324.0,
+                  "h": 22.0,
+                  "children": [
+                    {
+                      "id": "2481:11905",
+                      "name": "div.row",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 185.0,
+                      "h": 22.0,
+                      "children": [
+                        {
+                          "id": "2481:11906",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 1.0,
+                          "w": 20.0,
+                          "h": 20.0,
+                          "children": [
+                            {
+                              "id": "2481:11907",
+                              "name": "Frame",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 20.0,
+                              "h": 20.0,
+                              "asset": "assets/figma/3aab4.svg"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11913",
+                          "name": "span",
+                          "x": 28.0,
+                          "y": 0.0,
+                          "w": 157.0,
+                          "h": 22.0,
+                          "children": [
+                            {
+                              "id": "2481:11914",
+                              "name": "Deskripsi pekerjaan",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 157.0,
+                              "h": 22.0,
+                              "fontSize": 16.0,
+                              "weight": 700,
+                              "text": "Deskripsi pekerjaan",
+                              "lineHeight": 21.6
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:11915",
+                  "name": "span.body",
+                  "x": 0.0,
+                  "y": 30.01,
+                  "w": 324.0,
+                  "h": 84.0,
+                  "children": [
+                    {
+                      "id": "2481:11916",
+                      "name": "Membangun aplikasi web yang skalabel dengan React dan TypeScript, berkolaborasi dengan desainer produk untuk menghadirkan pengalaman pengguna terbaik.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 84.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Membangun aplikasi web yang skalabel dengan\nReact dan TypeScript, berkolaborasi dengan\ndesainer produk untuk menghadirkan\npengalaman pengguna terbaik.",
+                      "lineHeight": 21.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:11917",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 578.01,
+          "w": 358.0,
+          "h": 159.59,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:11918",
+              "name": "div.col",
+              "x": 17.0,
+              "y": 17.0,
+              "w": 324.0,
+              "h": 125.59,
+              "children": [
+                {
+                  "id": "2481:11919",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 324.0,
+                  "h": 22.0,
+                  "children": [
+                    {
+                      "id": "2481:11920",
+                      "name": "div.row",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 155.0,
+                      "h": 22.0,
+                      "children": [
+                        {
+                          "id": "2481:11921",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 1.0,
+                          "w": 20.0,
+                          "h": 20.0,
+                          "children": [
+                            {
+                              "id": "2481:11922",
+                              "name": "Frame",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 20.0,
+                              "h": 20.0,
+                              "asset": "assets/figma/4820b.svg"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11929",
+                          "name": "span",
+                          "x": 28.0,
+                          "y": 0.0,
+                          "w": 127.0,
+                          "h": 22.0,
+                          "children": [
+                            {
+                              "id": "2481:11930",
+                              "name": "Tanggung jawab",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 127.0,
+                              "h": 22.0,
+                              "fontSize": 16.0,
+                              "weight": 700,
+                              "text": "Tanggung jawab",
+                              "lineHeight": 21.6
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:11931",
+                  "name": "ul.bul",
+                  "x": 0.0,
+                  "y": 30.0,
+                  "w": 324.0,
+                  "h": 95.59,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "children": [
+                    {
+                      "id": "2481:11932",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 43.39,
+                      "children": [
+                        {
+                          "id": "2481:11933",
+                          "name": "Text",
+                          "x": 0.0,
+                          "y": -0.15,
+                          "w": 0.103,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        },
+                        {
+                          "id": "2481:11934",
+                          "name": "Mengembangkan fitur frontend berkualitas tinggi",
+                          "x": 0.0,
+                          "y": -0.4,
+                          "w": 294.0,
+                          "h": 44.0,
+                          "text": "Mengembangkan fitur frontend berkualitas\ntinggi",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11935",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 47.39,
+                      "w": 306.0,
+                      "h": 22.1,
+                      "children": [
+                        {
+                          "id": "2481:11936",
+                          "name": "Optimasi performa dan aksesibilitas",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 248.0,
+                          "h": 22.0,
+                          "text": "Optimasi performa dan aksesibilitas",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        },
+                        {
+                          "id": "2481:11937",
+                          "name": "Symbol",
+                          "x": 0.0,
+                          "y": 0.1,
+                          "w": 5.0,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11938",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 73.49,
+                      "w": 306.0,
+                      "h": 22.1,
+                      "children": [
+                        {
+                          "id": "2481:11939",
+                          "name": "Code review dan mentoring junior",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 232.0,
+                          "h": 22.0,
+                          "text": "Code review dan mentoring junior",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        },
+                        {
+                          "id": "2481:11940",
+                          "name": "Symbol",
+                          "x": 0.0,
+                          "y": 0.1,
+                          "w": 5.0,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:11941",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 753.6,
+          "w": 358.0,
+          "h": 159.6,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:11942",
+              "name": "div.col",
+              "x": 17.0,
+              "y": 17.0,
+              "w": 324.0,
+              "h": 125.6,
+              "children": [
+                {
+                  "id": "2481:11943",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 324.0,
+                  "h": 22.0,
+                  "children": [
+                    {
+                      "id": "2481:11944",
+                      "name": "div.row",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 112.0,
+                      "h": 22.0,
+                      "children": [
+                        {
+                          "id": "2481:11945",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 1.0,
+                          "w": 20.0,
+                          "h": 20.0,
+                          "children": [
+                            {
+                              "id": "2481:11946",
+                              "name": "Frame",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 20.0,
+                              "h": 20.0,
+                              "asset": "assets/figma/2d353.svg"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11949",
+                          "name": "span",
+                          "x": 28.0,
+                          "y": 0.0,
+                          "w": 84.0,
+                          "h": 22.0,
+                          "children": [
+                            {
+                              "id": "2481:11950",
+                              "name": "Kualifikasi",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 84.0,
+                              "h": 22.0,
+                              "fontSize": 16.0,
+                              "weight": 700,
+                              "text": "Kualifikasi",
+                              "lineHeight": 21.6
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:11951",
+                  "name": "ul.bul",
+                  "x": 0.0,
+                  "y": 30.01,
+                  "w": 324.0,
+                  "h": 95.59,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "children": [
+                    {
+                      "id": "2481:11952",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 22.1,
+                      "children": [
+                        {
+                          "id": "2481:11953",
+                          "name": "5+ tahun pengalaman frontend",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 213.0,
+                          "h": 22.0,
+                          "text": "5+ tahun pengalaman frontend",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        },
+                        {
+                          "id": "2481:11954",
+                          "name": "Symbol",
+                          "x": 0.0,
+                          "y": 0.1,
+                          "w": 5.0,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11955",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 26.1,
+                      "w": 306.0,
+                      "h": 22.1,
+                      "children": [
+                        {
+                          "id": "2481:11956",
+                          "name": "Mahir React, TypeScript, JavaScript modern",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 299.0,
+                          "h": 22.0,
+                          "text": "Mahir React, TypeScript, JavaScript modern",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        },
+                        {
+                          "id": "2481:11957",
+                          "name": "Symbol",
+                          "x": 0.0,
+                          "y": 0.1,
+                          "w": 5.0,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11958",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 52.2,
+                      "w": 306.0,
+                      "h": 43.39,
+                      "children": [
+                        {
+                          "id": "2481:11959",
+                          "name": "Text",
+                          "x": 0.0,
+                          "y": -0.15,
+                          "w": 0.103,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        },
+                        {
+                          "id": "2481:11960",
+                          "name": "Pengalaman state management (Redux/Zustand)",
+                          "x": 0.0,
+                          "y": -0.405,
+                          "w": 217.0,
+                          "h": 44.0,
+                          "text": "Pengalaman state management\n(Redux/Zustand)",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:11961",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 929.2,
+          "w": 358.0,
+          "h": 138.3,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:11962",
+              "name": "div.col",
+              "x": 17.0,
+              "y": 17.0,
+              "w": 324.0,
+              "h": 104.3,
+              "children": [
+                {
+                  "id": "2481:11963",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 324.0,
+                  "h": 22.0,
+                  "children": [
+                    {
+                      "id": "2481:11964",
+                      "name": "div.row",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 123.0,
+                      "h": 22.0,
+                      "children": [
+                        {
+                          "id": "2481:11965",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 1.0,
+                          "w": 20.0,
+                          "h": 20.0,
+                          "children": [
+                            {
+                              "id": "2481:11966",
+                              "name": "Frame",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 20.0,
+                              "h": 20.0,
+                              "asset": "assets/figma/0f31c.svg"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:11968",
+                          "name": "span",
+                          "x": 28.0,
+                          "y": 0.0,
+                          "w": 95.0,
+                          "h": 22.0,
+                          "children": [
+                            {
+                              "id": "2481:11969",
+                              "name": "Keuntungan",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 95.0,
+                              "h": 22.0,
+                              "fontSize": 16.0,
+                              "weight": 700,
+                              "text": "Keuntungan",
+                              "lineHeight": 21.6
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:11970",
+                  "name": "ul.bul",
+                  "x": 0.0,
+                  "y": 30.0,
+                  "w": 324.0,
+                  "h": 74.3,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "children": [
+                    {
+                      "id": "2481:11971",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 22.1,
+                      "children": [
+                        {
+                          "id": "2481:11972",
+                          "name": "Asuransi kesehatan",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 134.0,
+                          "h": 22.0,
+                          "text": "Asuransi kesehatan",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        },
+                        {
+                          "id": "2481:11973",
+                          "name": "Symbol",
+                          "x": 0.0,
+                          "y": 0.1,
+                          "w": 5.0,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11974",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 26.1,
+                      "w": 306.0,
+                      "h": 22.1,
+                      "children": [
+                        {
+                          "id": "2481:11975",
+                          "name": "Bekerja remote / hybrid",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 163.0,
+                          "h": 22.0,
+                          "text": "Bekerja remote / hybrid",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        },
+                        {
+                          "id": "2481:11976",
+                          "name": "Symbol",
+                          "x": 0.0,
+                          "y": 0.1,
+                          "w": 5.0,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:11977",
+                      "name": "li",
+                      "x": 18.0,
+                      "y": 52.2,
+                      "w": 306.0,
+                      "h": 22.1,
+                      "children": [
+                        {
+                          "id": "2481:11978",
+                          "name": "Tunjangan pembelajaran",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 168.0,
+                          "h": 22.0,
+                          "text": "Tunjangan pembelajaran",
+                          "fontSize": 14,
+                          "lineHeight": 21.7
+                        },
+                        {
+                          "id": "2481:11979",
+                          "name": "Symbol",
+                          "x": 0.0,
+                          "y": 0.1,
+                          "w": 5.0,
+                          "h": 22.0,
+                          "text": " ",
+                          "fontSize": 14,
+                          "lineHeight": 22.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:11980",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 1191.5,
+      "w": 390.0,
+      "h": 93.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "children": [
+        {
+          "id": "2481:11981",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:11982",
+              "name": "Frame",
+              "x": 108.5,
+              "y": 15.0,
+              "w": 18.0,
+              "h": 18.0,
+              "asset": "assets/figma/4b9e1.svg"
+            },
+            {
+              "id": "2481:11985",
+              "name": "Ajukan Referral",
+              "x": 134.5,
+              "y": 15.0,
+              "w": 115.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Ajukan Referral",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:11986",
+      "name": "div.bnav",
+      "x": 0.0,
+      "y": 1284.5,
+      "w": 390.0,
+      "h": 88.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:11987",
+          "name": "div",
+          "x": 4.0,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:11988",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:11989",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/8493e.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:11992",
+              "name": "Beranda",
+              "x": 13.7,
+              "y": 36.0,
+              "w": 49.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Beranda",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:11993",
+          "name": "div",
+          "x": 80.4,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:11994",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:11995",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/5fe23.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:11999",
+              "name": "Direktori",
+              "x": 12.2,
+              "y": 36.0,
+              "w": 52.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Direktori",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12000",
+          "name": "div",
+          "x": 156.8,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12001",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "bg": 4290701823,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12002",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/d9c86.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12007",
+              "name": "Job Referral",
+              "x": 1.2,
+              "y": 36.0,
+              "w": 74.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 700,
+              "align": "center",
+              "text": "Job Referral",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12008",
+          "name": "div",
+          "x": 233.2,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12009",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12010",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/500f9.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12012",
+              "name": "Mentoring",
+              "x": 8.2,
+              "y": 36.0,
+              "w": 60.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Mentoring",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12013",
+          "name": "div",
+          "x": 309.6,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12014",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12015",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/287c5.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12026",
+              "name": "IKASI",
+              "x": 22.7,
+              "y": 36.0,
+              "w": 31.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "IKASI",
+              "lineHeight": 14.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

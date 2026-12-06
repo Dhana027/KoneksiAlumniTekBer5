@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/bottom_navigation.dart';
 
 class ReferralFormScreen extends StatefulWidget {
   const ReferralFormScreen({super.key});
@@ -69,7 +69,13 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           const SizedBox(width: 4),
-          Text('Ajukan referral', style: GoogleFonts.workSans(fontSize: 16, fontWeight: FontWeight.w700)),
+          Text(
+            'Ajukan referral',
+            style: GoogleFonts.workSans(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ],
       ),
     );
@@ -93,17 +99,32 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: AppColors.avatarBorder),
             ),
-            child: const Icon(Icons.business, size: 18, color: AppColors.primary),
+            child: const Icon(
+              Icons.business,
+              size: 18,
+              color: AppColors.primary,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Senior UI/UX Designer',
-                    style: GoogleFonts.workSans(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
-                Text('Starlight Systems',
-                    style: GoogleFonts.workSans(fontSize: 12, color: AppColors.textSecondary)),
+                Text(
+                  'Senior UI/UX Designer',
+                  style: GoogleFonts.workSans(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                Text(
+                  'Starlight Systems',
+                  style: GoogleFonts.workSans(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               ],
             ),
           ),
@@ -134,23 +155,44 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
                   color: AppColors.errorLight,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.picture_as_pdf, size: 20, color: AppColors.error),
+                child: const Icon(
+                  Icons.picture_as_pdf,
+                  size: 20,
+                  color: AppColors.error,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Budi_Santoso_CV.pdf',
-                        style: GoogleFonts.workSans(fontSize: 13, fontWeight: FontWeight.w500)),
-                    Text('245 KB',
-                        style: GoogleFonts.workSans(fontSize: 11, color: AppColors.textHint)),
+                    Text(
+                      'Budi_Santoso_CV.pdf',
+                      style: GoogleFonts.workSans(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      '245 KB',
+                      style: GoogleFonts.workSans(
+                        fontSize: 11,
+                        color: AppColors.textHint,
+                      ),
+                    ),
                   ],
                 ),
               ),
               TextButton(
                 onPressed: () {},
-                child: Text('Ganti', style: GoogleFonts.workSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary)),
+                child: Text(
+                  'Ganti',
+                  style: GoogleFonts.workSans(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                  ),
+                ),
               ),
             ],
           ),
@@ -159,7 +201,11 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
     );
   }
 
-  Widget _buildTextField({required String label, required String hint, IconData? prefixIcon}) {
+  Widget _buildTextField({
+    required String label,
+    required String hint,
+    IconData? prefixIcon,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -183,7 +229,10 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
                 child: TextField(
                   decoration: InputDecoration(
                     hintText: hint,
-                    hintStyle: GoogleFonts.workSans(fontSize: 14, color: AppColors.textHint),
+                    hintStyle: GoogleFonts.workSans(
+                      fontSize: 14,
+                      color: AppColors.textHint,
+                    ),
                     border: InputBorder.none,
                     isDense: true,
                     contentPadding: EdgeInsets.zero,
@@ -216,7 +265,10 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
             maxLines: 4,
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: GoogleFonts.workSans(fontSize: 14, color: AppColors.textHint),
+              hintStyle: GoogleFonts.workSans(
+                fontSize: 14,
+                color: AppColors.textHint,
+              ),
               border: InputBorder.none,
               isDense: true,
               contentPadding: EdgeInsets.zero,
@@ -241,15 +293,24 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
             decoration: BoxDecoration(
               color: _consentChecked ? AppColors.primary : AppColors.surface,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(color: _consentChecked ? AppColors.primary : AppColors.border, width: 2),
+              border: Border.all(
+                color: _consentChecked ? AppColors.primary : AppColors.border,
+                width: 2,
+              ),
             ),
-            child: _consentChecked ? const Icon(Icons.check, size: 14, color: Colors.white) : null,
+            child: _consentChecked
+                ? const Icon(Icons.check, size: 14, color: Colors.white)
+                : null,
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               'Saya menyetujui bahwa data yang saya kirimkan akan dibagikan kepada referrer untuk ditinjau.',
-              style: GoogleFonts.workSans(fontSize: 12, color: AppColors.textSecondary, height: 1.4),
+              style: GoogleFonts.workSans(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
             ),
           ),
         ],
@@ -261,9 +322,18 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
     return RichText(
       text: TextSpan(
         text: label,
-        style: GoogleFonts.workSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+        style: GoogleFonts.workSans(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
         children: isRequired
-            ? [const TextSpan(text: ' *', style: TextStyle(color: AppColors.error))]
+            ? [
+                const TextSpan(
+                  text: ' *',
+                  style: TextStyle(color: AppColors.error),
+                ),
+              ]
             : null,
       ),
     );
@@ -284,10 +354,15 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.textPrimary,
                 side: const BorderSide(color: AppColors.border),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: Text('Batal', style: GoogleFonts.workSans(fontWeight: FontWeight.w600)),
+              child: Text(
+                'Batal',
+                style: GoogleFonts.workSans(fontWeight: FontWeight.w600),
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -296,10 +371,15 @@ class _ReferralFormScreenState extends State<ReferralFormScreen> {
               onPressed: _consentChecked ? () {} : null,
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 disabledBackgroundColor: AppColors.border,
               ),
-              child: Text('Kirim Pengajuan', style: GoogleFonts.workSans(fontWeight: FontWeight.w600)),
+              child: Text(
+                'Kirim Pengajuan',
+                style: GoogleFonts.workSans(fontWeight: FontWeight.w600),
+              ),
             ),
           ),
         ],

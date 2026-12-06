@@ -1,0 +1,504 @@
+{
+  "id": "2481:12110",
+  "name": "JOB-04 · Konfirmasi Pengajuan Referral",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 844.0,
+  "bg": 4294967295,
+  "children": [
+    {
+      "id": "2481:12111",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294967295,
+      "children": [
+        {
+          "id": "2481:12112",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:12113",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12114",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:12115",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:12120",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:12122",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12126",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 645.5,
+      "children": [
+        {
+          "id": "2481:12127",
+          "name": "div.empty",
+          "x": 16.0,
+          "y": 112.25,
+          "w": 358.0,
+          "h": 212.0,
+          "children": [
+            {
+              "id": "2481:12128",
+              "name": "div.circ",
+              "x": 135.0,
+              "y": 0.0,
+              "w": 88.0,
+              "h": 88.0,
+              "bg": 4292735974,
+              "radius": 44.0,
+              "children": [
+                {
+                  "id": "2481:12129",
+                  "name": "Frame",
+                  "x": 24.0,
+                  "y": 24.0,
+                  "w": 40.0,
+                  "h": 40.0,
+                  "asset": "assets/figma/76ae7.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12132",
+              "name": "Pengajuan referral terkirim",
+              "x": 44.5,
+              "y": 100.0,
+              "w": 269.0,
+              "h": 26.0,
+              "fontSize": 20.0,
+              "weight": 700,
+              "align": "center",
+              "text": "Pengajuan referral terkirim",
+              "lineHeight": 26.0
+            },
+            {
+              "id": "2481:12133",
+              "name": "div.body",
+              "x": 7.68,
+              "y": 138.0,
+              "w": 342.64,
+              "h": 42.0,
+              "children": [
+                {
+                  "id": "2481:12134",
+                  "name": "Michael Chang akan meninjau profilmu. Status dapat dipantau di tab Pengajuan Saya.",
+                  "x": 11.32,
+                  "y": 0.0,
+                  "w": 320.0,
+                  "h": 42.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "align": "center",
+                  "text": "Michael Chang akan meninjau profilmu. Status\ndapat dipantau di tab Pengajuan Saya.",
+                  "lineHeight": 21.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12135",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 340.25,
+          "w": 358.0,
+          "h": 185.0,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:12136",
+              "name": "div.col",
+              "x": 13.0,
+              "y": 13.0,
+              "w": 332.0,
+              "h": 159.0,
+              "children": [
+                {
+                  "id": "2481:12137",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 332.0,
+                  "h": 37.0,
+                  "border": 4292994020,
+                  "borderWidth": 1,
+                  "borderEdge": "b",
+                  "children": [
+                    {
+                      "id": "2481:12138",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 10.0,
+                      "w": 40.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:12139",
+                          "name": "Posisi",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 40.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 400,
+                          "text": "Posisi",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:12140",
+                      "name": "span",
+                      "x": 187.0,
+                      "y": 10.0,
+                      "w": 145.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:12141",
+                          "name": "Senior Frontend Eng.",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 145.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 600,
+                          "align": "right",
+                          "text": "Senior Frontend Eng.",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12142",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 37.0,
+                  "w": 332.0,
+                  "h": 37.0,
+                  "border": 4292994020,
+                  "borderWidth": 1,
+                  "borderEdge": "b",
+                  "children": [
+                    {
+                      "id": "2481:12143",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 10.0,
+                      "w": 80.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:12144",
+                          "name": "Perusahaan",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 80.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 400,
+                          "text": "Perusahaan",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:12145",
+                      "name": "span",
+                      "x": 211.0,
+                      "y": 10.0,
+                      "w": 121.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:12146",
+                          "name": "TechInnovate Inc.",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 121.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 600,
+                          "align": "right",
+                          "text": "TechInnovate Inc.",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12147",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 74.0,
+                  "w": 332.0,
+                  "h": 37.0,
+                  "border": 4292994020,
+                  "borderWidth": 1,
+                  "borderEdge": "b",
+                  "children": [
+                    {
+                      "id": "2481:12148",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 10.0,
+                      "w": 49.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:12149",
+                          "name": "Dikirim",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 49.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 400,
+                          "text": "Dikirim",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:12150",
+                      "name": "span",
+                      "x": 246.0,
+                      "y": 10.0,
+                      "w": 86.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:12151",
+                          "name": "22 Nov 2026",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 86.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 600,
+                          "align": "right",
+                          "text": "22 Nov 2026",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12152",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 111.0,
+                  "w": 332.0,
+                  "h": 48.0,
+                  "children": [
+                    {
+                      "id": "2481:12153",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 10.0,
+                      "w": 45.0,
+                      "h": 28.0,
+                      "children": [
+                        {
+                          "id": "2481:12154",
+                          "name": "Status",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 45.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 400,
+                          "text": "Status",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:12155",
+                      "name": "span",
+                      "x": 229.0,
+                      "y": 10.0,
+                      "w": 103.0,
+                      "h": 28.0,
+                      "children": [
+                        {
+                          "id": "2481:12156",
+                          "name": "span.chip",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 103.0,
+                          "h": 28.0,
+                          "bg": 4294961090,
+                          "radius": 999.0,
+                          "children": [
+                            {
+                              "id": "2481:12157",
+                              "name": "Frame",
+                              "x": 12.0,
+                              "y": 7.0,
+                              "w": 14.0,
+                              "h": 14.0,
+                              "asset": "assets/figma/d569d.svg"
+                            },
+                            {
+                              "id": "2481:12162",
+                              "name": "Menunggu",
+                              "x": 30.0,
+                              "y": 7.0,
+                              "w": 61.0,
+                              "h": 14.0,
+                              "fontSize": 12.0,
+                              "weight": 600,
+                              "align": "right",
+                              "text": "Menunggu",
+                              "lineHeight": 14.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12163",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 689.5,
+      "w": 390.0,
+      "h": 153.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:12164",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12165",
+              "name": "Lihat Pengajuan Saya",
+              "x": 100.5,
+              "y": 15.0,
+              "w": 157.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Lihat Pengajuan Saya",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12166",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 73.0,
+          "w": 358.0,
+          "h": 48.0,
+          "bg": 4294967295,
+          "border": 4290693327,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12167",
+              "name": "Cari lowongan lain",
+              "x": 110.5,
+              "y": 15.0,
+              "w": 137.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Cari lowongan lain",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

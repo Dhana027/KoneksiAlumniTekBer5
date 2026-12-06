@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/koneksi_app_bar.dart';
 import '../../../core/widgets/bottom_navigation.dart';
@@ -77,10 +78,7 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
-          children: [
-            _buildTab('Lowongan', 0),
-            _buildTab('Pengajuan Saya', 1),
-          ],
+          children: [_buildTab('Lowongan', 0), _buildTab('Pengajuan Saya', 1)],
         ),
       ),
     );
@@ -98,7 +96,12 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
             color: isActive ? AppColors.surface : Colors.transparent,
             borderRadius: BorderRadius.circular(6),
             boxShadow: isActive
-                ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 2)]
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.08),
+                      blurRadius: 2,
+                    ),
+                  ]
                 : null,
           ),
           child: Text(
@@ -137,8 +140,13 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              textStyle: GoogleFonts.workSans(fontSize: 13, fontWeight: FontWeight.w600),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              textStyle: GoogleFonts.workSans(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
           ),
         ),
@@ -163,7 +171,10 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
             child: TextField(
               decoration: InputDecoration(
                 hintText: 'Cari lowongan...',
-                hintStyle: GoogleFonts.workSans(fontSize: 14, color: AppColors.textHint),
+                hintStyle: GoogleFonts.workSans(
+                  fontSize: 14,
+                  color: AppColors.textHint,
+                ),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -185,7 +196,7 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: _filters.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (_, i) {
           final isActive = _filterIndex == i;
           return GestureDetector(
@@ -234,7 +245,11 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: AppColors.avatarBorder),
                 ),
-                child: const Icon(Icons.business, size: 20, color: AppColors.primary),
+                child: const Icon(
+                  Icons.business,
+                  size: 20,
+                  color: AppColors.primary,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -265,7 +280,10 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
           const SizedBox(height: 4),
           Text(
             'Starlight Systems',
-            style: GoogleFonts.workSans(fontSize: 13, color: AppColors.textSecondary),
+            style: GoogleFonts.workSans(
+              fontSize: 13,
+              color: AppColors.textSecondary,
+            ),
           ),
           const SizedBox(height: 12),
           Row(
@@ -273,13 +291,20 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
               CircleAvatar(
                 radius: 12,
                 backgroundColor: AppColors.avatarBackground,
-                child: const Icon(Icons.person, size: 14, color: AppColors.primary),
+                child: const Icon(
+                  Icons.person,
+                  size: 14,
+                  color: AppColors.primary,
+                ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   'Michael Chang • Alumni 2019',
-                  style: GoogleFonts.workSans(fontSize: 12, color: AppColors.textSecondary),
+                  style: GoogleFonts.workSans(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
             ],
@@ -291,9 +316,14 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
               onPressed: () {},
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(40),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
-              child: Text('Request Referral', style: GoogleFonts.workSans(fontWeight: FontWeight.w600)),
+              child: Text(
+                'Request Referral',
+                style: GoogleFonts.workSans(fontWeight: FontWeight.w600),
+              ),
             ),
           ),
         ],
@@ -301,7 +331,12 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
     );
   }
 
-  Widget _buildCompactCard(String title, String company, String meta, String time) {
+  Widget _buildCompactCard(
+    String title,
+    String company,
+    String meta,
+    String time,
+  ) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -319,22 +354,50 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: AppColors.avatarBorder),
             ),
-            child: const Icon(Icons.business, size: 18, color: AppColors.primary),
+            child: const Icon(
+              Icons.business,
+              size: 18,
+              color: AppColors.primary,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: GoogleFonts.workSans(fontSize: 14, fontWeight: FontWeight.w600)),
+                Text(
+                  title,
+                  style: GoogleFonts.workSans(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(company, style: GoogleFonts.workSans(fontSize: 12, color: AppColors.textSecondary)),
+                Text(
+                  company,
+                  style: GoogleFonts.workSans(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(meta, style: GoogleFonts.workSans(fontSize: 11, color: AppColors.textHint)),
+                Text(
+                  meta,
+                  style: GoogleFonts.workSans(
+                    fontSize: 11,
+                    color: AppColors.textHint,
+                  ),
+                ),
               ],
             ),
           ),
-          Text(time, style: GoogleFonts.workSans(fontSize: 11, color: AppColors.textHint)),
+          Text(
+            time,
+            style: GoogleFonts.workSans(
+              fontSize: 11,
+              color: AppColors.textHint,
+            ),
+          ),
         ],
       ),
     );
@@ -353,7 +416,11 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
         children: [
           Text(
             'Boost Your Visibility 🚀',
-            style: GoogleFonts.workSans(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white),
+            style: GoogleFonts.workSans(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
           ),
           const SizedBox(height: 6),
           Text(
@@ -372,7 +439,14 @@ class _JobReferralsScreenState extends State<JobReferralsScreen> {
         color: AppColors.tagBg,
         borderRadius: BorderRadius.circular(4),
       ),
-      child: Text(label, style: GoogleFonts.workSans(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
+      child: Text(
+        label,
+        style: GoogleFonts.workSans(
+          fontSize: 11,
+          fontWeight: FontWeight.w500,
+          color: AppColors.textSecondary,
+        ),
+      ),
     );
   }
 }
