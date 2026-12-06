@@ -1,30 +1,43 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-import 'package:fp_tekber_kel5/main.dart';
+import 'support/figma_fixture.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  prepareFigmaTests();
+  test('Every screen asset exists and all dimensions are finite', () {
+    expect(catalog.screens.length, 59);
+    for (final screen in catalog.screens.values) {
+      for (final n in screen.walk) {
+        expect(
+          n.width.isFinite &&
+              n.height.isFinite &&
+              n.width >= 0 &&
+              n.height >= 0,
+          true,
+          reason: n.id,
+        );
+        final asset = n.values['asset'];
+        if (asset != null) {
+          expect(File(asset).existsSync(), true, reason: asset);
+          expect(File(asset).lengthSync(), greaterThan(0), reason: asset);
+        }
+      }
+    }
+  });
+  testWidgets('All 59 designed screens render without layout or asset errors', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final key in catalog.screens.keys) {
+      final repo = fixture();
+      final state = AppState(repo, catalog, initial: key);
+      await tester.pumpWidget(FigmaApp(key: ValueKey(key), state: state));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.takeException(), isNull, reason: key);
+      await tester.pumpWidget(const SizedBox());
+      state.dispose();
+    }
   });
 }

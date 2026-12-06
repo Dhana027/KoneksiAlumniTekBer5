@@ -1,0 +1,297 @@
+{
+  "ACC-01": {
+    "title": "ACC-01 · Pengaturan Akun (Account Settings)",
+    "nodeId": "2481:7050",
+    "height": 930.0
+  },
+  "ACC-02": {
+    "title": "ACC-02 · Informasi Pribadi",
+    "nodeId": "2481:7230",
+    "height": 931.385
+  },
+  "ACC-03": {
+    "title": "ACC-03 · Edit Informasi Pribadi",
+    "nodeId": "2481:7361",
+    "height": 844.61
+  },
+  "ACC-04": {
+    "title": "ACC-04 · Pendidikan & Karier (Alumni)",
+    "nodeId": "2481:7453",
+    "height": 844.0
+  },
+  "ACC-05": {
+    "title": "ACC-05 · Pendidikan & Karier (Mahasiswa)",
+    "nodeId": "2481:7547",
+    "height": 866.74
+  },
+  "ACC-06": {
+    "title": "ACC-06 · CV & Dokumen (Kosong)",
+    "nodeId": "2481:7638",
+    "height": 844.0
+  },
+  "ACC-07": {
+    "title": "ACC-07 · CV & Dokumen (Terunggah)",
+    "nodeId": "2481:7742",
+    "height": 844.0
+  },
+  "ACC-08": {
+    "title": "ACC-08 · Pratinjau CV",
+    "nodeId": "2481:7881",
+    "height": 844.95
+  },
+  "ACC-09": {
+    "title": "ACC-09 · Privasi & Notifikasi",
+    "nodeId": "2481:7988",
+    "height": 845.87
+  },
+  "ACC-10": {
+    "title": "ACC-10 · Preferensi Notifikasi",
+    "nodeId": "2481:8071",
+    "height": 846.58
+  },
+  "ACC-11": {
+    "title": "ACC-11 · Ubah Kata Sandi",
+    "nodeId": "2481:8149",
+    "height": 844.07
+  },
+  "ACC-12": {
+    "title": "ACC-12 · Konfirmasi Keluar (Bottom Sheet)",
+    "nodeId": "2481:8247",
+    "height": 930.0
+  },
+  "AUTH-01": {
+    "title": "AUTH-01 · Splash Screen",
+    "nodeId": "2481:5638",
+    "height": 845.2
+  },
+  "AUTH-02": {
+    "title": "AUTH-02 · Landing Page",
+    "nodeId": "2481:5674",
+    "height": 2266.77
+  },
+  "AUTH-03": {
+    "title": "AUTH-03 · Login",
+    "nodeId": "2481:5856",
+    "height": 844.0
+  },
+  "AUTH-04": {
+    "title": "AUTH-04 · Login – Gagal",
+    "nodeId": "2481:5932",
+    "height": 844.0
+  },
+  "AUTH-05": {
+    "title": "AUTH-05 · Lupa Kata Sandi",
+    "nodeId": "2481:6021",
+    "height": 844.0
+  },
+  "AUTH-06": {
+    "title": "AUTH-06 · Tautan Reset Terkirim",
+    "nodeId": "2481:6070",
+    "height": 844.0
+  },
+  "AUTH-07": {
+    "title": "AUTH-07 · Pilih Peran (Select User Role)",
+    "nodeId": "2481:6104",
+    "height": 844.0
+  },
+  "AUTH-08": {
+    "title": "AUTH-08 · Identitas Mahasiswa",
+    "nodeId": "2481:6181",
+    "height": 844.0
+  },
+  "AUTH-09": {
+    "title": "AUTH-09 · Identitas Alumni",
+    "nodeId": "2481:6265",
+    "height": 844.0
+  },
+  "AUTH-10": {
+    "title": "AUTH-10 · Amankan Akun (Email & Kata Sandi)",
+    "nodeId": "2481:6349",
+    "height": 844.0
+  },
+  "AUTH-11": {
+    "title": "AUTH-11 · Verifikasi Email (OTP)",
+    "nodeId": "2481:6443",
+    "height": 844.0
+  },
+  "AUTH-12": {
+    "title": "AUTH-12 · Verifikasi Berhasil",
+    "nodeId": "2481:6518",
+    "height": 844.0
+  },
+  "DIR-01": {
+    "title": "DIR-01 ·ori",
+    "nodeId": "2481:8448",
+    "height": 1281.2
+  },
+  "DIR-02": {
+    "title": "DIR-02 · Detail Profil Talent",
+    "nodeId": "2481:8683",
+    "height": 1636.42
+  },
+  "DIR-03": {
+    "title": "DIR-03 · Direktori Alumni (Daftar)",
+    "nodeId": "2481:8941",
+    "height": 960.32
+  },
+  "DIR-04": {
+    "title": "DIR-04 · Pencarian Alumni",
+    "nodeId": "2481:9099",
+    "height": 856.9
+  },
+  "DIR-05": {
+    "title": "DIR-05 · Hasil Pencarian – Keahlian",
+    "nodeId": "2481:9249",
+    "height": 844.61
+  },
+  "DIR-06": {
+    "title": "DIR-06 · Hasil Pencarian – Nama & Perusahaan",
+    "nodeId": "2481:9360",
+    "height": 854.15
+  },
+  "DIR-07": {
+    "title": "DIR-07 · Filter Alumni",
+    "nodeId": "2481:9510",
+    "height": 844.05
+  },
+  "DIR-08": {
+    "title": "DIR-08 · Filter Alumni – Pilihan Aktif",
+    "nodeId": "2481:9587",
+    "height": 844.05
+  },
+  "DIR-09": {
+    "title": "DIR-09 · Hasil Filter Alumni",
+    "nodeId": "2481:9666",
+    "height": 844.61
+  },
+  "DIR-10": {
+    "title": "DIR-10 · Profil Alumni",
+    "nodeId": "2481:9793",
+    "height": 1310.01
+  },
+  "DIR-11": {
+    "title": "DIR-11 · Alumni Tidak Ditemukan",
+    "nodeId": "2481:9999",
+    "height": 844.0
+  },
+  "DIR-12": {
+    "title": "DIR-12 · Gagal Memuat Direktori",
+    "nodeId": "2481:10091",
+    "height": 844.0
+  },
+  "HOME-01": {
+    "title": "HOME-01 · Beranda (Home Dashboard)",
+    "nodeId": "2481:6556",
+    "height": 1422.99
+  },
+  "HOME-02": {
+    "title": "HOME-02 · Notifikasi",
+    "nodeId": "2481:6778",
+    "height": 855.49
+  },
+  "HOME-03": {
+    "title": "HOME-03 · Detail Notifikasi (Permintaan Mentoring)",
+    "nodeId": "2481:6937",
+    "height": 951.0
+  },
+  "IKS-01": {
+    "title": "IKS-01 · Daftar Aktivitas IKASI",
+    "nodeId": "2481:12622",
+    "height": 1265.585
+  },
+  "IKS-02": {
+    "title": "IKS-02 · Detail Aktivitas IKASI",
+    "nodeId": "2481:12822",
+    "height": 1020.38
+  },
+  "IKS-03": {
+    "title": "IKS-03 · Buat Aktivitas IKASI",
+    "nodeId": "2481:12959",
+    "height": 1086.2
+  },
+  "JOB-01": {
+    "title": "JOB-01 · Job Referrals (Daftar Lowongan)",
+    "nodeId": "2481:11644",
+    "height": 1113.09
+  },
+  "JOB-02": {
+    "title": "JOB-02 · Detail Lowongan",
+    "nodeId": "2481:11828",
+    "height": 1372.5
+  },
+  "JOB-03": {
+    "title": "JOB-03 · Form Pengajuan Referral",
+    "nodeId": "2481:12030",
+    "height": 844.0
+  },
+  "JOB-04": {
+    "title": "JOB-04 · Konfirmasi Pengajuan Referral",
+    "nodeId": "2481:12110",
+    "height": 844.0
+  },
+  "JOB-05": {
+    "title": "JOB-05 · Daftar Pengajuan Referral",
+    "nodeId": "2481:12171",
+    "height": 844.81
+  },
+  "JOB-06": {
+    "title": "JOB-06 · Detail / Status Referral",
+    "nodeId": "2481:12324",
+    "height": 933.4
+  },
+  "JOB-07": {
+    "title": "JOB-07 · Tambah Job Referral (Alumni)",
+    "nodeId": "2481:12490",
+    "height": 1364.24
+  },
+  "MEN-01": {
+    "title": "MEN-01 · Mentoring Hub (Daftar Mentor)",
+    "nodeId": "2481:10884",
+    "height": 1276.0
+  },
+  "MEN-02": {
+    "title": "MEN-02 · Formulir Pengajuan Mentoring",
+    "nodeId": "2481:11075",
+    "height": 1233.8
+  },
+  "MEN-03": {
+    "title": "MEN-03 · Konfirmasi Pengajuan Mentoring",
+    "nodeId": "2481:11193",
+    "height": 844.0
+  },
+  "MEN-04": {
+    "title": "MEN-04 · Daftar Pengajuan Mentoring",
+    "nodeId": "2481:11254",
+    "height": 844.8
+  },
+  "MEN-05": {
+    "title": "MEN-05 · Detail / Status Mentoring",
+    "nodeId": "2481:11458",
+    "height": 1051.805
+  },
+  "PRT-01": {
+    "title": "PRT-01 · Daftar Portofolio",
+    "nodeId": "2481:10184",
+    "height": 1248.25
+  },
+  "PRT-02": {
+    "title": "PRT-02 · Detail Portofolio",
+    "nodeId": "2481:10332",
+    "height": 1006.01
+  },
+  "PRT-03": {
+    "title": "PRT-03 · Tambah Portofolio",
+    "nodeId": "2481:10484",
+    "height": 934.8
+  },
+  "PRT-04": {
+    "title": "PRT-04 · Edit Portofolio",
+    "nodeId": "2481:10603",
+    "height": 960.0
+  },
+  "PRT-05": {
+    "title": "PRT-05 · Konfirmasi Hapus Portofolio",
+    "nodeId": "2481:10721",
+    "height": 1006.0
+  }
+}

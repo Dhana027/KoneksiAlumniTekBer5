@@ -1,23 +1,28 @@
 import 'package:flutter/widgets.dart';
-import 'package:fp_tekber_kel5/app/koneksi_app.dart';
-import 'package:fp_tekber_kel5/core/services/supabase_service.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+import 'app/koneksi_app.dart';
+import 'app/progress/app_state.dart';
+import 'app/progress/app_view.dart' show ConfigMissing;
+import 'core/config/app_config.dart';
+import 'core/figma/design_node.dart';
+import 'core/services/progress_repository.dart';
+import 'core/services/supabase_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
-
-  if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
-    throw StateError(
-      'Set SUPABASE_URL and SUPABASE_ANON_KEY using --dart-define before running.',
+  await initializeDateFormatting('id_ID');
+  if (!AppConfig.demo && !AppConfig.configured) {
+    runApp(const ConfigMissing());
+    return;
+  }
+  if (!AppConfig.demo) {
+    await SupabaseService.initialize(
+      url: AppConfig.url,
+      anonKey: AppConfig.key,
     );
   }
-
-  await SupabaseService.initialize(
-    url: supabaseUrl,
-    anonKey: supabaseAnonKey,
-  );
-
-  runApp(const KoneksiApp());
+  final catalog = await DesignCatalog.load();
+  final repository = await KoneksiRepository.create();
+  runApp(KoneksiApp(state: AppState(repository, catalog)));
 }

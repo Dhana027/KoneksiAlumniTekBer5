@@ -6,7 +6,8 @@ class KoneksiAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
 
   @override
-  Widget build(BuildContext context) => AppBar(title: Text(title), actions: actions);
+  Widget build(BuildContext context) =>
+      AppBar(title: Text(title), actions: actions);
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
