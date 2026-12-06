@@ -1,0 +1,1320 @@
+{
+  "id": "2481:12622",
+  "name": "IKS-01 · Daftar Aktivitas IKASI",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 1265.585,
+  "bg": 4294507002,
+  "children": [
+    {
+      "id": "2481:12623",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294507002,
+      "children": [
+        {
+          "id": "2481:12624",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:12625",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12626",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:12627",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:12632",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:12634",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12638",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:12639",
+          "name": "span.wordmark",
+          "x": 16.0,
+          "y": 16.0,
+          "w": 81.0,
+          "h": 23.0,
+          "children": [
+            {
+              "id": "2481:12640",
+              "name": "KonekSI",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 81.0,
+              "h": 23.0,
+              "fontSize": 20.0,
+              "letterSpacing": -0.2,
+              "weight": 800,
+              "text": "KonekSI",
+              "lineHeight": 23.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12641",
+          "name": "div.acts",
+          "x": 290.0,
+          "y": 7.5,
+          "w": 84.0,
+          "h": 40.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12642",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:12643",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/a3369.svg"
+                },
+                {
+                  "id": "2481:12646",
+                  "name": "span.dot",
+                  "x": 22.0,
+                  "y": 9.0,
+                  "w": 8.0,
+                  "h": 8.0,
+                  "bg": 4290386458,
+                  "border": 4294967295,
+                  "radius": 4.0,
+                  "borderWidth": 1
+                }
+              ]
+            },
+            {
+              "id": "2481:12647",
+              "name": "div.iconbtn",
+              "x": 44.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:12648",
+                  "name": "budi_santoso.jpg",
+                  "x": 4.0,
+                  "y": 4.0,
+                  "w": 32.0,
+                  "h": 32.0,
+                  "border": 4290701823,
+                  "radius": 999.0,
+                  "borderWidth": 2.0,
+                  "asset": "assets/figma/10d87.png"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12649",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 1077.585,
+      "children": [
+        {
+          "id": "2481:12650",
+          "name": "div.row",
+          "x": 16.0,
+          "y": 16.0,
+          "w": 358.0,
+          "h": 48.0,
+          "children": [
+            {
+              "id": "2481:12651",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 302.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12652",
+                  "name": "Frame",
+                  "x": 15.0,
+                  "y": 15.0,
+                  "w": 18.0,
+                  "h": 18.0,
+                  "asset": "assets/figma/2c136.svg"
+                },
+                {
+                  "id": "2481:12655",
+                  "name": "span.grow",
+                  "x": 43.0,
+                  "y": 16.0,
+                  "w": 244.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "2481:12656",
+                      "name": "Cari kegiatan…",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 244.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Cari kegiatan…",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12657",
+              "name": "div.btn",
+              "x": 310.0,
+              "y": 0.0,
+              "w": 48.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12658",
+                  "name": "Frame",
+                  "x": 14.0,
+                  "y": 14.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "asset": "assets/figma/f3c81.svg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12668",
+          "name": "div.scrollx",
+          "x": 16.0,
+          "y": 80.0,
+          "w": 358.0,
+          "h": 36.0,
+          "clip": true,
+          "children": [
+            {
+              "id": "2481:12669",
+              "name": "span.chip",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 76.0,
+              "h": 36.0,
+              "bg": 4278215809,
+              "radius": 999.0,
+              "children": [
+                {
+                  "id": "2481:12670",
+                  "name": "Semua",
+                  "x": 16.0,
+                  "y": 10.5,
+                  "w": 44.0,
+                  "h": 15.0,
+                  "color": 4294967295,
+                  "fontSize": 13.0,
+                  "weight": 600,
+                  "text": "Semua",
+                  "lineHeight": 15.0
+                }
+              ]
+            },
+            {
+              "id": "2481:12671",
+              "name": "span.chip",
+              "x": 83.69,
+              "y": 0.0,
+              "w": 87.0,
+              "h": 36.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 999.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12672",
+                  "name": "Seminar",
+                  "x": 17.0,
+                  "y": 10.5,
+                  "w": 53.0,
+                  "h": 15.0,
+                  "fontSize": 13.0,
+                  "weight": 500,
+                  "text": "Seminar",
+                  "lineHeight": 15.0
+                }
+              ]
+            },
+            {
+              "id": "2481:12673",
+              "name": "span.chip",
+              "x": 178.29,
+              "y": 0.0,
+              "w": 98.0,
+              "h": 36.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 999.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12674",
+                  "name": "Workshop",
+                  "x": 17.0,
+                  "y": 10.5,
+                  "w": 64.0,
+                  "h": 15.0,
+                  "fontSize": 13.0,
+                  "weight": 500,
+                  "text": "Workshop",
+                  "lineHeight": 15.0
+                }
+              ]
+            },
+            {
+              "id": "2481:12675",
+              "name": "span.chip",
+              "x": 283.93,
+              "y": 0.0,
+              "w": 76.0,
+              "h": 36.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 999.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:12676",
+                  "name": "Career",
+                  "x": 17.0,
+                  "y": 10.5,
+                  "w": 42.0,
+                  "h": 15.0,
+                  "fontSize": 13.0,
+                  "weight": 500,
+                  "text": "Career",
+                  "lineHeight": 15.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12677",
+          "name": "div.between",
+          "x": 16.0,
+          "y": 132.0,
+          "w": 358.0,
+          "h": 36.0,
+          "children": [
+            {
+              "id": "2481:12678",
+              "name": "span",
+              "x": 0.0,
+              "y": 5.0,
+              "w": 171.0,
+              "h": 26.0,
+              "children": [
+                {
+                  "id": "2481:12679",
+                  "name": "Aktivitas Terbaru",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 171.0,
+                  "h": 26.0,
+                  "fontSize": 20.0,
+                  "weight": 700,
+                  "text": "Aktivitas Terbaru",
+                  "lineHeight": 26.0
+                }
+              ]
+            },
+            {
+              "id": "2481:12680",
+              "name": "div.btn",
+              "x": 274.0,
+              "y": 0.0,
+              "w": 84.0,
+              "h": 36.0,
+              "bg": 4294967295,
+              "border": 4278215809,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:12681",
+                  "name": "Frame",
+                  "x": 15.0,
+                  "y": 10.0,
+                  "w": 16.0,
+                  "h": 16.0,
+                  "asset": "assets/figma/cae1e.svg"
+                },
+                {
+                  "id": "2481:12684",
+                  "name": "Buat",
+                  "x": 39.0,
+                  "y": 10.5,
+                  "w": 30.0,
+                  "h": 15.0,
+                  "fontSize": 13.0,
+                  "weight": 600,
+                  "align": "center",
+                  "text": "Buat",
+                  "lineHeight": 15.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12685",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 184.0,
+          "w": 358.0,
+          "h": 286.295,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "clip": true,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12686",
+              "name": "div",
+              "x": 1.0,
+              "y": 1.0,
+              "w": 356.0,
+              "h": 140.0,
+              "children": [
+                {
+                  "id": "2481:12687",
+                  "name": "ikasi_seminar.jpg",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 356.0,
+                  "h": 140.0,
+                  "asset": "assets/figma/b2be3.png"
+                },
+                {
+                  "id": "2481:12688",
+                  "name": "span.cat-photo",
+                  "x": 10.0,
+                  "y": 10.0,
+                  "w": 78.0,
+                  "h": 26.0,
+                  "bg": 4293326331,
+                  "radius": 999.0,
+                  "children": [
+                    {
+                      "id": "2481:12689",
+                      "name": "Seminar",
+                      "x": 14.0,
+                      "y": 6.0,
+                      "w": 50.0,
+                      "h": 14.0,
+                      "fontSize": 12.0,
+                      "weight": 700,
+                      "text": "Seminar",
+                      "lineHeight": 14.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12690",
+                  "name": "span.badge-photo",
+                  "x": 289.24,
+                  "y": 106.0,
+                  "w": 55.0,
+                  "h": 22.0,
+                  "bg": 3506446122,
+                  "radius": 999.0,
+                  "children": [
+                    {
+                      "id": "2481:12691",
+                      "name": "5 foto",
+                      "x": 10.0,
+                      "y": 4.0,
+                      "w": 35.0,
+                      "h": 14.0,
+                      "color": 4294967295,
+                      "fontSize": 12.0,
+                      "weight": 600,
+                      "text": "5 foto",
+                      "lineHeight": 14.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12692",
+              "name": "div.col",
+              "x": 1.0,
+              "y": 141.0,
+              "w": 356.0,
+              "h": 144.295,
+              "children": [
+                {
+                  "id": "2481:12693",
+                  "name": "span",
+                  "x": 16.0,
+                  "y": 13.295,
+                  "w": 324.0,
+                  "h": 44.0,
+                  "children": [
+                    {
+                      "id": "2481:12694",
+                      "name": "SI Expert Talk #6: Building Product with Impact",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 44.0,
+                      "fontSize": 16.0,
+                      "weight": 700,
+                      "text": "SI Expert Talk #6: Building Product with\nImpact",
+                      "lineHeight": 21.6
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12695",
+                  "name": "div.row",
+                  "x": 16.0,
+                  "y": 64.795,
+                  "w": 324.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:12696",
+                      "name": "span.row",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 87.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:12697",
+                          "name": "Frame",
+                          "x": 0.0,
+                          "y": 1.5,
+                          "w": 14.0,
+                          "h": 14.0,
+                          "asset": "assets/figma/ca552.svg"
+                        },
+                        {
+                          "id": "2481:12708",
+                          "name": "15 Mei 2025",
+                          "x": 18.0,
+                          "y": 0.0,
+                          "w": 69.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "15 Mei 2025",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:12709",
+                      "name": "span.row",
+                      "x": 103.0,
+                      "y": 0.0,
+                      "w": 100.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:12710",
+                          "name": "Frame",
+                          "x": 0.0,
+                          "y": 1.5,
+                          "w": 14.0,
+                          "h": 14.0,
+                          "asset": "assets/figma/54d14.svg"
+                        },
+                        {
+                          "id": "2481:12713",
+                          "name": "Gedung SI ITS",
+                          "x": 18.0,
+                          "y": 0.0,
+                          "w": 82.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Gedung SI ITS",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12714",
+                  "name": "span.body",
+                  "x": 16.0,
+                  "y": 89.295,
+                  "w": 324.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:12715",
+                      "name": "Sesi berbagi pengalaman bersama alumni SI di bidang Product Management.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 39.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "Sesi berbagi pengalaman bersama alumni SI di\nbidang Product Management.",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12716",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 486.295,
+          "w": 358.0,
+          "h": 286.29,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "clip": true,
+          "children": [
+            {
+              "id": "2481:12717",
+              "name": "div",
+              "x": 1.0,
+              "y": 1.0,
+              "w": 356.0,
+              "h": 140.0,
+              "children": [
+                {
+                  "id": "2481:12718",
+                  "name": "ikasi_workshop.jpg",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 356.0,
+                  "h": 140.0,
+                  "asset": "assets/figma/3f0b4.png"
+                },
+                {
+                  "id": "2481:12719",
+                  "name": "span.cat-photo",
+                  "x": 10.0,
+                  "y": 10.0,
+                  "w": 88.0,
+                  "h": 26.0,
+                  "bg": 4293326331,
+                  "radius": 999.0,
+                  "children": [
+                    {
+                      "id": "2481:12720",
+                      "name": "Workshop",
+                      "x": 14.0,
+                      "y": 6.0,
+                      "w": 60.0,
+                      "h": 14.0,
+                      "fontSize": 12.0,
+                      "weight": 700,
+                      "text": "Workshop",
+                      "lineHeight": 14.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12721",
+                  "name": "span.badge-photo",
+                  "x": 289.24,
+                  "y": 106.0,
+                  "w": 55.0,
+                  "h": 22.0,
+                  "bg": 3506446122,
+                  "radius": 999.0,
+                  "children": [
+                    {
+                      "id": "2481:12722",
+                      "name": "5 foto",
+                      "x": 10.0,
+                      "y": 4.0,
+                      "w": 35.0,
+                      "h": 14.0,
+                      "color": 4294967295,
+                      "fontSize": 12.0,
+                      "weight": 600,
+                      "text": "5 foto",
+                      "lineHeight": 14.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12723",
+              "name": "div.col",
+              "x": 1.0,
+              "y": 141.0,
+              "w": 356.0,
+              "h": 144.29,
+              "children": [
+                {
+                  "id": "2481:12724",
+                  "name": "span",
+                  "x": 16.0,
+                  "y": 13.3,
+                  "w": 324.0,
+                  "h": 44.0,
+                  "children": [
+                    {
+                      "id": "2481:12725",
+                      "name": "UI/UX Workshop: From Research to Prototype",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 44.0,
+                      "fontSize": 16.0,
+                      "weight": 700,
+                      "text": "UI/UX Workshop: From Research to\nPrototype",
+                      "lineHeight": 21.6
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12726",
+                  "name": "div.row",
+                  "x": 16.0,
+                  "y": 64.8,
+                  "w": 324.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:12727",
+                      "name": "span.row",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 95.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:12728",
+                          "name": "Frame",
+                          "x": 0.0,
+                          "y": 1.5,
+                          "w": 14.0,
+                          "h": 14.0,
+                          "asset": "assets/figma/ca552.svg"
+                        },
+                        {
+                          "id": "2481:12739",
+                          "name": "27 April 2025",
+                          "x": 18.0,
+                          "y": 0.0,
+                          "w": 77.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "27 April 2025",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:12740",
+                      "name": "span.row",
+                      "x": 111.0,
+                      "y": 0.0,
+                      "w": 80.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:12741",
+                          "name": "Frame",
+                          "x": 0.0,
+                          "y": 1.5,
+                          "w": 14.0,
+                          "h": 14.0,
+                          "asset": "assets/figma/54d14.svg"
+                        },
+                        {
+                          "id": "2481:12744",
+                          "name": "Lab. SI ITS",
+                          "x": 18.0,
+                          "y": 0.0,
+                          "w": 62.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Lab. SI ITS",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12745",
+                  "name": "span.body",
+                  "x": 16.0,
+                  "y": 89.3,
+                  "w": 324.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:12746",
+                      "name": "Workshop intensif proses desain UI/UX dari riset hingga prototyping.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 39.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "Workshop intensif proses desain UI/UX dari riset\nhingga prototyping.",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:12747",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 788.585,
+          "w": 358.0,
+          "h": 265.0,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "clip": true,
+          "children": [
+            {
+              "id": "2481:12748",
+              "name": "div",
+              "x": 1.0,
+              "y": 1.0,
+              "w": 356.0,
+              "h": 140.0,
+              "children": [
+                {
+                  "id": "2481:12749",
+                  "name": "ikasi_career.jpg",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 356.0,
+                  "h": 140.0,
+                  "asset": "assets/figma/a19bd.png"
+                },
+                {
+                  "id": "2481:12750",
+                  "name": "span.cat-photo",
+                  "x": 10.0,
+                  "y": 10.0,
+                  "w": 68.0,
+                  "h": 26.0,
+                  "bg": 4293326331,
+                  "radius": 999.0,
+                  "children": [
+                    {
+                      "id": "2481:12751",
+                      "name": "Career",
+                      "x": 14.0,
+                      "y": 6.0,
+                      "w": 40.0,
+                      "h": 14.0,
+                      "fontSize": 12.0,
+                      "weight": 700,
+                      "text": "Career",
+                      "lineHeight": 14.0
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12752",
+                  "name": "span.badge-photo",
+                  "x": 289.24,
+                  "y": 106.0,
+                  "w": 55.0,
+                  "h": 22.0,
+                  "bg": 3506446122,
+                  "radius": 999.0,
+                  "children": [
+                    {
+                      "id": "2481:12753",
+                      "name": "5 foto",
+                      "x": 10.0,
+                      "y": 4.0,
+                      "w": 35.0,
+                      "h": 14.0,
+                      "color": 4294967295,
+                      "fontSize": 12.0,
+                      "weight": 600,
+                      "text": "5 foto",
+                      "lineHeight": 14.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2481:12754",
+              "name": "div.col",
+              "x": 1.0,
+              "y": 141.0,
+              "w": 356.0,
+              "h": 123.0,
+              "children": [
+                {
+                  "id": "2481:12755",
+                  "name": "span",
+                  "x": 16.0,
+                  "y": 14.0,
+                  "w": 324.0,
+                  "h": 22.0,
+                  "children": [
+                    {
+                      "id": "2481:12756",
+                      "name": "SI Career Day 2025",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 22.0,
+                      "fontSize": 16.0,
+                      "weight": 700,
+                      "text": "SI Career Day 2025",
+                      "lineHeight": 21.6
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12757",
+                  "name": "div.row",
+                  "x": 16.0,
+                  "y": 43.5,
+                  "w": 324.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:12758",
+                      "name": "span.row",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 94.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:12759",
+                          "name": "Frame",
+                          "x": 0.0,
+                          "y": 1.5,
+                          "w": 14.0,
+                          "h": 14.0,
+                          "asset": "assets/figma/ca552.svg"
+                        },
+                        {
+                          "id": "2481:12770",
+                          "name": "10 April 2025",
+                          "x": 18.0,
+                          "y": 0.0,
+                          "w": 76.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "10 April 2025",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:12771",
+                      "name": "span.row",
+                      "x": 110.0,
+                      "y": 0.0,
+                      "w": 100.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:12772",
+                          "name": "Frame",
+                          "x": 0.0,
+                          "y": 1.5,
+                          "w": 14.0,
+                          "h": 14.0,
+                          "asset": "assets/figma/54d14.svg"
+                        },
+                        {
+                          "id": "2481:12775",
+                          "name": "Gedung SI ITS",
+                          "x": 18.0,
+                          "y": 0.0,
+                          "w": 82.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Gedung SI ITS",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:12776",
+                  "name": "span.body",
+                  "x": 16.0,
+                  "y": 68.0,
+                  "w": 324.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:12777",
+                      "name": "Pengembangan karier dan pengenalan peluang profesional bagi mahasiswa.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 324.0,
+                      "h": 39.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "Pengembangan karier dan pengenalan peluang\nprofesional bagi mahasiswa.",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:12778",
+      "name": "div.bnav",
+      "x": 0.0,
+      "y": 1177.585,
+      "w": 390.0,
+      "h": 88.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "children": [
+        {
+          "id": "2481:12779",
+          "name": "div",
+          "x": 4.0,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12780",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12781",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/8493e.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12784",
+              "name": "Beranda",
+              "x": 13.7,
+              "y": 36.0,
+              "w": 49.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Beranda",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12785",
+          "name": "div",
+          "x": 80.4,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12786",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12787",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/5fe23.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12791",
+              "name": "Direktori",
+              "x": 12.2,
+              "y": 36.0,
+              "w": 52.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Direktori",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12792",
+          "name": "div",
+          "x": 156.8,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12793",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12794",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/5bd99.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12799",
+              "name": "Job Referral",
+              "x": 1.7,
+              "y": 36.0,
+              "w": 73.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Job Referral",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12800",
+          "name": "div",
+          "x": 233.2,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:12801",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12802",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/500f9.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12804",
+              "name": "Mentoring",
+              "x": 8.2,
+              "y": 36.0,
+              "w": 60.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Mentoring",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:12805",
+          "name": "div",
+          "x": 309.6,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "children": [
+            {
+              "id": "2481:12806",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "bg": 4290701823,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:12807",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/466c6.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:12818",
+              "name": "IKASI",
+              "x": 22.2,
+              "y": 36.0,
+              "w": 32.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 700,
+              "align": "center",
+              "text": "IKASI",
+              "lineHeight": 14.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

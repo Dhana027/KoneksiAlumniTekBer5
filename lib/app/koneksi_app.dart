@@ -1,18 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:fp_tekber_kel5/app/app_router.dart';
-import 'package:fp_tekber_kel5/core/theme/app_theme.dart';
+import 'package:flutter/widgets.dart';
+
+import 'progress/app_state.dart';
+import 'progress/app_view.dart';
 
 class KoneksiApp extends StatelessWidget {
-  const KoneksiApp({super.key});
-
+  final AppState state;
+  const KoneksiApp({super.key, required this.state});
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'KonekSI Alumni',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      initialRoute: AppRouter.initialRoute,
-      routes: AppRouter.routes,
-    );
-  }
+  Widget build(BuildContext context) => FigmaApp(state: state);
 }

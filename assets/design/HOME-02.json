@@ -1,0 +1,1228 @@
+{
+  "id": "2481:6778",
+  "name": "HOME-02 · Notifikasi",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 855.49,
+  "bg": 4294507002,
+  "children": [
+    {
+      "id": "2481:6779",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294507002,
+      "children": [
+        {
+          "id": "2481:6780",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:6781",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6782",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:6783",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:6788",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:6790",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6794",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:6795",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 129.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:6796",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:6797",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6800",
+              "name": "Notifikasi",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 85.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Notifikasi",
+              "lineHeight": 21.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6801",
+          "name": "span.link",
+          "x": 266.0,
+          "y": 19.5,
+          "w": 108.0,
+          "h": 16.0,
+          "children": [
+            {
+              "id": "2481:6802",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 16.0,
+              "asset": "assets/figma/cec14.svg"
+            },
+            {
+              "id": "2481:6804",
+              "name": "Tandai dibaca",
+              "x": 20.0,
+              "y": 0.5,
+              "w": 88.0,
+              "h": 15.0,
+              "fontSize": 13.0,
+              "weight": 600,
+              "text": "Tandai dibaca",
+              "lineHeight": 15.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6805",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 667.49,
+      "children": [
+        {
+          "id": "2481:6806",
+          "name": "div.row",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 390.0,
+          "h": 60.0,
+          "children": [
+            {
+              "id": "2481:6807",
+              "name": "span.chip",
+              "x": 16.0,
+              "y": 12.0,
+              "w": 76.0,
+              "h": 36.0,
+              "bg": 4278215809,
+              "radius": 999.0,
+              "children": [
+                {
+                  "id": "2481:6808",
+                  "name": "Semua",
+                  "x": 16.0,
+                  "y": 10.5,
+                  "w": 44.0,
+                  "h": 15.0,
+                  "color": 4294967295,
+                  "fontSize": 13.0,
+                  "weight": 600,
+                  "text": "Semua",
+                  "lineHeight": 15.0
+                }
+              ]
+            },
+            {
+              "id": "2481:6809",
+              "name": "span.chip",
+              "x": 100.0,
+              "y": 12.0,
+              "w": 142.0,
+              "h": 36.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 999.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "2481:6810",
+                  "name": "Belum dibaca (2)",
+                  "x": 17.0,
+                  "y": 10.5,
+                  "w": 108.0,
+                  "h": 15.0,
+                  "fontSize": 13.0,
+                  "weight": 500,
+                  "text": "Belum dibaca (2)",
+                  "lineHeight": 15.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6811",
+          "name": "div.notif",
+          "x": 0.0,
+          "y": 76.0,
+          "w": 390.0,
+          "h": 96.0,
+          "bg": 4293326331,
+          "border": 4292994020,
+          "borderWidth": 1,
+          "borderEdge": "b",
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6812",
+              "name": "div.menu-ic",
+              "x": 16.0,
+              "y": 14.0,
+              "w": 40.0,
+              "h": 40.0,
+              "bg": 4294967295,
+              "radius": 20.0,
+              "children": [
+                {
+                  "id": "2481:6813",
+                  "name": "Frame",
+                  "x": 10.0,
+                  "y": 10.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "asset": "assets/figma/8909e.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6818",
+              "name": "div.col",
+              "x": 68.0,
+              "y": 14.0,
+              "w": 306.0,
+              "h": 67.0,
+              "children": [
+                {
+                  "id": "2481:6819",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 306.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:6820",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.5,
+                      "w": 118.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6821",
+                          "name": "Lowongan Cocok",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 118.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 700,
+                          "text": "Lowongan Cocok",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6822",
+                      "name": "span.cap",
+                      "x": 265.0,
+                      "y": 0.0,
+                      "w": 41.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:6823",
+                          "name": "10 mnt",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 41.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "10 mnt",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6824",
+                  "name": "span.body",
+                  "x": 0.0,
+                  "y": 17.0,
+                  "w": 306.0,
+                  "h": 20.0,
+                  "children": [
+                    {
+                      "id": "2481:6825",
+                      "name": "Product Designer di TechCorp sesuai profilmu.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 20.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "Product Designer di TechCorp sesuai profilmu.",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6826",
+                  "name": "div.row:margin",
+                  "x": 0.0,
+                  "y": 37.0,
+                  "w": 306.0,
+                  "h": 30.0,
+                  "children": [
+                    {
+                      "id": "2481:6827",
+                      "name": "div.row",
+                      "x": 0.0,
+                      "y": 6.0,
+                      "w": 306.0,
+                      "h": 24.0,
+                      "children": [
+                        {
+                          "id": "2481:6828",
+                          "name": "span.tag",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 56.0,
+                          "h": 24.0,
+                          "bg": 4293783279,
+                          "radius": 6.0,
+                          "children": [
+                            {
+                              "id": "2481:6829",
+                              "name": "Design",
+                              "x": 8.0,
+                              "y": 5.0,
+                              "w": 40.0,
+                              "h": 14.0,
+                              "fontSize": 12.0,
+                              "weight": 500,
+                              "text": "Design",
+                              "lineHeight": 14.0
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:6830",
+                          "name": "span.tag",
+                          "x": 64.0,
+                          "y": 0.0,
+                          "w": 62.0,
+                          "h": 24.0,
+                          "bg": 4293783279,
+                          "radius": 6.0,
+                          "children": [
+                            {
+                              "id": "2481:6831",
+                              "name": "Remote",
+                              "x": 8.0,
+                              "y": 5.0,
+                              "w": 46.0,
+                              "h": 14.0,
+                              "fontSize": 12.0,
+                              "weight": 500,
+                              "text": "Remote",
+                              "lineHeight": 14.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6832",
+          "name": "div.notif",
+          "x": 0.0,
+          "y": 188.0,
+          "w": 390.0,
+          "h": 110.0,
+          "bg": 4293326331,
+          "border": 4292994020,
+          "borderWidth": 1,
+          "borderEdge": "b",
+          "children": [
+            {
+              "id": "2481:6833",
+              "name": "michael_chen.jpg",
+              "x": 16.0,
+              "y": 14.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 999.0,
+              "asset": "assets/figma/4c9d4.png"
+            },
+            {
+              "id": "2481:6834",
+              "name": "div.col",
+              "x": 68.0,
+              "y": 14.0,
+              "w": 306.0,
+              "h": 81.0,
+              "children": [
+                {
+                  "id": "2481:6835",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 306.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:6836",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.5,
+                      "w": 206.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6837",
+                          "name": "Michael Chen ingin terhubung",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 206.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 700,
+                          "text": "Michael Chen ingin terhubung",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6838",
+                      "name": "span.cap",
+                      "x": 275.0,
+                      "y": 0.0,
+                      "w": 31.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:6839",
+                          "name": "1 jam",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 31.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "1 jam",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6840",
+                  "name": "span.body",
+                  "x": 0.0,
+                  "y": 17.0,
+                  "w": 306.0,
+                  "h": 20.0,
+                  "children": [
+                    {
+                      "id": "2481:6841",
+                      "name": "Software Engineer di Dataflip · Angkatan ’18",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 20.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "Software Engineer di Dataflip · Angkatan ’18",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6842",
+                  "name": "div.row:margin",
+                  "x": 0.0,
+                  "y": 37.0,
+                  "w": 306.0,
+                  "h": 44.0,
+                  "children": [
+                    {
+                      "id": "2481:6843",
+                      "name": "div.row",
+                      "x": 0.0,
+                      "y": 8.0,
+                      "w": 306.0,
+                      "h": 36.0,
+                      "children": [
+                        {
+                          "id": "2481:6844",
+                          "name": "div.btn",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 74.0,
+                          "h": 36.0,
+                          "bg": 4278215809,
+                          "border": 0,
+                          "radius": 8.0,
+                          "borderWidth": 1,
+                          "children": [
+                            {
+                              "id": "2481:6845",
+                              "name": "Terima",
+                              "x": 15.0,
+                              "y": 10.5,
+                              "w": 44.0,
+                              "h": 15.0,
+                              "color": 4294967295,
+                              "fontSize": 13.0,
+                              "weight": 600,
+                              "align": "center",
+                              "text": "Terima",
+                              "lineHeight": 15.0
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:6846",
+                          "name": "div.btn",
+                          "x": 82.0,
+                          "y": 0.0,
+                          "w": 65.0,
+                          "h": 36.0,
+                          "bg": 4294967295,
+                          "border": 4290693327,
+                          "radius": 8.0,
+                          "borderWidth": 1,
+                          "children": [
+                            {
+                              "id": "2481:6847",
+                              "name": "Tolak",
+                              "x": 15.0,
+                              "y": 10.5,
+                              "w": 35.0,
+                              "h": 15.0,
+                              "fontSize": 13.0,
+                              "weight": 600,
+                              "align": "center",
+                              "text": "Tolak",
+                              "lineHeight": 15.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6848",
+          "name": "div.notif",
+          "x": 0.0,
+          "y": 314.0,
+          "w": 390.0,
+          "h": 85.0,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "borderWidth": 1,
+          "borderEdge": "b",
+          "children": [
+            {
+              "id": "2481:6849",
+              "name": "sarah_jenkins.jpg",
+              "x": 16.0,
+              "y": 14.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 999.0,
+              "asset": "assets/figma/ad63b.png"
+            },
+            {
+              "id": "2481:6850",
+              "name": "div.col",
+              "x": 68.0,
+              "y": 14.0,
+              "w": 306.0,
+              "h": 56.0,
+              "children": [
+                {
+                  "id": "2481:6851",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 306.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:6852",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.5,
+                      "w": 175.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6853",
+                          "name": "Pesan dari Sarah Jenkins",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 175.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 700,
+                          "text": "Pesan dari Sarah Jenkins",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6854",
+                      "name": "span.cap",
+                      "x": 257.0,
+                      "y": 0.0,
+                      "w": 49.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:6855",
+                          "name": "Kemarin",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 49.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "Kemarin",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6856",
+                  "name": "span.body",
+                  "x": 0.0,
+                  "y": 17.0,
+                  "w": 306.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:6857",
+                      "name": "Saya lihat postinganmu soal program mentoring, mari diskusi…",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 39.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "Saya lihat postinganmu soal program\nmentoring, mari diskusi…",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6858",
+          "name": "div.notif",
+          "x": 0.0,
+          "y": 415.0,
+          "w": 390.0,
+          "h": 85.0,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "borderWidth": 1,
+          "borderEdge": "b",
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6859",
+              "name": "div.menu-ic",
+              "x": 16.0,
+              "y": 14.0,
+              "w": 40.0,
+              "h": 40.0,
+              "bg": 4294967295,
+              "radius": 20.0,
+              "children": [
+                {
+                  "id": "2481:6860",
+                  "name": "Frame",
+                  "x": 10.0,
+                  "y": 10.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "asset": "assets/figma/0f31c.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6862",
+              "name": "div.col",
+              "x": 68.0,
+              "y": 14.0,
+              "w": 306.0,
+              "h": 56.0,
+              "children": [
+                {
+                  "id": "2481:6863",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 306.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:6864",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.5,
+                      "w": 192.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6865",
+                          "name": "Permintaan Mentoring Baru",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 192.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 700,
+                          "text": "Permintaan Mentoring Baru",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6866",
+                      "name": "span.cap",
+                      "x": 272.0,
+                      "y": 0.0,
+                      "w": 34.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:6867",
+                          "name": "2 hari",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 34.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "2 hari",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6868",
+                  "name": "span.body",
+                  "x": 0.0,
+                  "y": 17.0,
+                  "w": 306.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:6869",
+                      "name": "Budi Santoso mengajukan sesi mentoring. Tinjau sekarang.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 39.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "Budi Santoso mengajukan sesi mentoring.\nTinjau sekarang.",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6870",
+          "name": "div.notif",
+          "x": 0.0,
+          "y": 516.0,
+          "w": 390.0,
+          "h": 84.99,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "borderWidth": 1,
+          "borderEdge": "b",
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6871",
+              "name": "div.menu-ic",
+              "x": 16.0,
+              "y": 14.0,
+              "w": 40.0,
+              "h": 40.0,
+              "bg": 4294967295,
+              "radius": 20.0,
+              "children": [
+                {
+                  "id": "2481:6872",
+                  "name": "Frame",
+                  "x": 10.0,
+                  "y": 10.0,
+                  "w": 20.0,
+                  "h": 20.0,
+                  "asset": "assets/figma/07956.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6883",
+              "name": "div.col",
+              "x": 68.0,
+              "y": 14.0,
+              "w": 306.0,
+              "h": 55.99,
+              "children": [
+                {
+                  "id": "2481:6884",
+                  "name": "div.between",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 306.0,
+                  "h": 17.0,
+                  "children": [
+                    {
+                      "id": "2481:6885",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 0.5,
+                      "w": 186.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6886",
+                          "name": "Undangan Kegiatan Alumni",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 186.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 700,
+                          "text": "Undangan Kegiatan Alumni",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6887",
+                      "name": "span.cap",
+                      "x": 273.0,
+                      "y": 0.0,
+                      "w": 33.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:6888",
+                          "name": "1 mgg",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 33.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "1 mgg",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6889",
+                  "name": "span.body",
+                  "x": 0.0,
+                  "y": 16.99,
+                  "w": 306.0,
+                  "h": 39.0,
+                  "children": [
+                    {
+                      "id": "2481:6890",
+                      "name": "SI Career Day 2025 · 10 April, Gedung SI ITS. Konfirmasi kehadiran.",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 306.0,
+                      "h": 39.0,
+                      "fontSize": 13.0,
+                      "weight": 400,
+                      "text": "SI Career Day 2025 · 10 April, Gedung SI ITS.\nKonfirmasi kehadiran.",
+                      "lineHeight": 19.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6891",
+          "name": "div",
+          "x": 0.0,
+          "y": 616.99,
+          "w": 390.0,
+          "h": 50.5,
+          "children": [
+            {
+              "id": "2481:6892",
+              "name": "Muat notifikasi lainnya",
+              "x": 116.5,
+              "y": 18.0,
+              "w": 157.0,
+              "h": 16.0,
+              "fontSize": 14.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Muat notifikasi lainnya",
+              "lineHeight": 16.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6893",
+      "name": "div.bnav",
+      "x": 0.0,
+      "y": 767.49,
+      "w": 390.0,
+      "h": 88.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:6894",
+          "name": "div",
+          "x": 4.0,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6895",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "bg": 4290701823,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:6896",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/78a42.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6899",
+              "name": "Beranda",
+              "x": 13.2,
+              "y": 36.0,
+              "w": 50.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 700,
+              "align": "center",
+              "text": "Beranda",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6900",
+          "name": "div",
+          "x": 80.4,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6901",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:6902",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/5fe23.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6906",
+              "name": "Direktori",
+              "x": 12.2,
+              "y": 36.0,
+              "w": 52.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Direktori",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6907",
+          "name": "div",
+          "x": 156.8,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6908",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:6909",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/5bd99.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6914",
+              "name": "Job Referral",
+              "x": 1.7,
+              "y": 36.0,
+              "w": 73.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Job Referral",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6915",
+          "name": "div",
+          "x": 233.2,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6916",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:6917",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/500f9.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6919",
+              "name": "Mentoring",
+              "x": 8.2,
+              "y": 36.0,
+              "w": 60.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Mentoring",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6920",
+          "name": "div",
+          "x": 309.6,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:6921",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:6922",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/287c5.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6933",
+              "name": "IKASI",
+              "x": 22.7,
+              "y": 36.0,
+              "w": 31.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "IKASI",
+              "lineHeight": 14.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

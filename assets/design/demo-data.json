@@ -1,0 +1,414 @@
+{
+  "profiles": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "full_name": "Nadia Putri",
+      "account_type": "alumni",
+      "nrp": "5026181001",
+      "entry_year": 2018,
+      "graduation_year": 2022,
+      "phone": "+62 812 3456 7890",
+      "city": "Jakarta Selatan, DKI Jakarta",
+      "bio": "Product designer yang tertarik pada riset pengguna dan desain produk digital.",
+      "job_title": "Product Designer",
+      "company": "Studio Reka",
+      "department_code": "SI",
+      "linkedin_url": "https://linkedin.com/in/nadia-putri",
+      "interests": [
+        "UI/UX"
+      ],
+      "email": "nadia.putri@example.com"
+    }
+  ],
+  "directory": [
+    {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "full_name": "Raka Pratama",
+      "job_title": "Data Analyst",
+      "company": "Nusa Digital",
+      "entry_year": 2018,
+      "graduation_year": 2022,
+      "account_type": "alumni",
+      "skills": [
+        "Data Analytics",
+        "SQL",
+        "Python"
+      ],
+      "city": "Surabaya, Jawa Timur",
+      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "department_code": "SI",
+      "avatar_path": null,
+      "linkedin_url": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "full_name": "Nadia Putri",
+      "job_title": "Product Designer",
+      "company": "Arunika Studio",
+      "entry_year": 2018,
+      "graduation_year": 2022,
+      "account_type": "alumni",
+      "skills": [
+        "UI/UX Design",
+        "Figma",
+        "User Research"
+      ],
+      "city": "Surabaya, Jawa Timur",
+      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "department_code": "SI",
+      "avatar_path": null,
+      "linkedin_url": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "full_name": "Arga Putra",
+      "job_title": "Software Engineer",
+      "company": "Nusa Digital",
+      "entry_year": 2020,
+      "graduation_year": 2024,
+      "account_type": "alumni",
+      "skills": [
+        "Software Engineering",
+        "Flutter",
+        "Dart"
+      ],
+      "city": "Surabaya, Jawa Timur",
+      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "department_code": "SI",
+      "avatar_path": null,
+      "linkedin_url": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000013",
+      "full_name": "Jane Doe",
+      "job_title": "UI/UX ARCHITECT",
+      "company": "TechFlow",
+      "entry_year": 2022,
+      "graduation_year": 2026,
+      "account_type": "mahasiswa",
+      "skills": [
+        "GoLang",
+        "AWS",
+        "Kubernetes"
+      ],
+      "city": "Surabaya, Jawa Timur",
+      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "department_code": "SI",
+      "avatar_path": null,
+      "linkedin_url": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000014",
+      "full_name": "Marcus Chen",
+      "job_title": "PRODUCT DESIGNER",
+      "company": "TechFlow",
+      "entry_year": 2023,
+      "graduation_year": 2027,
+      "account_type": "mahasiswa",
+      "skills": [
+        "Figma",
+        "Design Systems",
+        "React"
+      ],
+      "city": "Surabaya, Jawa Timur",
+      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "department_code": "SI",
+      "avatar_path": null,
+      "linkedin_url": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000015",
+      "full_name": "Sofia Hernandez",
+      "job_title": "DATA ANALYST",
+      "company": "Analytics.ai",
+      "entry_year": 2024,
+      "graduation_year": 2028,
+      "account_type": "mahasiswa",
+      "skills": [
+        "Python",
+        "Tableau",
+        "SQL"
+      ],
+      "city": "Surabaya, Jawa Timur",
+      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "department_code": "SI",
+      "avatar_path": null,
+      "linkedin_url": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000016",
+      "full_name": "David Park",
+      "job_title": "GROWTH LEAD",
+      "company": "GreenGrowth",
+      "entry_year": 2021,
+      "graduation_year": 2025,
+      "account_type": "mahasiswa",
+      "skills": [
+        "Strategy",
+        "SEO/SEM",
+        "Hubspot"
+      ],
+      "city": "Surabaya, Jawa Timur",
+      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "department_code": "SI",
+      "avatar_path": null,
+      "linkedin_url": null
+    }
+  ],
+  "mentors": [
+    {
+      "id": "00000000-0000-4000-8000-000000000030",
+      "user_id": "00000000-0000-4000-8000-000000000030",
+      "full_name": "Elena Rodriguez",
+      "headline": "Senior Product Designer @ TechFlow",
+      "description": "Spesialis design system dan riset pengguna untuk SaaS enterprise.",
+      "topics": [
+        "UI/UX",
+        "Product Strategy"
+      ],
+      "is_available": true,
+      "entry_year": 2012
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000031",
+      "user_id": "00000000-0000-4000-8000-000000000031",
+      "full_name": "David Chen",
+      "headline": "Data Science Lead @ Analytics.ai",
+      "description": "Berpengalaman di machine learning & predictive modeling.",
+      "topics": [
+        "Data Science",
+        "AI/ML",
+        "Python"
+      ],
+      "is_available": true,
+      "entry_year": 2012
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000032",
+      "user_id": "00000000-0000-4000-8000-000000000032",
+      "full_name": "Sarah Miller",
+      "headline": "Marketing Director @ GreenGrowth",
+      "description": "Brand development dan digital storytelling.",
+      "topics": [
+        "Marketing",
+        "Leadership"
+      ],
+      "is_available": true,
+      "entry_year": 2012
+    }
+  ],
+  "jobs": [
+    {
+      "id": "00000000-0000-4000-8000-000000000050",
+      "title": "Senior UI/UX Designer",
+      "company": "Starlight Systems",
+      "location": "San Francisco",
+      "employment_type": "full_time",
+      "workplace": "remote",
+      "description": "Bergabunglah dengan tim kami untuk membangun produk digital yang berdampak.",
+      "responsibilities": [
+        "Berkolaborasi dengan tim produk",
+        "Mengembangkan solusi untuk pengguna"
+      ],
+      "qualifications": [
+        "Mampu bekerja dalam tim",
+        "Menguasai keahlian sesuai posisi"
+      ],
+      "benefits": [
+        "Pengembangan karier"
+      ],
+      "posted_by": "00000000-0000-4000-8000-000000000010",
+      "status": "published",
+      "allows_referral": true,
+      "created_at": "2026-11-22T03:00:00Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000051",
+      "title": "Data Analyst",
+      "company": "Fintech Solutions",
+      "location": "London, UK",
+      "employment_type": "full_time",
+      "workplace": "remote",
+      "description": "Bergabunglah dengan tim kami untuk membangun produk digital yang berdampak.",
+      "responsibilities": [
+        "Berkolaborasi dengan tim produk",
+        "Mengembangkan solusi untuk pengguna"
+      ],
+      "qualifications": [
+        "Mampu bekerja dalam tim",
+        "Menguasai keahlian sesuai posisi"
+      ],
+      "benefits": [
+        "Pengembangan karier"
+      ],
+      "posted_by": "00000000-0000-4000-8000-000000000010",
+      "status": "published",
+      "allows_referral": true,
+      "created_at": "2026-11-22T03:00:00Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000052",
+      "title": "Backend Engineer",
+      "company": "CyberGuard Inc.",
+      "location": "Remote (Global)",
+      "employment_type": "full_time",
+      "workplace": "remote",
+      "description": "Bergabunglah dengan tim kami untuk membangun produk digital yang berdampak.",
+      "responsibilities": [
+        "Berkolaborasi dengan tim produk",
+        "Mengembangkan solusi untuk pengguna"
+      ],
+      "qualifications": [
+        "Mampu bekerja dalam tim",
+        "Menguasai keahlian sesuai posisi"
+      ],
+      "benefits": [
+        "Pengembangan karier"
+      ],
+      "posted_by": "00000000-0000-4000-8000-000000000010",
+      "status": "published",
+      "allows_referral": true,
+      "created_at": "2026-11-22T03:00:00Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "00000000-0000-4000-8000-000000000070",
+      "title": "SI Expert Talk #6: Building Product with Impact",
+      "category": "seminar",
+      "starts_at": "2025-05-15T06:00:00Z",
+      "location": "Gedung SI ITS, Ruang A201",
+      "description": "SI Expert Talk #6 merupakan sesi berbagi pengalaman bersama alumni Sistem Informasi ITS yang berkarier di bidang Product Management: proses pengembangan produk digital, tantangan industri, dan tips membangun produk berdampak.",
+      "status": "published",
+      "activity_photos": [],
+      "activity_links": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000071",
+      "title": "UI/UX Workshop: From Research to Prototype",
+      "category": "workshop",
+      "starts_at": "2025-04-27T06:00:00Z",
+      "location": "Lab. SI ITS",
+      "description": "Workshop intensif proses desain UI/UX dari riset hingga prototyping.",
+      "status": "published",
+      "activity_photos": [],
+      "activity_links": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000072",
+      "title": "SI Career Day 2025",
+      "category": "career",
+      "starts_at": "2025-04-10T06:00:00Z",
+      "location": "Gedung SI ITS",
+      "description": "Pengembangan karier dan pengenalan peluang profesional bagi mahasiswa.",
+      "status": "published",
+      "activity_photos": [],
+      "activity_links": []
+    }
+  ],
+  "portfolios": [
+    {
+      "id": "00000000-0000-4000-8000-000000000090",
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "title": "Redesain Aplikasi KonekSI",
+      "description": "Riset pengguna dan prototype mobile untuk jejaring alumni.",
+      "project_role": "UI/UX Designer",
+      "project_url": null,
+      "started_on": "2025-02-01",
+      "finished_on": "2025-05-01",
+      "technologies": [
+        "Figma",
+        "Flutter"
+      ],
+      "is_published": true,
+      "portfolio_files": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000091",
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "title": "Website Toko Kopi Jaya",
+      "description": "Landing page dan katalog produk responsif.",
+      "project_role": "Web Dev",
+      "project_url": null,
+      "started_on": "2025-02-01",
+      "finished_on": "2025-05-01",
+      "technologies": [
+        "Figma",
+        "Flutter"
+      ],
+      "is_published": true,
+      "portfolio_files": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000092",
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "title": "Dashboard BSC Retail",
+      "description": "Dashboard Power BI untuk 4 perspektif Balanced Scorecard.",
+      "project_role": "Data",
+      "project_url": null,
+      "started_on": "2025-02-01",
+      "finished_on": "2025-05-01",
+      "technologies": [
+        "Figma",
+        "Flutter"
+      ],
+      "is_published": true,
+      "portfolio_files": []
+    }
+  ],
+  "profile_settings": [
+    {
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "show_in_directory": true,
+      "show_cv": false,
+      "allow_community_messages": true,
+      "notify_connections": true,
+      "notify_mentoring": true,
+      "notify_career": true,
+      "notify_activities": false,
+      "notify_email": false
+    }
+  ],
+  "departments": [
+    {
+      "code": "SI",
+      "name": "Sistem Informasi"
+    }
+  ],
+  "mentor_slots": [
+    {
+      "id": "00000000-0000-4000-8000-000000000110",
+      "mentor_id": "00000000-0000-4000-8000-000000000030",
+      "starts_at": "2026-12-17T12:00:00Z",
+      "ends_at": "2026-12-17T13:00:00Z",
+      "meeting_mode": "online",
+      "is_open": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000111",
+      "mentor_id": "00000000-0000-4000-8000-000000000031",
+      "starts_at": "2026-12-17T12:00:00Z",
+      "ends_at": "2026-12-17T13:00:00Z",
+      "meeting_mode": "online",
+      "is_open": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000112",
+      "mentor_id": "00000000-0000-4000-8000-000000000032",
+      "starts_at": "2026-12-17T12:00:00Z",
+      "ends_at": "2026-12-17T13:00:00Z",
+      "meeting_mode": "online",
+      "is_open": true
+    }
+  ],
+  "mentoring_requests": [],
+  "referral_requests": [],
+  "notifications": [],
+  "education_history": [],
+  "experience_history": [],
+  "cv_documents": [],
+  "search_history": [],
+  "connection_requests": [],
+  "conversations": [],
+  "messages": []
+}

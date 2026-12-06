@@ -1,0 +1,784 @@
+// ignore_for_file: deprecated_member_use
+// Material remains compatible with the Flutter version used by the project.
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../app/progress/app_state.dart';
+import '../../app/progress/form_bindings.dart';
+import 'design_node.dart';
+
+typedef NodeAction = Future<void> Function(DesignNode node);
+
+class DesignCanvas extends StatelessWidget {
+  final AppState state;
+  final NodeAction onAction;
+  final Future<void> Function(String key, DesignNode node) onPick;
+  const DesignCanvas({
+    super.key,
+    required this.state,
+    required this.onAction,
+    required this.onPick,
+  });
+  @override
+  Widget build(BuildContext context) {
+    final root = state.view;
+    final fieldNodes = root.walk
+        .where((n) => ['div.input', 'div.textarea'].contains(n.name))
+        .toList();
+    final fields = <String, String>{};
+    final keys = formFields[state.screen] ?? <String>[];
+    for (var i = 0; i < math.min(fieldNodes.length, keys.length); i++) {
+      fields[fieldNodes[i].baseId] = keys[i];
+    }
+    final toggleNodes = root.walk.where((n) => n.name == 'div.toggle').toList();
+    final toggles = <String, String>{};
+    final tk = settingFields[state.screen] ?? <String>[];
+    for (var i = 0; i < math.min(toggleNodes.length, tk.length); i++) {
+      toggles[toggleNodes[i].baseId] = tk[i];
+    }
+    Widget render(DesignNode n) => NodeWidget(
+      key: ValueKey(n.id),
+      node: n,
+      state: state,
+      onAction: onAction,
+      onPick: onPick,
+      fields: fields,
+      toggles: toggles,
+    );
+    final overlays = root.children
+        .where((n) => n.name.startsWith('div.sheet'))
+        .toList();
+    final header = root.children
+        .where(
+          (n) =>
+              n.name == 'div.status' ||
+              n.name == 'div.appbar' ||
+              n.name == 'div.between',
+        )
+        .toList();
+    final footer = root.children
+        .where((n) => n.name == 'div.bnav' || n.name == 'div.actionbar')
+        .toList();
+    final content = root.children
+        .where(
+          (n) =>
+              !header.contains(n) &&
+              !footer.contains(n) &&
+              !overlays.contains(n),
+        )
+        .toList();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = math.min(430.0, constraints.maxWidth);
+        final scale = width / 390;
+        final logicalHeight = constraints.maxHeight / scale;
+        Widget fixed(DesignNode n) =>
+            SizedBox(width: 390, height: n.height, child: render(n));
+        final top = header
+            .where(
+              (n) =>
+                  kIsWeb ||
+                  const bool.fromEnvironment('SHOW_DESIGN_STATUS') ||
+                  n.name != 'div.status',
+            )
+            .toList();
+        return Center(
+          child: SizedBox(
+            width: width,
+            height: constraints.maxHeight,
+            child: OverflowBox(
+              alignment: Alignment.topLeft,
+              maxWidth: 390,
+              minWidth: 390,
+              maxHeight: logicalHeight,
+              minHeight: logicalHeight,
+              child: Transform.scale(
+                scale: scale,
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: 390,
+                  height: logicalHeight,
+                  child: ColoredBox(
+                    color: Color(root.values['bg'] ?? 0xfff8f9fa),
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: Column(
+                            children: [
+                              ...top.map(fixed),
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  key: PageStorageKey(state.screen),
+                                  keyboardDismissBehavior:
+                                      ScrollViewKeyboardDismissBehavior.onDrag,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: content.map(fixed).toList(),
+                                  ),
+                                ),
+                              ),
+                              ...footer.map(fixed),
+                            ],
+                          ),
+                        ),
+                        for (final n in overlays)
+                          if (n.name == 'div.sheet-bg')
+                            Positioned.fill(
+                              child: render(
+                                n.copy(
+                                  values: {'w': 390.0, 'h': logicalHeight},
+                                ),
+                              ),
+                            )
+                          else
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: n.height,
+                              child: render(n),
+                            ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class NodeWidget extends StatelessWidget {
+  final DesignNode node;
+  final AppState state;
+  final NodeAction onAction;
+  final Future<void> Function(String key, DesignNode node) onPick;
+  final Map<String, String> fields, toggles;
+  const NodeWidget({
+    super.key,
+    required this.node,
+    required this.state,
+    required this.onAction,
+    required this.onPick,
+    required this.fields,
+    required this.toggles,
+  });
+  Color? color(String key) =>
+      node.values[key] is int ? Color(node.values[key]) : null;
+  @override
+  Widget build(BuildContext context) {
+    final n = node;
+    if (n.name == 'empty') {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            n.text ?? '',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 14, color: Color(0xff6e797f)),
+          ),
+        ),
+      );
+    }
+    if (fields.containsKey(n.baseId)) return _input(context, fields[n.baseId]!);
+    if (toggles.containsKey(n.baseId)) {
+      return Semantics(
+        label: toggles[n.baseId],
+        toggled: state.setting(toggles[n.baseId]!),
+        child: GestureDetector(
+          onTap: () {
+            final key = toggles[n.baseId]!;
+            state.settings[key] = !state.setting(key);
+            state.update();
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: state.setting(toggles[n.baseId]!)
+                  ? const Color(0xff006481)
+                  : const Color(0xffbec8cf),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            alignment: state.setting(toggles[n.baseId]!)
+                ? Alignment.centerRight
+                : Alignment.centerLeft,
+            padding: const EdgeInsets.all(3),
+            child: SizedBox(
+              width: n.height - 6,
+              height: n.height - 6,
+              child: const DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    if (n.name == 'div.otp') return OtpFields(state: state, node: n);
+    if (n.name == 'div.checkrow') {
+      final children = [
+        for (var i = 0; i < n.children.length; i++)
+          i == 0
+              ? n.children[i].copy(
+                  values: {'bg': state.terms ? 0xff006481 : 0xffffffff},
+                  children: state.terms ? n.children[i].children : [],
+                )
+              : n.children[i],
+      ];
+      return Semantics(
+        checked: state.terms,
+        label: n.plainText,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            state.terms = !state.terms;
+            state.update();
+          },
+          child: NodeWidget(
+            node: n.copy(values: {'name': 'consent'}, children: children),
+            state: state,
+            onAction: onAction,
+            onPick: onPick,
+            fields: fields,
+            toggles: toggles,
+          ),
+        ),
+      );
+    }
+    final check = n.name.contains('check') && n.width <= 24 && n.height <= 24;
+    if (check) {
+      return GestureDetector(
+        onTap: () {
+          state.terms = !state.terms;
+          state.update();
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: state.terms ? const Color(0xff006481) : Colors.white,
+            border: Border.all(color: const Color(0xffbec8cf)),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: state.terms
+              ? const Icon(Icons.check, size: 14, color: Colors.white)
+              : null,
+        ),
+      );
+    }
+    Widget? body;
+    if (n.text != null) {
+      final font = (n.values['fontSize'] as num? ?? 14).toDouble();
+      final leading = (n.values['lineHeight'] as num? ?? font * 1.2).toDouble();
+      body = Align(
+        alignment: n.values['align'] == 'center'
+            ? Alignment.center
+            : n.values['align'] == 'right'
+            ? Alignment.centerRight
+            : Alignment.centerLeft,
+        child: Text.rich(
+          TextSpan(
+            children:
+                (n.values['runs'] is List &&
+                    (n.values['runs'] as List).map((r) => r['text']).join() ==
+                        n.text)
+                ? (n.values['runs'] as List)
+                      .map(
+                        (r) => TextSpan(
+                          text: r['text'],
+                          style: TextStyle(
+                            color: r['color'] is int ? Color(r['color']) : null,
+                            fontWeight: r['weight'] is num
+                                ? FontWeight.values[((r['weight'] as num)
+                                                  .toInt() ~/
+                                              100 -
+                                          1)
+                                      .clamp(0, 8)]
+                                : null,
+                          ),
+                        ),
+                      )
+                      .toList()
+                : [TextSpan(text: n.text!)],
+          ),
+          maxLines: math.max(1, (n.height / math.max(leading, 1)).round()),
+          overflow: TextOverflow.clip,
+          textAlign: n.values['align'] == 'center'
+              ? TextAlign.center
+              : n.values['align'] == 'right'
+              ? TextAlign.right
+              : TextAlign.left,
+          style: TextStyle(
+            fontFamily: 'WorkSans',
+            fontSize: font,
+            height: leading / font,
+            fontWeight:
+                FontWeight.values[((n.values['weight'] as num? ?? 400)
+                                .toInt() ~/
+                            100 -
+                        1)
+                    .clamp(0, 8)],
+            letterSpacing: (n.values['letterSpacing'] as num? ?? 0).toDouble(),
+            color: color('color') ?? const Color(0xff191c1d),
+          ),
+          textHeightBehavior: const TextHeightBehavior(
+            applyHeightToFirstAscent: false,
+            applyHeightToLastDescent: false,
+          ),
+        ),
+      );
+    } else if (n.values['remoteImage'] != null) {
+      body = Image.network(
+        n.values['remoteImage'],
+        fit: BoxFit.cover,
+        errorBuilder: (_, e, st) => _initials(n),
+      );
+    } else if (n.values['asset'] != null) {
+      final asset = n.values['asset'] as String;
+      body = asset.endsWith('.svg')
+          ? SvgPicture.asset(asset, fit: BoxFit.contain)
+          : Image.asset(asset, fit: BoxFit.cover);
+    } else if (n.values['initials'] != null) {
+      body = _initials(n);
+    } else if (n.children.isNotEmpty) {
+      body = Stack(
+        clipBehavior: Clip.none,
+        children: n.children
+            .map(
+              (c) => Positioned(
+                left: c.x,
+                top: c.y,
+                width: math.max(0, c.width),
+                height: math.max(0, c.height),
+                child: NodeWidget(
+                  key: ValueKey(c.id),
+                  node: c,
+                  state: state,
+                  onAction: onAction,
+                  onPick: onPick,
+                  fields: fields,
+                  toggles: toggles,
+                ),
+              ),
+            )
+            .toList(),
+      );
+    }
+    final radius = (n.values['radius'] as num? ?? 0).toDouble();
+    Border? border;
+    final bc = color('border');
+    if (bc != null) {
+      final side = BorderSide(
+        color: bc,
+        width: (n.values['borderWidth'] as num? ?? 1).toDouble(),
+      );
+      border = switch (n.values['borderEdge']) {
+        'b' => Border(bottom: side),
+        't' => Border(top: side),
+        'l' => Border(left: side),
+        'r' => Border(right: side),
+        _ => Border.fromBorderSide(side),
+      };
+    }
+    final gradient = n.values['gradient'] as List?;
+    Widget result = Container(
+      decoration: BoxDecoration(
+        color: gradient == null ? color('bg') : null,
+        gradient: gradient == null
+            ? null
+            : LinearGradient(
+                begin: n.values['gradientHorizontal'] == true
+                    ? Alignment.centerLeft
+                    : Alignment.topCenter,
+                end: n.values['gradientHorizontal'] == true
+                    ? Alignment.centerRight
+                    : Alignment.bottomCenter,
+                colors: gradient.map((v) => Color(v as int)).toList(),
+              ),
+        border: border,
+        borderRadius: radius > 0 && n.values['borderEdge'] == null
+            ? BorderRadius.circular(radius)
+            : null,
+        boxShadow: n.values['shadow'] == true
+            ? [
+                const BoxShadow(
+                  offset: Offset(0, 1),
+                  blurRadius: 2,
+                  color: Color(0x14000000),
+                ),
+              ]
+            : null,
+      ),
+      child: body,
+    );
+    if (radius > 0) {
+      result = ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: result,
+      );
+    } else if (n.values['clip'] == true) {
+      result = ClipRect(child: result);
+    }
+    if (n.values['opacity'] != null) {
+      result = Opacity(
+        opacity: (n.values['opacity'] as num).toDouble(),
+        child: result,
+      );
+    }
+    if (_interactive(n)) {
+      result = Semantics(
+        button: true,
+        label: n.plainText.isEmpty ? n.name : n.plainText,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => onAction(n),
+            child: result,
+          ),
+        ),
+      );
+    }
+    return result;
+  }
+
+  Widget _initials(DesignNode n) => ColoredBox(
+    color: const Color(0xffbee9ff),
+    child: Center(
+      child: Text(
+        n.values['initials'] ?? '',
+        style: TextStyle(
+          color: const Color(0xff006481),
+          fontSize: math.min(18, n.height / 3),
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
+  );
+  bool _interactive(DesignNode n) =>
+      state.screen == 'DIR-04' && n.name == 'div.between' ||
+      n.values['clickable'] == true ||
+      n.values['recordId'] != null && n.name == 'div.card' ||
+      [
+        'div.btn',
+        'div.iconbtn',
+        'div.menu-item',
+        'div.back',
+        'div.upload',
+        'span.link',
+        'span.chip',
+        'span.tab',
+        'div.sheet-bg',
+      ].contains(n.name) ||
+      n.text != null &&
+          [
+            'Beranda',
+            'Direktori',
+            'Job Referral',
+            'Mentoring',
+            'IKASI',
+            'Pengajuan Saya',
+            'Cari Mentor',
+            'Lowongan',
+            'Lupa kata sandi?',
+            'Daftar',
+            'Masuk',
+            'Lihat semua',
+            'Lihat profil',
+            'Detail',
+            'Edit',
+            'Hapus',
+            'Tandai dibaca',
+          ].contains(n.text);
+  Widget _input(BuildContext context, String key) {
+    final selectable =
+        [
+          'department_code',
+          'employment_type',
+          'category',
+          'slot_id',
+          'started_on',
+          'finished_on',
+          'starts_at',
+          'closes_at',
+          'time',
+        ].contains(key) ||
+        (['DIR-07', 'DIR-08'].contains(state.screen) &&
+            ['year', 'company', 'job_title'].contains(key));
+    if (selectable) {
+      var decorated = node;
+      final value = state.value(key);
+      if (value.isNotEmpty) {
+        var display = value;
+        if (key == 'department_code') {
+          display =
+              (state.data['departments'] ?? [])
+                  .where((r) => r['code'] == value)
+                  .firstOrNull?['name'] ??
+              value;
+        }
+        if (key == 'employment_type') {
+          display =
+              {
+                'full_time': 'Full-time',
+                'part_time': 'Part-time',
+                'contract': 'Kontrak',
+                'internship': 'Magang',
+                'freelance': 'Freelance',
+              }[value] ??
+              value;
+        }
+        if (key == 'slot_id') {
+          final slot = (state.data['mentor_slots'] ?? [])
+              .where((r) => r['id'] == value)
+              .firstOrNull;
+          display = slot == null
+              ? 'Jadwal dipilih'
+              : slot['starts_at']
+                    .toString()
+                    .replaceFirst('T', ' ')
+                    .replaceFirst('Z', '');
+        }
+        bool replaced = false;
+        decorated = node.map((n) {
+          if (n.text != null && !replaced) {
+            replaced = true;
+            return n.copy(values: {'text': display, 'color': 0xff191c1d});
+          }
+          return n;
+        });
+      }
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onPick(key, node),
+        child: IgnorePointer(
+          child: NodeWidget(
+            node: decorated,
+            state: state,
+            onAction: onAction,
+            onPick: onPick,
+            fields: const {},
+            toggles: toggles,
+          ),
+        ),
+      );
+    }
+    final isSearch = key == 'keyword';
+    final isPassword = key.contains('password');
+    return NativeDesignInput(
+      key: ValueKey('${state.screen}:${node.id}'),
+      node: node,
+      state: state,
+      field: key,
+      isSearch: isSearch,
+      isPassword: isPassword,
+      onSubmit: () => state.submitSearch(),
+    );
+  }
+}
+
+class NativeDesignInput extends StatefulWidget {
+  final DesignNode node;
+  final AppState state;
+  final String field;
+  final bool isSearch, isPassword;
+  final VoidCallback onSubmit;
+  const NativeDesignInput({
+    super.key,
+    required this.node,
+    required this.state,
+    required this.field,
+    required this.isSearch,
+    required this.isPassword,
+    required this.onSubmit,
+  });
+  @override
+  State<NativeDesignInput> createState() => _NativeDesignInputState();
+}
+
+class _NativeDesignInputState extends State<NativeDesignInput> {
+  late final TextEditingController controller;
+  bool reveal = false;
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController(text: widget.state.value(widget.field));
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final n = widget.node;
+    final multi = n.name == 'div.textarea';
+    final hint = n.plainText.replaceAll('\n', ' ');
+    final decorations = <({DesignNode node, double x, double y})>[];
+    ({DesignNode node, double x, double y})? textSlot;
+    void collect(DesignNode item, double x, double y) {
+      final dx = x + item.x, dy = y + item.y;
+      if (item.values['asset'] != null) {
+        decorations.add((node: item, x: dx, y: dy));
+      }
+      if (item.text != null && textSlot == null) {
+        textSlot = (node: item, x: dx, y: dy);
+      }
+      for (final c in item.children) {
+        collect(c, dx, dy);
+      }
+    }
+
+    for (final c in n.children) {
+      collect(c, 0, 0);
+    }
+    final pad = textSlot?.x ?? 15.0;
+    final eye = widget.isPassword && decorations.isNotEmpty
+        ? decorations.last
+        : null;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xffbec8cf)),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Stack(
+        children: [
+          for (final d in decorations)
+            Positioned(
+              left: d.x,
+              top: d.y,
+              width: d.node.width,
+              height: d.node.height,
+              child: SvgPicture.asset(
+                d.node.values['asset'],
+                fit: BoxFit.contain,
+              ),
+            ),
+          Positioned.fill(
+            child: TextField(
+              controller: controller,
+              obscureText: widget.isPassword && !reveal,
+              maxLines: multi ? null : 1,
+              minLines: multi ? 3 : 1,
+              keyboardType: widget.isPassword
+                  ? TextInputType.visiblePassword
+                  : widget.field == 'email'
+                  ? TextInputType.emailAddress
+                  : widget.field.contains('year') || widget.field == 'nrp'
+                  ? TextInputType.number
+                  : widget.field == 'phone'
+                  ? TextInputType.phone
+                  : multi
+                  ? TextInputType.multiline
+                  : TextInputType.text,
+              textInputAction: widget.isSearch
+                  ? TextInputAction.search
+                  : multi
+                  ? TextInputAction.newline
+                  : TextInputAction.next,
+              autofillHints: widget.field == 'email'
+                  ? [AutofillHints.email]
+                  : widget.isPassword
+                  ? [AutofillHints.password]
+                  : null,
+              style: const TextStyle(
+                fontFamily: 'WorkSans',
+                fontSize: 14,
+                color: Color(0xff191c1d),
+              ),
+              decoration: InputDecoration(
+                isDense: true,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                hintText: hint,
+                hintStyle: TextStyle(
+                  fontSize: 14,
+                  color: Color(textSlot?.node.values['color'] ?? 0xff8a949a),
+                ),
+                contentPadding: EdgeInsets.fromLTRB(
+                  pad,
+                  multi ? 12 : 15,
+                  widget.isPassword ? 44 : 14,
+                  12,
+                ),
+              ),
+              onChanged: (v) {
+                widget.state.field(widget.field, v);
+                if (widget.isSearch) widget.state.search(v);
+              },
+              onSubmitted: (_) {
+                if (widget.isSearch) widget.onSubmit();
+              },
+            ),
+          ),
+          if (widget.isPassword && eye != null)
+            Positioned(
+              left: eye.x - 10,
+              top: 0,
+              bottom: 0,
+              width: 38,
+              child: Semantics(
+                button: true,
+                label: reveal
+                    ? 'Sembunyikan kata sandi'
+                    : 'Tampilkan kata sandi',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => reveal = !reveal),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class OtpFields extends StatelessWidget {
+  final AppState state;
+  final DesignNode node;
+  const OtpFields({super.key, required this.state, required this.node});
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      for (var i = 0; i < 6; i++) ...[
+        if (i > 0) const SizedBox(width: 8),
+        Expanded(
+          child: TextField(
+            maxLength: 1,
+            textAlign: TextAlign.center,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+            decoration: InputDecoration(
+              counterText: '',
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding: const EdgeInsets.symmetric(vertical: 13),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: Color(0xffbec8cf)),
+              ),
+            ),
+            onChanged: (v) {
+              state.field('otp$i', v);
+              if (v.isNotEmpty && i < 5) FocusScope.of(context).nextFocus();
+            },
+          ),
+        ),
+      ],
+    ],
+  );
+}

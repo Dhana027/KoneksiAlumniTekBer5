@@ -1,0 +1,871 @@
+{
+  "id": "2481:6937",
+  "name": "HOME-03 · Detail Notifikasi (Permintaan Mentoring)",
+  "x": 0,
+  "y": 0,
+  "w": 390.0,
+  "h": 951.0,
+  "bg": 4294507002,
+  "children": [
+    {
+      "id": "2481:6938",
+      "name": "div.status",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 390.0,
+      "h": 44.0,
+      "bg": 4294507002,
+      "children": [
+        {
+          "id": "2481:6939",
+          "name": "span",
+          "x": 28.0,
+          "y": 13.0,
+          "w": 30.0,
+          "h": 18.0,
+          "children": [
+            {
+              "id": "2481:6940",
+              "name": "9:41",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 30.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "text": "9:41",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:6941",
+          "name": "span",
+          "x": 294.0,
+          "y": 16.0,
+          "w": 72.0,
+          "h": 12.0,
+          "children": [
+            {
+              "id": "2481:6942",
+              "name": "Frame",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 18.0,
+              "h": 12.0,
+              "asset": "assets/figma/97aa9.svg"
+            },
+            {
+              "id": "2481:6947",
+              "name": "Frame",
+              "x": 24.0,
+              "y": 0.0,
+              "w": 16.0,
+              "h": 12.0,
+              "asset": "assets/figma/96e62.svg"
+            },
+            {
+              "id": "2481:6949",
+              "name": "Frame",
+              "x": 46.0,
+              "y": 0.0,
+              "w": 26.0,
+              "h": 12.0,
+              "asset": "assets/figma/fff05.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6953",
+      "name": "div.appbar",
+      "x": 0.0,
+      "y": 44.0,
+      "w": 390.0,
+      "h": 56.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "b",
+      "children": [
+        {
+          "id": "2481:6954",
+          "name": "div.back",
+          "x": 8.0,
+          "y": 7.5,
+          "w": 185.0,
+          "h": 40.0,
+          "children": [
+            {
+              "id": "2481:6955",
+              "name": "div.iconbtn",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 40.0,
+              "h": 40.0,
+              "radius": 20.0,
+              "clickable": true,
+              "children": [
+                {
+                  "id": "2481:6956",
+                  "name": "Frame",
+                  "x": 9.0,
+                  "y": 9.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/ad975.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:6959",
+              "name": "Detail notifikasi",
+              "x": 44.0,
+              "y": 9.5,
+              "w": 141.0,
+              "h": 21.0,
+              "fontSize": 18.0,
+              "weight": 600,
+              "text": "Detail notifikasi",
+              "lineHeight": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6960",
+      "name": "div.content",
+      "x": 0.0,
+      "y": 100.0,
+      "w": 390.0,
+      "h": 670.0,
+      "children": [
+        {
+          "id": "2481:6961",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 16.0,
+          "w": 358.0,
+          "h": 478.0,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:6962",
+              "name": "div.col",
+              "x": 17.0,
+              "y": 17.0,
+              "w": 324.0,
+              "h": 444.0,
+              "children": [
+                {
+                  "id": "2481:6963",
+                  "name": "div.row",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 324.0,
+                  "h": 52.0,
+                  "children": [
+                    {
+                      "id": "2481:6964",
+                      "name": "budi_santoso.jpg",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 52.0,
+                      "h": 52.0,
+                      "radius": 999.0,
+                      "asset": "assets/figma/10d87.png"
+                    },
+                    {
+                      "id": "2481:6965",
+                      "name": "div.col",
+                      "x": 64.0,
+                      "y": 6.495,
+                      "w": 260.0,
+                      "h": 39.01,
+                      "children": [
+                        {
+                          "id": "2481:6966",
+                          "name": "span",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 260.0,
+                          "h": 22.0,
+                          "children": [
+                            {
+                              "id": "2481:6967",
+                              "name": "Budi Santoso",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 260.0,
+                              "h": 22.0,
+                              "fontSize": 16.0,
+                              "weight": 700,
+                              "text": "Budi Santoso",
+                              "lineHeight": 21.6
+                            }
+                          ]
+                        },
+                        {
+                          "id": "2481:6968",
+                          "name": "span.cap",
+                          "x": 0.0,
+                          "y": 22.01,
+                          "w": 260.0,
+                          "h": 17.0,
+                          "children": [
+                            {
+                              "id": "2481:6969",
+                              "name": "Mahasiswa tingkat akhir · Sistem Informasi",
+                              "x": 0.0,
+                              "y": 0.0,
+                              "w": 260.0,
+                              "h": 17.0,
+                              "fontSize": 12.0,
+                              "weight": 400,
+                              "text": "Mahasiswa tingkat akhir · Sistem Informasi",
+                              "lineHeight": 16.8
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6970",
+                  "name": "div.row",
+                  "x": 0.0,
+                  "y": 68.0,
+                  "w": 324.0,
+                  "h": 28.0,
+                  "children": [
+                    {
+                      "id": "2481:6971",
+                      "name": "span.chip",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 156.0,
+                      "h": 28.0,
+                      "bg": 4278215809,
+                      "radius": 999.0,
+                      "children": [
+                        {
+                          "id": "2481:6972",
+                          "name": "Permintaan Mentoring",
+                          "x": 12.0,
+                          "y": 7.0,
+                          "w": 132.0,
+                          "h": 14.0,
+                          "color": 4294967295,
+                          "fontSize": 12.0,
+                          "weight": 600,
+                          "text": "Permintaan Mentoring",
+                          "lineHeight": 14.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6973",
+                      "name": "span.cap",
+                      "x": 164.0,
+                      "y": 5.5,
+                      "w": 107.0,
+                      "h": 17.0,
+                      "children": [
+                        {
+                          "id": "2481:6974",
+                          "name": "12 Nov 2026, 10.20",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 107.0,
+                          "h": 17.0,
+                          "fontSize": 12.0,
+                          "weight": 400,
+                          "text": "12 Nov 2026, 10.20",
+                          "lineHeight": 16.8
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6975",
+                  "name": "div.divider",
+                  "x": 0.0,
+                  "y": 112.0,
+                  "w": 324.0,
+                  "h": 1.0,
+                  "bg": 4292994020
+                },
+                {
+                  "id": "2481:6976",
+                  "name": "div.body",
+                  "x": 0.0,
+                  "y": 129.0,
+                  "w": 324.0,
+                  "h": 315.0,
+                  "fontSize": 14.0,
+                  "weight": 400,
+                  "children": [
+                    {
+                      "id": "2481:6977",
+                      "name": "Halo Bapak/Ibu Alumni,",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 161.0,
+                      "h": 21.0,
+                      "text": "Halo Bapak/Ibu Alumni,",
+                      "fontSize": 14,
+                      "lineHeight": 21.0
+                    },
+                    {
+                      "id": "2481:6978",
+                      "name": "Perkenalkan, saya Budi Santoso, mahasiswa tingkat akhir Sistem Informasi ITS. Saat ini saya sedang mempersiapkan diri memasuki dunia kerja, khususnya bidang Software Engineering.",
+                      "x": 0.0,
+                      "y": 42.0,
+                      "w": 301.0,
+                      "h": 105.0,
+                      "text": "Perkenalkan, saya Budi Santoso, mahasiswa\ntingkat akhir Sistem Informasi ITS. Saat ini\nsaya sedang mempersiapkan diri memasuki\ndunia kerja, khususnya bidang Software\nEngineering.",
+                      "fontSize": 14,
+                      "lineHeight": 21.0
+                    },
+                    {
+                      "id": "2481:6979",
+                      "name": "Saya sangat terkesan dengan perjalanan karier Bapak/Ibu dan bermaksud mengajukan bimbingan (mentoring) terkait persiapan karier, review CV, dan insight industri.",
+                      "x": 0.0,
+                      "y": 168.0,
+                      "w": 323.0,
+                      "h": 84.0,
+                      "text": "Saya sangat terkesan dengan perjalanan karier\nBapak/Ibu dan bermaksud mengajukan\nbimbingan (mentoring) terkait persiapan karier,\nreview CV, dan insight industri.",
+                      "fontSize": 14,
+                      "lineHeight": 21.0
+                    },
+                    {
+                      "id": "2481:6980",
+                      "name": "Salam hangat, Budi Santoso",
+                      "x": 0.0,
+                      "y": 273.0,
+                      "w": 98.0,
+                      "h": 42.0,
+                      "text": "Salam hangat,\nBudi Santoso",
+                      "fontSize": 14,
+                      "lineHeight": 21.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2481:6981",
+          "name": "div.card",
+          "x": 16.0,
+          "y": 510.0,
+          "w": 358.0,
+          "h": 136.0,
+          "bg": 4294967295,
+          "border": 4292994020,
+          "radius": 12.0,
+          "borderWidth": 1,
+          "children": [
+            {
+              "id": "2481:6982",
+              "name": "div.col",
+              "x": 13.0,
+              "y": 13.0,
+              "w": 332.0,
+              "h": 110.0,
+              "children": [
+                {
+                  "id": "2481:6983",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 332.0,
+                  "h": 37.0,
+                  "border": 4292994020,
+                  "borderWidth": 1,
+                  "borderEdge": "b",
+                  "children": [
+                    {
+                      "id": "2481:6984",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 10.0,
+                      "w": 36.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6985",
+                          "name": "Topik",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 36.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 400,
+                          "text": "Topik",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6986",
+                      "name": "span",
+                      "x": 180.0,
+                      "y": 10.0,
+                      "w": 152.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6987",
+                          "name": "Review CV & karier SE",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 152.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 600,
+                          "align": "right",
+                          "text": "Review CV & karier SE",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6988",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 37.0,
+                  "w": 332.0,
+                  "h": 37.0,
+                  "border": 4292994020,
+                  "borderWidth": 1,
+                  "borderEdge": "b",
+                  "children": [
+                    {
+                      "id": "2481:6989",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 10.0,
+                      "w": 129.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6990",
+                          "name": "Jadwal diharapkan",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 129.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 400,
+                          "text": "Jadwal diharapkan",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6991",
+                      "name": "span",
+                      "x": 203.0,
+                      "y": 10.0,
+                      "w": 129.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6992",
+                          "name": "Sab, 22 Nov · 10.00",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 129.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 600,
+                          "align": "right",
+                          "text": "Sab, 22 Nov · 10.00",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "2481:6993",
+                  "name": "div",
+                  "x": 0.0,
+                  "y": 74.0,
+                  "w": 332.0,
+                  "h": 36.0,
+                  "children": [
+                    {
+                      "id": "2481:6994",
+                      "name": "span",
+                      "x": 0.0,
+                      "y": 10.0,
+                      "w": 65.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6995",
+                          "name": "Lampiran",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 65.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 400,
+                          "text": "Lampiran",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    },
+                    {
+                      "id": "2481:6996",
+                      "name": "span",
+                      "x": 249.0,
+                      "y": 10.0,
+                      "w": 83.0,
+                      "h": 16.0,
+                      "children": [
+                        {
+                          "id": "2481:6997",
+                          "name": "Budi_CV.pdf",
+                          "x": 0.0,
+                          "y": 0.0,
+                          "w": 83.0,
+                          "h": 16.0,
+                          "fontSize": 14.0,
+                          "weight": 600,
+                          "align": "right",
+                          "text": "Budi_CV.pdf",
+                          "lineHeight": 16.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:6998",
+      "name": "div.actionbar",
+      "x": 0.0,
+      "y": 770.0,
+      "w": 390.0,
+      "h": 93.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:6999",
+          "name": "div.btn",
+          "x": 16.0,
+          "y": 13.0,
+          "w": 164.21,
+          "h": 48.0,
+          "bg": 4294967295,
+          "border": 4290693327,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7000",
+              "name": "Tolak",
+              "x": 62.105,
+              "y": 15.0,
+              "w": 40.0,
+              "h": 18.0,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Tolak",
+              "lineHeight": 18.0
+            }
+          ]
+        },
+        {
+          "id": "2481:7001",
+          "name": "div.btn",
+          "x": 192.21,
+          "y": 13.0,
+          "w": 181.79,
+          "h": 48.0,
+          "bg": 4278215809,
+          "border": 0,
+          "radius": 8.0,
+          "borderWidth": 1,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7002",
+              "name": "Terima Permintaan",
+              "x": 20.895,
+              "y": 15.0,
+              "w": 140.0,
+              "h": 18.0,
+              "color": 4294967295,
+              "fontSize": 15.0,
+              "weight": 600,
+              "align": "center",
+              "text": "Terima Permintaan",
+              "lineHeight": 18.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2481:7003",
+      "name": "div.bnav",
+      "x": 0.0,
+      "y": 863.0,
+      "w": 390.0,
+      "h": 88.0,
+      "bg": 4294967295,
+      "border": 4292994020,
+      "borderWidth": 1,
+      "borderEdge": "t",
+      "clickable": true,
+      "children": [
+        {
+          "id": "2481:7004",
+          "name": "div",
+          "x": 4.0,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7005",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "bg": 4290701823,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:7006",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/78a42.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:7009",
+              "name": "Beranda",
+              "x": 13.2,
+              "y": 36.0,
+              "w": 50.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 700,
+              "align": "center",
+              "text": "Beranda",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:7010",
+          "name": "div",
+          "x": 80.4,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7011",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:7012",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/5fe23.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:7016",
+              "name": "Direktori",
+              "x": 12.2,
+              "y": 36.0,
+              "w": 52.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Direktori",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:7017",
+          "name": "div",
+          "x": 156.8,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7018",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:7019",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/5bd99.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:7024",
+              "name": "Job Referral",
+              "x": 1.7,
+              "y": 36.0,
+              "w": 73.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Job Referral",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:7025",
+          "name": "div",
+          "x": 233.2,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7026",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:7027",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/500f9.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:7029",
+              "name": "Mentoring",
+              "x": 8.2,
+              "y": 36.0,
+              "w": 60.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "Mentoring",
+              "lineHeight": 14.0
+            }
+          ]
+        },
+        {
+          "id": "2481:7030",
+          "name": "div",
+          "x": 309.6,
+          "y": 9.0,
+          "w": 76.4,
+          "h": 79.0,
+          "clickable": true,
+          "children": [
+            {
+              "id": "2481:7031",
+              "name": "div.pill",
+              "x": 10.2,
+              "y": 0.0,
+              "w": 56.0,
+              "h": 32.0,
+              "radius": 16.0,
+              "children": [
+                {
+                  "id": "2481:7032",
+                  "name": "Frame",
+                  "x": 17.0,
+                  "y": 5.0,
+                  "w": 22.0,
+                  "h": 22.0,
+                  "asset": "assets/figma/287c5.svg"
+                }
+              ]
+            },
+            {
+              "id": "2481:7043",
+              "name": "IKASI",
+              "x": 22.7,
+              "y": 36.0,
+              "w": 31.0,
+              "h": 14.0,
+              "fontSize": 12.0,
+              "weight": 500,
+              "align": "center",
+              "text": "IKASI",
+              "lineHeight": 14.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
