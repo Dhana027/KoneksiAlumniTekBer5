@@ -10,9 +10,18 @@ class SupabaseService {
     required String anonKey,
   }) async {
     if (_initialized) return;
-    await Supabase.initialize(url: url, publishableKey: anonKey);
+    await Supabase.initialize(
+      url: url,
+      publishableKey: anonKey,
+      // Link email tetap dapat dibuka dari browser/tab lain.
+      authOptions: authOptions,
+    );
     _initialized = true;
   }
+
+  static const authOptions = FlutterAuthClientOptions(
+    authFlowType: AuthFlowType.implicit,
+  );
 
   static SupabaseClient get client => Supabase.instance.client;
 }

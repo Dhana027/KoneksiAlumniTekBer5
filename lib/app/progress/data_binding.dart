@@ -734,5 +734,36 @@ DesignNode bindScreen(AppState s, DesignNode root) {
 
     return n;
   });
+  if (s.screen == 'AUTH-11') {
+    final email = s.verificationEmail;
+    root = root.map(
+      (n) => n.baseId == '2481:6475'
+          ? n.copy(
+              values: {
+                'text': email.isEmpty
+                    ? 'Klik tautan verifikasi di email pendaftaranmu. Setelah berhasil, kamu akan masuk ke Beranda.'
+                    : 'Email verifikasi dikirim ke $email. Klik tautan di email untuk masuk ke Beranda.',
+              },
+            )
+          : n,
+    );
+  }
+  if (s.screen.startsWith('AUTH-')) {
+    root = root.map(
+      (n) => n.text?.contains('nadia.putri@example.com') == true
+          ? n.copy(
+              values: {
+                'text': n.text!.replaceAll(
+                  'nadia.putri@example.com',
+                  s.value(
+                    'email',
+                    on: s.screen == 'AUTH-06' ? 'AUTH-05' : 'AUTH-10',
+                  ),
+                ),
+              },
+            )
+          : n,
+    );
+  }
   return root;
 }

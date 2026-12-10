@@ -25,7 +25,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     state.dispose();
   });
-  testWidgets('Registration requires consent and verifies a six digit code', (
+  testWidgets('Registration requires consent and waits for an email link', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -46,7 +46,7 @@ void main() {
     await tester.enterText(inputs.at(0), 'yossi@example.com');
     await tester.enterText(inputs.at(1), 'Demo12345');
     await tester.enterText(inputs.at(2), 'Demo12345');
-    await tester.tap(find.text('Buat Akun & Kirim Kode'));
+    await tester.tap(find.text('Buat Akun & Kirim Email'));
     await tester.pumpAndSettle();
     expect(state.screen, 'AUTH-10');
     expect(state.error, isNotNull);
@@ -61,18 +61,30 @@ void main() {
     expect(state.terms, true);
     state.update();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Buat Akun & Kirim Kode'));
+    await tester.tap(find.text('Buat Akun & Kirim Email'));
     await tester.pumpAndSettle();
     expect(state.screen, 'AUTH-11');
-    final otp = find.byType(TextField);
-    for (var i = 0; i < 6; i++) {
-      await tester.enterText(otp.at(i), '${i + 1}');
-    }
-    await tester.tap(find.text('Verifikasi email').last);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.textContaining('yossi@example.com'), findsOneWidget);
+    expect(find.text('Kirim ulang email verifikasi'), findsOneWidget);
+    expect(repo.demoSignedIn, false);
+    await tester.tap(find.text('Saya sudah verifikasi'));
     await tester.pumpAndSettle();
-    expect(state.screen, 'AUTH-12');
-    expect(repo.demoSignedIn, true);
+    expect(state.screen, 'AUTH-11');
+    expect(repo.demoSignedIn, false);
     await tester.pumpWidget(const SizedBox());
     state.dispose();
   });
+  for (final screen in ['AUTH-03', 'AUTH-04', 'AUTH-07', 'AUTH-10']) {
+    testWidgets('$screen offers no Google or LinkedIn sign-in', (tester) async {
+      final state = AppState(fixture(), catalog, initial: screen);
+      await tester.pumpWidget(FigmaApp(state: state));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Google'), findsNothing);
+      expect(find.textContaining('LinkedIn'), findsNothing);
+      expect(find.textContaining('atau masuk dengan'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      state.dispose();
+    });
+  }
 }

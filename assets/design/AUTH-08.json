@@ -580,14 +580,14 @@
                   "children": [
                     {
                       "id": "2481:6243",
-                      "name": "Departemen *",
+                      "name": "Prodi / jurusan *",
                       "x": 0.0,
                       "y": 0.0,
                       "w": 358.0,
                       "h": 15.0,
                       "fontSize": 13.0,
                       "weight": 600,
-                      "text": "Departemen *",
+                      "text": "Prodi / jurusan *",
                       "runs": [
                         {
                           "text": "Departemen ",

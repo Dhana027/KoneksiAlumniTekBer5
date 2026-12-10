@@ -9,7 +9,10 @@ extension AuthenticationProgressData on KoneksiRepository {
       demoSignedIn = true;
       return;
     }
-    await client!.auth.signInWithPassword(email: email, password: password);
+    await client!.auth.signInWithPassword(
+      email: email.trim(),
+      password: password,
+    );
   }
 
   Future<bool> signUp(String email, String password, JsonRow identity) async {
@@ -19,7 +22,7 @@ extension AuthenticationProgressData on KoneksiRepository {
       return false;
     }
     final result = await client!.auth.signUp(
-      email: email,
+      email: email.trim(),
       password: password,
       data: identity,
       emailRedirectTo: AppConfig.redirect,
@@ -27,23 +30,11 @@ extension AuthenticationProgressData on KoneksiRepository {
     return result.session != null;
   }
 
-  Future<void> verify(String email, String token) async {
-    if (demo) {
-      demoSignedIn = true;
-      return;
-    }
-    await client!.auth.verifyOTP(
-      email: email,
-      token: token,
-      type: OtpType.signup,
-    );
-  }
-
   Future<void> resend(String email) async {
     if (!demo) {
       await client!.auth.resend(
         type: OtpType.signup,
-        email: email,
+        email: email.trim(),
         emailRedirectTo: AppConfig.redirect,
       );
     }
@@ -58,17 +49,6 @@ extension AuthenticationProgressData on KoneksiRepository {
     }
   }
 
-  Future<void> oauth(OAuthProvider provider) async {
-    if (demo) {
-      demoSignedIn = true;
-      return;
-    }
-    await client!.auth.signInWithOAuth(
-      provider,
-      redirectTo: AppConfig.redirect,
-    );
-  }
-
   Future<void> password(String current, String next) async {
     if (demo) return;
     final email = client!.auth.currentUser!.email!;
@@ -81,6 +61,9 @@ extension AuthenticationProgressData on KoneksiRepository {
   }
 
   Future<void> signOut() async {
+    accountSummary = {};
+    pendingAccountSummary = null;
+    accountSummaryAvailable = true;
     if (demo) {
       demoSignedIn = false;
     } else {

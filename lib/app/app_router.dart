@@ -9,7 +9,7 @@ import 'package:fp_tekber_kel5/features/authentication/screens/figma_auth_07_sel
 import 'package:fp_tekber_kel5/features/authentication/screens/figma_auth_08_student_identity_screen.dart';
 import 'package:fp_tekber_kel5/features/authentication/screens/figma_auth_09_alumni_identity_screen.dart';
 import 'package:fp_tekber_kel5/features/authentication/screens/figma_auth_10_secure_account_screen.dart';
-import 'package:fp_tekber_kel5/features/authentication/screens/figma_auth_11_email_otp_screen.dart';
+import 'package:fp_tekber_kel5/features/authentication/screens/figma_auth_11_email_verification_screen.dart';
 import 'package:fp_tekber_kel5/features/authentication/screens/figma_auth_12_verification_success_screen.dart';
 import 'package:fp_tekber_kel5/features/home_notifications/screens/figma_home_01_dashboard_screen.dart';
 import 'package:fp_tekber_kel5/features/home_notifications/screens/figma_home_02_notifications_screen.dart';
@@ -73,7 +73,8 @@ class AppRouter {
     '/authentication/auth_08': (_) => const FigmaAuth08StudentIdentityScreen(),
     '/authentication/auth_09': (_) => const FigmaAuth09AlumniIdentityScreen(),
     '/authentication/auth_10': (_) => const FigmaAuth10SecureAccountScreen(),
-    '/authentication/auth_11': (_) => const FigmaAuth11EmailOtpScreen(),
+    '/authentication/auth_11': (_) =>
+        const FigmaAuth11EmailVerificationScreen(),
     '/authentication/auth_12': (_) =>
         const FigmaAuth12VerificationSuccessScreen(),
     '/home_notifications/home_01': (_) => const FigmaHome01DashboardScreen(),

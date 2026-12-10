@@ -1,6 +1,6 @@
 {
   "id": "2481:6443",
-  "name": "AUTH-11 · Verifikasi Email (OTP)",
+  "name": "AUTH-11 · Verifikasi Email (Tautan)",
   "x": 0,
   "y": 0,
   "w": 390.0,
@@ -169,7 +169,7 @@
           "x": 16.0,
           "y": 91.25,
           "w": 358.0,
-          "h": 81.99,
+          "h": 123.0,
           "children": [
             {
               "id": "2481:6472",
@@ -200,18 +200,18 @@
               "x": 0.0,
               "y": 39.99,
               "w": 358.0,
-              "h": 42.0,
+              "h": 84.0,
               "children": [
                 {
                   "id": "2481:6475",
-                  "name": "Masukkan 6 digit kode yang dikirim ke nadia.putri@example.com",
+                  "name": "Petunjuk verifikasi email",
                   "x": 0.0,
                   "y": 0.0,
                   "w": 358.0,
-                  "h": 42.0,
+                  "h": 84.0,
                   "fontSize": 14.0,
                   "weight": 400,
-                  "text": "Masukkan 6 digit kode yang dikirim ke\nnadia.putri@example.com",
+                  "text": "Email verifikasi telah dikirim. Klik tautan di email untuk masuk ke KonekSI.",
                   "lineHeight": 21.0
                 }
               ]
@@ -219,219 +219,12 @@
           ]
         },
         {
-          "id": "2481:6476",
-          "name": "div.otp",
-          "x": 16.0,
-          "y": 193.19,
-          "w": 358.0,
-          "h": 56.0,
-          "children": [
-            {
-              "id": "2481:6477",
-              "name": "div",
-              "x": 0.0,
-              "y": 0.0,
-              "w": 52.66,
-              "h": 56.0,
-              "bg": 4294967295,
-              "border": 4290693327,
-              "radius": 8.0,
-              "borderWidth": 1,
-              "children": [
-                {
-                  "id": "2481:6478",
-                  "name": "2",
-                  "x": 19.33,
-                  "y": 15.0,
-                  "w": 14.0,
-                  "h": 26.0,
-                  "fontSize": 22.0,
-                  "weight": 700,
-                  "align": "center",
-                  "text": "2",
-                  "lineHeight": 26.0
-                }
-              ]
-            },
-            {
-              "id": "2481:6479",
-              "name": "div",
-              "x": 60.66,
-              "y": 0.0,
-              "w": 52.67,
-              "h": 56.0,
-              "bg": 4294967295,
-              "border": 4290693327,
-              "radius": 8.0,
-              "borderWidth": 1,
-              "children": [
-                {
-                  "id": "2481:6480",
-                  "name": "8",
-                  "x": 19.335,
-                  "y": 15.0,
-                  "w": 14.0,
-                  "h": 26.0,
-                  "fontSize": 22.0,
-                  "weight": 700,
-                  "align": "center",
-                  "text": "8",
-                  "lineHeight": 26.0
-                }
-              ]
-            },
-            {
-              "id": "2481:6481",
-              "name": "div",
-              "x": 121.33,
-              "y": 0.0,
-              "w": 52.66,
-              "h": 56.0,
-              "bg": 4294967295,
-              "border": 4290693327,
-              "radius": 8.0,
-              "borderWidth": 1,
-              "children": [
-                {
-                  "id": "2481:6482",
-                  "name": "4",
-                  "x": 18.83,
-                  "y": 15.0,
-                  "w": 15.0,
-                  "h": 26.0,
-                  "fontSize": 22.0,
-                  "weight": 700,
-                  "align": "center",
-                  "text": "4",
-                  "lineHeight": 26.0
-                }
-              ]
-            },
-            {
-              "id": "2481:6483",
-              "name": "div",
-              "x": 181.99,
-              "y": 0.0,
-              "w": 52.67,
-              "h": 56.0,
-              "bg": 4294967295,
-              "border": 4290693327,
-              "radius": 8.0,
-              "borderWidth": 1,
-              "children": [
-                {
-                  "id": "2481:6484",
-                  "name": "6",
-                  "x": 19.335,
-                  "y": 15.0,
-                  "w": 14.0,
-                  "h": 26.0,
-                  "fontSize": 22.0,
-                  "weight": 700,
-                  "align": "center",
-                  "text": "6",
-                  "lineHeight": 26.0
-                }
-              ]
-            },
-            {
-              "id": "2481:6485",
-              "name": "div",
-              "x": 242.66,
-              "y": 0.0,
-              "w": 52.66,
-              "h": 56.0,
-              "bg": 4294967295,
-              "border": 4290693327,
-              "radius": 8.0,
-              "borderWidth": 1,
-              "children": [
-                {
-                  "id": "2481:6486",
-                  "name": "1",
-                  "x": 21.33,
-                  "y": 15.0,
-                  "w": 10.0,
-                  "h": 26.0,
-                  "fontSize": 22.0,
-                  "weight": 700,
-                  "align": "center",
-                  "text": "1",
-                  "lineHeight": 26.0
-                }
-              ]
-            },
-            {
-              "id": "2481:6487",
-              "name": "div",
-              "x": 303.32,
-              "y": 0.0,
-              "w": 54.66,
-              "h": 56.0,
-              "bg": 4294967295,
-              "border": 4278215809,
-              "radius": 8.0,
-              "borderWidth": 2.0,
-              "children": [
-                {
-                  "id": "2481:6488",
-                  "name": "5",
-                  "x": 20.83,
-                  "y": 15.0,
-                  "w": 13.0,
-                  "h": 26.0,
-                  "fontSize": 22.0,
-                  "weight": 700,
-                  "align": "center",
-                  "text": "5",
-                  "lineHeight": 26.0
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "2481:6489",
-          "name": "div.cap",
-          "x": 16.0,
-          "y": 269.19,
-          "w": 358.0,
-          "h": 17.0,
-          "children": [
-            {
-              "id": "2481:6490",
-              "name": "Kode berlaku selama 04:59",
-              "x": 0.0,
-              "y": 0.0,
-              "w": 161.0,
-              "h": 17.0,
-              "fontSize": 12.0,
-              "weight": 400,
-              "text": "Kode berlaku selama 04:59",
-              "runs": [
-                {
-                  "text": "Kode berlaku selama ",
-                  "fontSize": 12.0,
-                  "weight": 400
-                },
-                {
-                  "text": "04:59",
-                  "color": 4279835677,
-                  "fontSize": 12.0,
-                  "weight": 700
-                }
-              ],
-              "lineHeight": 17.0
-            }
-          ]
-        },
-        {
           "id": "2481:6491",
           "name": "div.col",
           "x": 16.0,
-          "y": 305.99,
+          "y": 238.0,
           "w": 358.0,
-          "h": 44.0,
+          "h": 56.0,
           "children": [
             {
               "id": "2481:6492",
@@ -452,14 +245,14 @@
                 },
                 {
                   "id": "2481:6496",
-                  "name": "Kirim ulang kode",
+                  "name": "Kirim ulang email verifikasi",
                   "x": 20.0,
                   "y": 0.0,
-                  "w": 117.0,
+                  "w": 290.0,
                   "h": 16.0,
                   "fontSize": 14.0,
                   "weight": 600,
-                  "text": "Kirim ulang kode",
+                  "text": "Kirim ulang email verifikasi",
                   "lineHeight": 16.0
                 }
               ]
@@ -468,7 +261,7 @@
               "id": "2481:6497",
               "name": "span.link",
               "x": 0.0,
-              "y": 28.0,
+              "y": 36.0,
               "w": 358.0,
               "h": 16.0,
               "clickable": true,
@@ -484,14 +277,14 @@
                 },
                 {
                   "id": "2481:6501",
-                  "name": "Ubah alamat email",
+                  "name": "Kembali ke Masuk",
                   "x": 20.0,
                   "y": 0.0,
-                  "w": 130.0,
+                  "w": 290.0,
                   "h": 16.0,
                   "fontSize": 14.0,
                   "weight": 600,
-                  "text": "Ubah alamat email",
+                  "text": "Kembali ke Masuk",
                   "lineHeight": 16.0
                 }
               ]
@@ -502,9 +295,9 @@
           "id": "2481:6502",
           "name": "div.card",
           "x": 16.0,
-          "y": 370.99,
+          "y": 319.0,
           "w": 358.0,
-          "h": 78.4,
+          "h": 96.0,
           "bg": 4293326331,
           "border": 4291685366,
           "radius": 12.0,
@@ -535,7 +328,7 @@
               "x": 41.0,
               "y": 13.0,
               "w": 300.0,
-              "h": 52.4,
+              "h": 70.0,
               "children": [
                 {
                   "id": "2481:6508",
@@ -547,14 +340,14 @@
                   "children": [
                     {
                       "id": "2481:6509",
-                      "name": "Kode bersifat pribadi",
+                      "name": "Gunakan tautan terbaru",
                       "x": 0.0,
                       "y": 0.0,
-                      "w": 135.0,
+                      "w": 290.0,
                       "h": 15.0,
                       "fontSize": 13.0,
                       "weight": 700,
-                      "text": "Kode bersifat pribadi",
+                      "text": "Gunakan tautan terbaru",
                       "lineHeight": 15.0
                     }
                   ]
@@ -565,18 +358,18 @@
                   "x": 0.0,
                   "y": 18.4,
                   "w": 300.0,
-                  "h": 34.0,
+                  "h": 51.0,
                   "children": [
                     {
                       "id": "2481:6511",
-                      "name": "Jangan bagikan kode ke siapa pun, termasuk pihak yang mengaku dari KonekSI.",
+                      "name": "Petunjuk tautan email",
                       "x": 0.0,
                       "y": 0.0,
                       "w": 300.0,
-                      "h": 34.0,
+                      "h": 51.0,
                       "fontSize": 12.0,
                       "weight": 400,
-                      "text": "Jangan bagikan kode ke siapa pun, termasuk pihak\nyang mengaku dari KonekSI.",
+                      "text": "Periksa juga folder spam. Jangan bagikan tautan verifikasi kepada siapa pun.",
                       "lineHeight": 16.8
                     }
                   ]
@@ -614,16 +407,16 @@
           "children": [
             {
               "id": "2481:6514",
-              "name": "Verifikasi email",
-              "x": 122.0,
+              "name": "Saya sudah verifikasi",
+              "x": 20.0,
               "y": 15.0,
-              "w": 114.0,
+              "w": 318.0,
               "h": 18.0,
               "color": 4294967295,
               "fontSize": 15.0,
               "weight": 600,
               "align": "center",
-              "text": "Verifikasi email",
+              "text": "Saya sudah verifikasi",
               "lineHeight": 18.0
             }
           ]

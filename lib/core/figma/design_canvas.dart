@@ -4,11 +4,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../app/progress/app_state.dart';
 import '../../app/progress/form_bindings.dart';
+import '../config/academic_options.dart';
 import 'design_node.dart';
 
 typedef NodeAction = Future<void> Function(DesignNode node);
@@ -175,6 +175,18 @@ class NodeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = node;
+    if (state.screen == 'AUTH-01' && n.name == 'div.progress') {
+      return TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(seconds: 6),
+        builder: (_, value, child) => LinearProgressIndicator(
+          value: value,
+          color: const Color(0xff006481),
+          backgroundColor: const Color(0xffedeeef),
+          borderRadius: BorderRadius.circular(3),
+        ),
+      );
+    }
     if (n.name == 'empty') {
       return Center(
         child: Padding(
@@ -223,7 +235,6 @@ class NodeWidget extends StatelessWidget {
         ),
       );
     }
-    if (n.name == 'div.otp') return OtpFields(state: state, node: n);
     if (n.name == 'div.checkrow') {
       final children = [
         for (var i = 0; i < n.children.length; i++)
@@ -498,6 +509,10 @@ class NodeWidget extends StatelessWidget {
             'Tandai dibaca',
           ].contains(n.text);
   Widget _input(BuildContext context, String key) {
+    if (['AUTH-08', 'AUTH-09'].contains(state.screen) &&
+        (AcademicOptions.isYear(key) || key == 'department_code')) {
+      return AcademicDesignSelect(state: state, field: key, node: node);
+    }
     final selectable =
         [
           'department_code',
@@ -584,6 +599,73 @@ class NodeWidget extends StatelessWidget {
   }
 }
 
+class AcademicDesignSelect extends StatelessWidget {
+  final AppState state;
+  final String field;
+  final DesignNode node;
+  const AcademicDesignSelect({
+    super.key,
+    required this.state,
+    required this.field,
+    required this.node,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final department = field == 'department_code';
+    final options = department
+        ? {AcademicOptions.departmentCode: AcademicOptions.departmentName}
+        : {for (final year in AcademicOptions.years) year: year};
+    if (field == 'year') options[''] = 'Semua angkatan';
+    final selected = state.value(field);
+    final validSelection = options.containsKey(selected) ? selected : null;
+    final label = department
+        ? 'Prodi / jurusan'
+        : field == 'graduation_year'
+        ? 'Tahun lulus'
+        : 'Tahun angkatan';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xffbec8cf)),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          key: ValueKey('${state.screen}:$field'),
+          value: validSelection,
+          isExpanded: true,
+          hint: Text(
+            selected.isEmpty ? 'Pilih ${label.toLowerCase()}' : selected,
+          ),
+          icon: const Icon(Icons.keyboard_arrow_down, size: 20),
+          style: const TextStyle(
+            fontFamily: 'WorkSans',
+            fontSize: 14,
+            color: Color(0xff191c1d),
+          ),
+          items: options.entries
+              .map(
+                (option) => DropdownMenuItem(
+                  value: option.key,
+                  child: Text(option.value),
+                ),
+              )
+              .toList(),
+          onChanged: state.busy
+              ? null
+              : (value) {
+                  if (value == null) return;
+                  state.field(field, value);
+                  state.update();
+                },
+        ),
+      ),
+    );
+  }
+}
+
 class NativeDesignInput extends StatefulWidget {
   final DesignNode node;
   final AppState state;
@@ -610,6 +692,18 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
   void initState() {
     super.initState();
     controller = TextEditingController(text: widget.state.value(widget.field));
+  }
+  
+  @override
+  void didUpdateWidget(NativeDesignInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final value = widget.state.value(widget.field);
+    if (controller.text != value) {
+      controller.value = TextEditingValue(
+        text: value,
+        selection: TextSelection.collapsed(offset: value.length),
+      );
+    }
   }
 
   @override
@@ -744,41 +838,4 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
       ),
     );
   }
-}
-
-class OtpFields extends StatelessWidget {
-  final AppState state;
-  final DesignNode node;
-  const OtpFields({super.key, required this.state, required this.node});
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      for (var i = 0; i < 6; i++) ...[
-        if (i > 0) const SizedBox(width: 8),
-        Expanded(
-          child: TextField(
-            maxLength: 1,
-            textAlign: TextAlign.center,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-            decoration: InputDecoration(
-              counterText: '',
-              filled: true,
-              fillColor: Colors.white,
-              contentPadding: const EdgeInsets.symmetric(vertical: 13),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xffbec8cf)),
-              ),
-            ),
-            onChanged: (v) {
-              state.field('otp$i', v);
-              if (v.isNotEmpty && i < 5) FocusScope.of(context).nextFocus();
-            },
-          ),
-        ),
-      ],
-    ],
-  );
 }

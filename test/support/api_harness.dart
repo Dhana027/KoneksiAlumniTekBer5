@@ -28,11 +28,15 @@ class ApiHarness {
   final requests = <http.Request>[];
   late final SupabaseClient client;
   late final KoneksiRepository repo;
-  ApiHarness(http.Response Function(http.Request) handler) {
+  ApiHarness(
+    http.Response Function(http.Request) handler, {
+    AuthFlowType authFlowType = AuthFlowType.pkce,
+  }) {
     client = SupabaseClient(
       'https://contract-test.supabase.co',
       'test-public-key',
       authOptions: AuthClientOptions(
+        authFlowType: authFlowType,
         autoRefreshToken: false,
         pkceAsyncStorage: MemoryAuthStorage(),
       ),
@@ -49,7 +53,10 @@ class ApiHarness {
     );
     repo = KoneksiRepository(client: client, local: {});
   }
-  Future<void> login() => client.auth.setInitialSession(
+  Future<void> login({
+    Map<String, dynamic> metadata = const {},
+    bool confirmed = false,
+  }) => client.auth.setInitialSession(
     jsonEncode({
       'access_token': 'test-token',
       'refresh_token': 'test-refresh',
@@ -61,7 +68,8 @@ class ApiHarness {
         'email': 'test@example.com',
         'created_at': '2026-01-01T00:00:00Z',
         'app_metadata': {},
-        'user_metadata': {},
+        'user_metadata': metadata,
+        if (confirmed) 'email_confirmed_at': '2026-01-01T00:00:00Z',
       },
     }),
   );

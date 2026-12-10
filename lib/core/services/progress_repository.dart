@@ -26,6 +26,8 @@ class KoneksiRepository {
   final SupabaseClient? client;
   final Map<String, List<JsonRow>> local;
   JsonRow accountSummary = {};
+  Future<JsonRow>? pendingAccountSummary;
+  bool accountSummaryAvailable = true;
   final conversationRecipients = <String, String>{};
   bool demoSignedIn = false;
   KoneksiRepository({this.client, required this.local});

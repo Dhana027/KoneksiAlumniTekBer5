@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/services/progress_repository.dart';
 import '../../core/figma/design_node.dart';
 import '../../core/config/app_config.dart';
+import '../../core/config/academic_options.dart';
 import 'form_bindings.dart';
 import 'data_binding.dart';
 
@@ -30,6 +31,10 @@ class AppState extends ChangeNotifier {
   AppState(this.repo, this.catalog, {String? initial})
     : screen = initial ?? AppConfig.initialScreen;
   String value(String key, {String? on}) => forms[on ?? screen]?[key] ?? '';
+  String get verificationEmail {
+    final pending = value('email', on: 'AUTH-11');
+    return (pending.isEmpty ? value('email', on: 'AUTH-10') : pending).trim();
+  }
   void field(String key, String value, {String? on}) {
     forms.putIfAbsent(on ?? screen, () => {})[key] = value;
   }
@@ -38,10 +43,15 @@ class AppState extends ChangeNotifier {
   JsonRow get settingsRow => (data['profile_settings'] ?? []).firstOrNull ?? {};
   bool setting(String key) => settings[key] ?? settingsRow[key] ?? false;
   Future<void> initialize() async {
+    if (recovery) return;
+    if (['AUTH-08', 'AUTH-09'].contains(screen)) prepareForm();
+    if (repo.signedIn && screen.startsWith('AUTH-') && !recovery) {
+      await go('HOME-01', root: true);
+      return;
+    }
     if (repo.signedIn) {
       await refresh('profiles');
       await refresh('profile_settings');
-      if (screen == 'AUTH-01') screen = 'HOME-01';
     }
     if (screen == 'AUTH-01') {
       notifyListeners();
@@ -62,13 +72,20 @@ class AppState extends ChangeNotifier {
   }) async {
     _searchTimer?.cancel();
     if (!catalog.screens.containsKey(next)) return;
-    if (!repo.demo && !repo.signedIn && !next.startsWith('AUTH-')) {
+    if (!repo.demo &&
+        !repo.signedIn &&
+        (!next.startsWith('AUTH-') || next == 'AUTH-12')) {
       next = 'AUTH-03';
     }
     if (root) {
       history.clear();
     } else if (!replace && next != screen) {
       history.add(screen);
+    }
+    if (['HOME-01', 'AUTH-12', 'ACC-01'].contains(next) && repo.signedIn) {
+      for (final form in forms.values) {
+        form.removeWhere((k, v) => k.contains('password'));
+      }
     }
     screen = next;
     if (next == 'JOB-03') terms = false;
@@ -91,6 +108,11 @@ class AppState extends ChangeNotifier {
   }
 
   void prepareForm() {
+    if (['AUTH-08', 'AUTH-09'].contains(screen)) {
+      forms
+          .putIfAbsent(screen, () => {})
+          .putIfAbsent('department_code', () => AcademicOptions.departmentCode);
+    }
     if (screen.startsWith('ACC-')) {
       forms[screen] = {
         for (final key in formFields[screen] ?? <String>[])
@@ -200,6 +222,19 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  void clearSession() {
+    data.clear();
+    selected.clear();
+    forms.clear();
+    settings.clear();
+    filters.clear();
+    chosenSkills.clear();
+    dirty.clear();
+    terms = false;
+    recovery = false;
+    role = 'mahasiswa';
+  }
+  
   void search(String keyword) {
     field('keyword', keyword);
     page = 1;
@@ -334,12 +369,22 @@ class AppState extends ChangeNotifier {
       return 'Email atau kata sandi tidak sesuai.';
     }
     if (t.contains('Email not confirmed')) {
-      return 'Verifikasi email terlebih dahulu.';
+      return 'Email belum diverifikasi. Klik tautan pada email verifikasi terlebih dahulu.';
+    }
+    if (t.contains('otp_expired') ||
+        t.contains('expired or is invalid') ||
+        t.contains('Email link is invalid') ||
+        t.contains('No code detected') ||
+        t.contains('Code verifier could not be found')) {
+      return 'Tautan verifikasi sudah tidak berlaku. Kirim ulang email dan buka tautan terbaru.';
     }
     if (t.contains('SocketException') || t.contains('ClientException')) {
       return 'Tidak dapat terhubung. Periksa koneksi internet lalu coba lagi.';
     }
     if (t.contains('23505')) return 'Data tersebut sudah terdaftar.';
+    if (t.contains('PGRST205') || t.contains('PGRST202')) {
+      return 'Layanan data belum siap. Hubungi pengelola aplikasi.';
+    }
     return t.replaceFirst(RegExp(r'^(Exception|Bad state|StateError):\s*'), '');
   }
 

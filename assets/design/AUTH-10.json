@@ -756,16 +756,16 @@
           "children": [
             {
               "id": "2481:6439",
-              "name": "Buat Akun & Kirim Kode",
-              "x": 91.5,
+              "name": "Buat Akun & Kirim Email",
+              "x": 20.0,
               "y": 15.0,
-              "w": 175.0,
+              "w": 318.0,
               "h": 18.0,
               "color": 4294967295,
               "fontSize": 15.0,
               "weight": 600,
               "align": "center",
-              "text": "Buat Akun & Kirim Kode",
+              "text": "Buat Akun & Kirim Email",
               "lineHeight": 18.0
             }
           ]

@@ -45,34 +45,92 @@ class _FigmaAppState extends FigmaActionHost
         ActivityActions {
   Timer? splash;
   StreamSubscription<AuthState>? auth;
+  AuthState? _pendingAuth;
+  Object? _pendingAuthError;
+  bool _authScheduled = false;
   @override
   void initState() {
     super.initState();
-    s.initialize();
+    s.addListener(_resumeAuth);
+    auth = s.repo.client?.auth.onAuthStateChange.listen(
+      (event) {
+        _pendingAuth = event;
+        _pendingAuthError = null;
+        _resumeAuth();
+      },
+      onError: (Object error, StackTrace stack) {
+        _pendingAuthError = error;
+        _pendingAuth = null;
+        _resumeAuth();
+      },
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // Terima callback awal SDK sebelum menentukan halaman pertama.
+      await Future<void>.delayed(Duration.zero);
+      if (!mounted) return;
+      try {
+        s.recovery =
+            s.recovery ||
+            _pendingAuth?.event == AuthChangeEvent.passwordRecovery;
+        if (_pendingAuthError == null) await s.initialize();
+      } catch (e) {
+        if (mounted) {
+          s.error = AppState.readableError(e);
+          s.update();
+        }
+      }
+      _resumeAuth();
+    });
     if (s.screen == 'AUTH-01') {
-      splash = Timer(const Duration(milliseconds: 1700), () {
-        if (s.screen == 'AUTH-01') {
+      splash = Timer(const Duration(seconds: 6), () {
+        if (s.screen == 'AUTH-01' && !s.recovery) {
           s.go(s.repo.signedIn ? 'HOME-01' : 'AUTH-02', replace: true);
         }
       });
     }
-    auth = s.repo.client?.auth.onAuthStateChange.listen((event) {
-      if (event.event == AuthChangeEvent.passwordRecovery) {
+  }
+
+  void _resumeAuth() {
+    if (!mounted ||
+        s.busy ||
+        _authScheduled ||
+        (_pendingAuth == null && _pendingAuthError == null)) {
+      return;
+    }
+    _authScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      _authScheduled = false;
+      if (!mounted || s.busy) return;
+      final event = _pendingAuth;
+      final error = _pendingAuthError;
+      _pendingAuth = null;
+      _pendingAuthError = null;
+      if (error != null) {
+        if (!s.repo.signedIn) await s.go('AUTH-11', root: true);
+        if (!mounted) return;
+        s.error = AppState.readableError(error);
+        s.update();
+        return;
+      }
+      if (event?.event == AuthChangeEvent.passwordRecovery) {
         s.recovery = true;
-        recoverPassword();
-      } else if (event.event == AuthChangeEvent.signedIn &&
+        await recoverPassword();
+      } else if (event?.event == AuthChangeEvent.signedOut) {
+        s.clearSession();
+        await s.go('AUTH-03', root: true);
+      } else if (event?.session != null &&
+          s.repo.signedIn &&
           s.screen.startsWith('AUTH-') &&
-          s.screen != 'AUTH-11') {
-        s.go('HOME-01', root: true);
-      } else if (event.event == AuthChangeEvent.signedOut &&
-          !s.screen.startsWith('AUTH-')) {
-        s.go('AUTH-03', root: true);
+          !s.recovery) {
+        await run(() => s.go('HOME-01', root: true));
       }
     });
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   @override
   void dispose() {
+    s.removeListener(_resumeAuth);
     splash?.cancel();
     auth?.cancel();
     super.dispose();
@@ -100,11 +158,13 @@ class _FigmaAppState extends FigmaActionHost
     try {
       await task();
     } catch (e) {
-      s.error = AppState.readableError(e);
-      toast(s.error!);
+      if (mounted) {
+        s.error = AppState.readableError(e);
+        toast(s.error!);
+      }
     } finally {
       s.busy = false;
-      s.update();
+      if (mounted) s.update();
     }
   }
 
@@ -286,25 +346,15 @@ class _FigmaAppState extends FigmaActionHost
         label == 'Masuk Portal' ||
         label == 'Mulai Eksplorasi Sekarang' ||
         label == 'Kembali ke Masuk') {
-      await s.go('AUTH-03');
+      if (s.screen == 'AUTH-11') {
+        s.forms['AUTH-03'] = {'email': s.verificationEmail};
+        s.forms.remove('AUTH-10');
+      }
+      await s.go('AUTH-03', root: label == 'Kembali ke Masuk');
       return;
     }
     if (label == 'Lupa kata sandi?' || label == 'Lupa kata sandi') {
       await s.go('AUTH-05');
-      return;
-    }
-    if (label == 'Google' ||
-        label == 'G Google' ||
-        label == 'LinkedIn' ||
-        label == 'in LinkedIn') {
-      await run(() async {
-        await s.repo.oauth(
-          label.contains('Google')
-              ? OAuthProvider.google
-              : OAuthProvider.linkedinOidc,
-        );
-        if (s.repo.demo) await s.go('HOME-01', root: true);
-      });
       return;
     }
     if (s.screen == 'AUTH-07' && n.name == 'div.card') {
@@ -359,8 +409,8 @@ class _FigmaAppState extends FigmaActionHost
       if (label == 'Keluar' && s.screen == 'ACC-12') {
         await run(() async {
           await s.repo.signOut();
-          s.data.clear();
-          s.forms.clear();
+          s.clearSession();
+          pendingFiles.clear();
           await s.go('AUTH-03', root: true);
         });
         return;

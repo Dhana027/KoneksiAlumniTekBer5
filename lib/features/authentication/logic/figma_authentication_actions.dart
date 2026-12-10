@@ -10,8 +10,6 @@ mixin AuthenticationActions on FigmaActionHost {
         require(password, 'Isi kata sandi.');
         try {
           await s.repo.signIn(email, password);
-          await s.refresh('profiles');
-          await s.refresh('profile_settings');
           await s.go('HOME-01', root: true);
         } catch (e) {
           s.forms['AUTH-04'] = {...s.forms[s.screen] ?? {}};
@@ -41,7 +39,7 @@ mixin AuthenticationActions on FigmaActionHost {
       });
       return;
     }
-    if (label == 'Buat Akun & Kirim Kode') {
+    if (label == 'Buat Akun & Kirim Email') {
       await run(() async {
         final email = s.value('email'), password = s.value('password');
         validateEmail(email);
@@ -61,40 +59,68 @@ mixin AuthenticationActions on FigmaActionHost {
           'terms_version': '2026-11',
         };
         final authed = await s.repo.signUp(email, password, identity);
-        if (authed) {
-          await s.repo.save('profile_settings', {
-            'user_id': s.repo.uid,
-            'terms_version': '2026-11',
-          });
+        s.field('email', email.trim(), on: 'AUTH-11');
+        await s.go(authed ? 'HOME-01' : 'AUTH-11', root: authed);
+      });
+      return;
+    }
+    if (label == 'Saya sudah verifikasi') {
+      await run(() async {
+        if (s.repo.demo) {
+          throw StateError('Verifikasi melalui email tersedia pada mode live.');
         }
-        await s.go(authed ? 'AUTH-12' : 'AUTH-11');
+        if (!s.repo.signedIn) {
+          final password = s.value('password', on: 'AUTH-10');
+          if (password.isEmpty || s.verificationEmail.isEmpty) {
+            s.forms['AUTH-03'] = {'email': s.verificationEmail};
+            await s.go('AUTH-03', root: true);
+            toast('Masuk dengan email dan kata sandi setelah verifikasi.');
+            return;
+          }
+          await s.repo.signIn(s.verificationEmail, password);
+        }
+        await s.go('HOME-01', root: true);
       });
       return;
     }
-    if (label == 'Verifikasi email') {
+    if (label == 'Kirim ulang email verifikasi') {
+      if (s.repo.demo) {
+        toast('Pengiriman email tersedia pada mode live.');
+        return;
+      }
+      var email = s.verificationEmail;
+      if (email.isEmpty) {
+        var enteredEmail = '';
+        final entered = await showDialog<String>(
+          context: ui,
+          builder: (context) => AlertDialog(
+            title: const Text('Kirim ulang email verifikasi'),
+            content: TextField(
+              onChanged: (value) => enteredEmail = value,
+              keyboardType: TextInputType.emailAddress,
+              decoration: const InputDecoration(labelText: 'Email pendaftaran'),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Batal'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, enteredEmail),
+                child: const Text('Kirim'),
+              ),
+            ],
+          ),
+        );
+        if (entered == null || !mounted) return;
+        email = entered.trim();
+      }
       await run(() async {
-        final code = List.generate(6, (i) => s.value('otp$i')).join();
-        if (code.length != 6) throw StateError('Masukkan kode 6 digit.');
-        await s.repo.verify(s.value('email', on: 'AUTH-10'), code);
-        await s.refresh('profiles');
-        await s.repo.save('profile_settings', {
-          'user_id': s.repo.uid,
-          'terms_accepted_at': DateTime.now().toUtc().toIso8601String(),
-          'terms_version': '2026-11',
-        }, conflict: 'user_id');
-        await s.go('AUTH-12');
+        validateEmail(email);
+        await s.repo.resend(email);
+        s.field('email', email, on: 'AUTH-11');
+        toast('Email verifikasi dikirim ulang. Gunakan tautan terbaru.');
       });
-      return;
-    }
-    if (label == 'Kirim ulang kode') {
-      await run(() async {
-        await s.repo.resend(s.value('email', on: 'AUTH-10'));
-        toast('Kode verifikasi dikirim ulang.');
-      });
-      return;
-    }
-    if (label == 'Ubah alamat email') {
-      await s.go('AUTH-10', replace: true);
       return;
     }
     if (label == 'Kirim tautan' || label == 'Kirim ulang tautan') {
