@@ -16,30 +16,91 @@ class AppState extends ChangeNotifier {
   final history = <String>[];
   final forms = <String, Map<String, String>>{};
   final data = <String, List<JsonRow>>{};
+  final dataErrors = <String, String>{};
   final selected = <String, JsonRow>{};
   final dirty = <String>{};
   final filters = <String, String>{};
   final chosenSkills = <String>{};
+  final filterSkills = <String>{};
+  String directoryType = 'alumni';
   final settings = <String, bool>{};
   String role = 'mahasiswa';
   String? error;
   bool busy = false, terms = false, recovery = false;
   String category = 'Semua';
   int page = 1;
+  bool notificationHasMore = true;
+  final draftUploads = <String, List<JsonRow>>{};
+  final filterCategories = <String, String>{};
   Timer? _searchTimer;
   int _request = 0;
   AppState(this.repo, this.catalog, {String? initial})
-    : screen = initial ?? AppConfig.initialScreen;
+    : screen = initial ?? AppConfig.initialScreen {
+    if (['DIR-01', 'DIR-02'].contains(screen)) directoryType = 'mahasiswa';
+  }
   String value(String key, {String? on}) => forms[on ?? screen]?[key] ?? '';
   String get verificationEmail {
     final pending = value('email', on: 'AUTH-11');
     return (pending.isEmpty ? value('email', on: 'AUTH-10') : pending).trim();
   }
+
   void field(String key, String value, {String? on}) {
     forms.putIfAbsent(on ?? screen, () => {})[key] = value;
   }
 
-  JsonRow get me => (data['profiles'] ?? []).firstOrNull ?? {};
+  JsonRow get me {
+    final identity = repo.authenticatedIdentity;
+    final profile = (data['profiles'] ?? []).firstOrNull ?? {};
+    return {
+      ...identity,
+      ...profile,
+      for (final key in identity.keys)
+        if (profile[key] == null || profile[key].toString().trim().isEmpty)
+          key: identity[key],
+    };
+  }
+
+  String get displayName {
+    final name = me['full_name']?.toString().trim() ?? '';
+    return name.isEmpty ? 'Lengkapi nama profil' : name;
+  }
+
+  String get academicDescription {
+    final profile = me;
+    final alumni = profile['account_type'] == 'alumni';
+    final role = alumni
+        ? 'Alumni'
+        : profile['account_type'] == 'mahasiswa'
+        ? 'Mahasiswa'
+        : 'Anggota KonekSI';
+    final year = profile[alumni ? 'graduation_year' : 'entry_year'];
+    return year == null || year.toString().isEmpty
+        ? role
+        : '$role · ${alumni ? 'Lulusan' : 'Angkatan'} $year';
+  }
+
+  bool get emailVerified => repo.demo
+      ? me['_email_verified'] == true
+      : repo.client?.auth.currentUser?.emailConfirmedAt != null;
+  int get profileCompletion {
+    final profile = me;
+    if (profile['_completion'] is num) {
+      return (profile['_completion'] as num).round().clamp(0, 100);
+    }
+    bool has(String key) => (profile[key]?.toString().trim() ?? '').isNotEmpty;
+    final complete = [
+      has('full_name'),
+      has('avatar_path'),
+      has('department_code'),
+      has('entry_year') || has('graduation_year'),
+      has('bio'),
+      has('city'),
+      (profile['skills'] as List? ?? []).isNotEmpty,
+      (data['cv_documents'] ?? []).isNotEmpty,
+    ].where((value) => value).length;
+    return (100 * complete / 8).round();
+  }
+
   JsonRow get settingsRow => (data['profile_settings'] ?? []).firstOrNull ?? {};
   bool setting(String key) => settings[key] ?? settingsRow[key] ?? false;
   Future<void> initialize() async {
@@ -62,7 +123,8 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> refresh(String key) async {
-    data[key] = await repo.load(key);
+    data[key] = await hydrate(key, await repo.load(key));
+    if (key == 'notifications') notificationHasMore = data[key]!.length == 20;
   }
 
   Future<void> go(
@@ -82,6 +144,8 @@ class AppState extends ChangeNotifier {
     } else if (!replace && next != screen) {
       history.add(screen);
     }
+    if (next == 'DIR-01') directoryType = 'mahasiswa';
+    if (next == 'DIR-03') directoryType = 'alumni';
     if (['HOME-01', 'AUTH-12', 'ACC-01'].contains(next) && repo.signedIn) {
       for (final form in forms.values) {
         form.removeWhere((k, v) => k.contains('password'));
@@ -90,7 +154,7 @@ class AppState extends ChangeNotifier {
     screen = next;
     if (next == 'JOB-03') terms = false;
     error = null;
-    category = 'Semua';
+    category = filterCategories[next] ?? 'Semua';
     page = 1;
     prepareForm();
     notifyListeners();
@@ -114,23 +178,36 @@ class AppState extends ChangeNotifier {
           .putIfAbsent('department_code', () => AcademicOptions.departmentCode);
     }
     if (screen.startsWith('ACC-')) {
+      for (final key in settingFields[screen] ?? <String>[]) {
+        settings.remove(key);
+      }
       forms[screen] = {
         for (final key in formFields[screen] ?? <String>[])
-          key: me[key]?.toString() ?? '',
+          key: me[key] is List
+              ? (me[key] as List).join(', ')
+              : me[key]?.toString() ?? '',
       };
       if (screen == 'ACC-11') forms[screen] = {};
     }
     if (screen == 'PRT-04') {
       forms[screen] = {
         for (final key in formFields[screen] ?? <String>[])
-          key: selected['portfolio']?[key]?.toString() ?? '',
+          key: selected['portfolio']?[key] is List
+              ? (selected['portfolio']![key] as List).join(', ')
+              : selected['portfolio']?[key]?.toString() ?? '',
       };
     }
-    if (['DIR-07', 'DIR-08'].contains(screen)) forms[screen] = {...filters};
+    if (['DIR-07', 'DIR-08'].contains(screen)) {
+      forms[screen] = {...filters};
+      filterSkills
+        ..clear()
+        ..addAll(chosenSkills);
+    }
   }
 
   Future<void> loadScreen() async {
     final request = ++_request;
+    final requestedScreen = screen;
     final keys = <String>{};
     if (screen.startsWith('DIR-')) keys.addAll(['directory', 'skills']);
     if (screen == 'DIR-04') keys.add('search_history');
@@ -148,7 +225,15 @@ class AppState extends ChangeNotifier {
     if (screen.startsWith('ACC-')) {
       keys.addAll(['profiles', 'profile_settings', 'cv_documents']);
     }
-    if (screen == 'HOME-01') keys.addAll(['profiles', 'jobs', 'activities']);
+    if (screen == 'HOME-01') {
+      keys.addAll([
+        'profiles',
+        'profile_settings',
+        'jobs',
+        'activities',
+        'notifications',
+      ]);
+    }
     if (screen.startsWith('HOME-0') && screen != 'HOME-01') {
       keys.add('notifications');
     }
@@ -160,58 +245,72 @@ class AppState extends ChangeNotifier {
     busy = true;
     notifyListeners();
     try {
+      final failures = <String, Object>{};
       final entries = await Future.wait(
-        keys.map(
-          (k) async => MapEntry(
-            k,
-            k == 'portfolios' &&
+        keys.map((k) async {
+          try {
+            final loaded =
+                k == 'portfolios' &&
                     selected['portfolio_owner']?['id'] != null &&
                     selected['portfolio_owner']!['id'] != repo.uid
                 ? await repo.profileDetails(
                     selected['portfolio_owner']!['id'],
                     'portfolios',
                   )
-                : await repo.load(k),
-          ),
-        ),
-      );
-      if (request != _request) return;
-      data.addEntries(entries);
-      if (keys.contains('directory') && !repo.demo) await refreshDirectory();
-      if (!repo.demo) {
-        for (final key in keys) {
-          for (final row in data[key] ?? <JsonRow>[]) {
-            String? bucket, path;
-            if (row['avatar_path'] != null) {
-              bucket = 'avatars';
-              path = row['avatar_path'];
-            } else if (key == 'portfolios') {
-              final files = (row['portfolio_files'] as List? ?? []).where(
-                (f) => f['mime_type'] != 'application/pdf',
-              );
-              if (files.isNotEmpty) {
-                bucket = 'portfolio-files';
-                path = files.first['storage_path'];
-              }
-            } else if (key == 'activities') {
-              final photos = row['activity_photos'] as List? ?? [];
-              if (photos.isNotEmpty) {
-                bucket = 'activity-photos';
-                path = photos.first['storage_path'];
-              }
-            }
-            if (bucket != null && path != null) {
-              try {
-                row['_image'] = await repo.signedUrl(bucket, path);
-              } catch (_) {
-                row['_image'] = null;
-              }
-            }
+                : await repo.load(k);
+            return MapEntry(k, loaded);
+          } catch (e) {
+            failures[k] = e;
+            return MapEntry(k, data[k] ?? <JsonRow>[]);
           }
+        }),
+      );
+      if (request != _request || screen != requestedScreen) return;
+      data.addEntries(entries);
+      for (final key in keys) {
+        dataErrors.remove(key);
+      }
+      if (keys.contains('directory') &&
+          !failures.containsKey('directory') &&
+          !repo.demo &&
+          !['DIR-02', 'DIR-10', 'DIR-07', 'DIR-08'].contains(screen)) {
+        await refreshDirectory();
+      }
+      for (final key in keys) {
+        if (failures.containsKey(key)) continue;
+        try {
+          data[key] = await hydrate(key, data[key] ?? []);
+        } catch (e) {
+          failures[key] = e;
+        }
+        if (key == 'notifications') {
+          notificationHasMore = data[key]!.length == 20;
+        }
+      }
+      if (screen == 'MEN-02' && selected['mentor'] != null) {
+        final mentor = selected['mentor']!;
+        data['mentor_slots'] = await repo.slots(
+          mentor['user_id'] ?? mentor['id'],
+        );
+        if (!data['mentor_slots']!.any((r) => r['id'] == value('slot_id'))) {
+          field('slot_id', '');
+        }
+      }
+      prepareLoadedForm();
+      refreshSelection();
+      if (failures.isNotEmpty) {
+        for (final entry in failures.entries) {
+          dataErrors[entry.key] = readableError(entry.value);
+          debugPrint('KonekSI: ${entry.key}: ${entry.value}');
+        }
+        final first = failures.entries.first;
+        error = '${datasetLabel(first.key)}: ${readableError(first.value)}';
+        if (failures.containsKey('directory') && screen.startsWith('DIR-')) {
+          screen = 'DIR-12';
         }
       }
     } catch (e) {
-      if (request != _request) return;
+      if (request != _request || screen != requestedScreen) return;
       error = readableError(e);
       if (screen.startsWith('DIR-') && !repo.demo) screen = 'DIR-12';
     } finally {
@@ -222,19 +321,147 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  Future<List<JsonRow>> hydrate(String key, List<JsonRow> rows) async {
+    final avatars = await repo.signedUrls(
+      'avatars',
+      rows.map((r) => r['avatar_path']).whereType<String>(),
+    );
+    final child = key == 'portfolios'
+        ? 'portfolio_files'
+        : key == 'activities'
+        ? 'activity_photos'
+        : null;
+    final bucket = key == 'portfolios' ? 'portfolio-files' : 'activity-photos';
+    final paths = <String>[];
+    if (child != null) {
+      for (final row in rows) {
+        for (final file in row[child] as List? ?? []) {
+          if (file['storage_path'] is String) {
+            paths.add(file['storage_path']);
+          }
+        }
+      }
+    }
+    final urls = child == null
+        ? <String, String>{}
+        : await repo.signedUrls(bucket, paths);
+    for (final row in rows) {
+      if (row['avatar_path'] != null) {
+        row['_image'] = avatars[row['avatar_path']];
+      }
+      if (child == null) continue;
+      final files =
+          (row[child] as List? ?? [])
+              .map((f) => Map<String, dynamic>.from(f))
+              .toList()
+            ..sort(
+              (a, b) => (a['position'] as num? ?? 0).compareTo(
+                b['position'] as num? ?? 0,
+              ),
+            );
+      final images = <String>[];
+      for (final file in files) {
+        file['_url'] = urls[file['storage_path']];
+        if (file['mime_type'] != 'application/pdf') {
+          images.add(file['_url'] ?? '');
+        }
+      }
+      row[child] = files;
+      row['_images'] = images;
+      row['_image'] = images.firstOrNull;
+    }
+    return rows;
+  }
+
+  void prepareLoadedForm() {
+    if (screen.startsWith('ACC-') &&
+        (forms[screen] == null ||
+            forms[screen]!.values.every((v) => v.isEmpty))) {
+      prepareForm();
+    }
+  }
+
+  void refreshSelection() {
+    for (final entry in {
+      'portfolio': 'portfolios',
+      'activity': 'activities',
+      'mentoring': 'mentoring_requests',
+      'referral': 'referral_requests',
+      'notification': 'notifications',
+    }.entries) {
+      final old = selected[entry.key];
+      if (old == null) continue;
+      final fresh = data[entry.value]
+          ?.where((r) => r['id'] == old['id'])
+          .firstOrNull;
+      if (fresh != null) selected[entry.key] = fresh;
+    }
+  }
+
+  Future<void> moreNotifications() async {
+    if (busy || !notificationHasMore) return;
+    busy = true;
+    error = null;
+    notifyListeners();
+    try {
+      final old = data['notifications'] ?? [];
+      final more = await repo.notificationPage(
+        offset: old.length,
+        unread: category == 'Belum dibaca',
+      );
+      final ids = old.map((r) => r['id']).toSet();
+      data['notifications'] = [
+        ...old,
+        ...more.where((r) => !ids.contains(r['id'])),
+      ];
+      notificationHasMore = more.length == 20;
+    } catch (e) {
+      error = readableError(e);
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> chooseCategory(String value) async {
+    value = value.replaceAll(RegExp(r'\s*\(\d+\)$'), '');
+    category = value;
+    filterCategories[screen] = value;
+    if (screen == 'HOME-02') {
+      busy = true;
+      error = null;
+      notifyListeners();
+      try {
+        data['notifications'] = await repo.notificationPage(
+          unread: value == 'Belum dibaca',
+        );
+        notificationHasMore = data['notifications']!.length == 20;
+      } catch (e) {
+        error = readableError(e);
+      } finally {
+        busy = false;
+      }
+    }
+    notifyListeners();
+  }
+
   void clearSession() {
     data.clear();
+    dataErrors.clear();
     selected.clear();
     forms.clear();
     settings.clear();
     filters.clear();
     chosenSkills.clear();
+    filterSkills.clear();
     dirty.clear();
+    draftUploads.clear();
+    filterCategories.clear();
     terms = false;
     recovery = false;
     role = 'mahasiswa';
   }
-  
+
   void search(String keyword) {
     field('keyword', keyword);
     page = 1;
@@ -273,6 +500,10 @@ class AppState extends ChangeNotifier {
           ? 'DIR-05'
           : 'DIR-06';
       forms[target] = {'keyword': keyword};
+      if (error != null) {
+        notifyListeners();
+        return;
+      }
       await go(target);
     } else {
       notifyListeners();
@@ -290,7 +521,7 @@ class AppState extends ChangeNotifier {
     try {
       final rows = await repo.searchDirectory(
         query: keyword ?? value('keyword'),
-        accountType: screen == 'DIR-01' ? 'mahasiswa' : 'alumni',
+        accountType: directoryType,
         year: int.tryParse(filters['year'] ?? ''),
         company: filters['company']?.isEmpty == true
             ? null
@@ -300,7 +531,10 @@ class AppState extends ChangeNotifier {
             : filters['job_title'],
         skillIds: skillIds,
       );
-      if (revision == searchRevision) data['directory'] = rows;
+      if (revision == searchRevision) {
+        data['directory'] = await hydrate('directory', rows);
+        error = null;
+      }
     } catch (e) {
       if (revision == searchRevision) error = readableError(e);
     }
@@ -308,9 +542,11 @@ class AppState extends ChangeNotifier {
 
   List<JsonRow> directoryResults([String? keyword]) {
     final q = (keyword ?? value('keyword')).trim().toLowerCase();
+    final editingFilters = ['DIR-07', 'DIR-08'].contains(screen);
+    final activeFilters = editingFilters ? forms[screen] ?? filters : filters;
+    final activeSkills = editingFilters ? filterSkills : chosenSkills;
     return (data['directory'] ?? []).where((r) {
-      if (screen == 'DIR-01' && r['account_type'] != 'mahasiswa') return false;
-      if (screen != 'DIR-01' && r['account_type'] != 'alumni') return false;
+      if (r['account_type'] != directoryType) return false;
       final hay = [
         r['full_name'],
         r['job_title'],
@@ -318,18 +554,18 @@ class AppState extends ChangeNotifier {
         ...(r['skills'] as List? ?? []),
       ].join(' ').toLowerCase();
       if (q.isNotEmpty && !hay.contains(q)) return false;
-      final y = filters['year'];
+      final y = activeFilters['year'];
       if (y != null && y.isNotEmpty && r['entry_year']?.toString() != y) {
         return false;
       }
       for (final f in ['company', 'job_title']) {
-        final v = filters[f];
+        final v = activeFilters[f];
         if (v != null && v.isNotEmpty && r[f]?.toString() != v) return false;
       }
       final skills = (r['skills'] as List? ?? [])
           .map((s) => s.toString().toLowerCase())
           .toSet();
-      return chosenSkills.every((s) => skills.contains(s.toLowerCase()));
+      return activeSkills.every((s) => skills.contains(s.toLowerCase()));
     }).toList();
   }
 
@@ -365,8 +601,10 @@ class AppState extends ChangeNotifier {
     if (t.contains('row-level security') || t.contains('42501')) {
       return 'Akun ini belum memiliki izin untuk tindakan tersebut. Periksa peran dan pengaturan privasi.';
     }
-    if (t.contains('Invalid login')) {
-      return 'Email atau kata sandi tidak sesuai.';
+    if (t.contains('Invalid login') ||
+        t.contains('invalid_credentials') ||
+        t.contains('user_not_found')) {
+      return 'Email atau kata sandi tidak sesuai. Jika belum punya akun, silakan daftar.';
     }
     if (t.contains('Email not confirmed')) {
       return 'Email belum diverifikasi. Klik tautan pada email verifikasi terlebih dahulu.';
@@ -387,6 +625,23 @@ class AppState extends ChangeNotifier {
     }
     return t.replaceFirst(RegExp(r'^(Exception|Bad state|StateError):\s*'), '');
   }
+
+  static String datasetLabel(String key) =>
+      const {
+        'profiles': 'Profil',
+        'profile_settings': 'Pengaturan akun',
+        'cv_documents': 'Dokumen CV',
+        'directory': 'Direktori',
+        'skills': 'Keahlian',
+        'portfolios': 'Portofolio',
+        'mentors': 'Mentor',
+        'mentoring_requests': 'Pengajuan mentoring',
+        'jobs': 'Lowongan',
+        'referral_requests': 'Pengajuan referral',
+        'notifications': 'Notifikasi',
+        'activities': 'Aktivitas IKASI',
+      }[key] ??
+      'Data';
 
   @override
   void dispose() {

@@ -5,10 +5,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../config/app_config.dart';
+import '../config/academic_options.dart';
 import '../../features/account/data/account_repository.dart';
 import '../../features/directory/data/directory_repository.dart';
 import '../../features/portfolio/data/portfolio_repository.dart';
-import '../../features/portfolio/models/portfolio_draft.dart';
 import '../../features/mentoring/data/mentoring_repository.dart';
 part '../../features/authentication/data/figma_authentication_data.dart';
 part '../../features/account/data/figma_account_data.dart';
@@ -29,6 +29,7 @@ class KoneksiRepository {
   Future<JsonRow>? pendingAccountSummary;
   bool accountSummaryAvailable = true;
   final conversationRecipients = <String, String>{};
+  final memoryFiles = <String, Uint8List>{};
   bool demoSignedIn = false;
   KoneksiRepository({this.client, required this.local});
   bool get demo => client == null;
@@ -37,10 +38,35 @@ class KoneksiRepository {
       : client!.auth.currentUser!.id;
   bool get signedIn =>
       demo ? demoSignedIn : client!.auth.currentSession != null;
+  JsonRow get authenticatedIdentity {
+    final user = client?.auth.currentUser;
+    if (user == null) return {};
+    final metadata = user.userMetadata ?? {};
+    return {
+      'id': user.id,
+      'email': user.email,
+      '_email_verified': user.emailConfirmedAt != null,
+      for (final key in [
+        'full_name',
+        'account_type',
+        'nrp',
+        'department_code',
+        'entry_year',
+        'graduation_year',
+      ])
+        if (metadata[key] != null) key: metadata[key],
+      if ((metadata['full_name']?.toString().trim() ?? '').isEmpty &&
+          metadata['name'] != null)
+        'full_name': metadata['name'],
+    };
+  }
+
   static Future<KoneksiRepository> create() async {
-    final raw = jsonDecode(
-      await rootBundle.loadString('assets/design/demo-data.json'),
-    ) as Map<String, dynamic>;
+    final raw = AppConfig.demo
+        ? jsonDecode(
+            await rootBundle.loadString('assets/design/demo-data.json'),
+          ) as Map<String, dynamic>
+        : <String, dynamic>{};
     return KoneksiRepository(
       client: AppConfig.demo ? null : Supabase.instance.client,
       local: raw.map(
@@ -55,10 +81,35 @@ class KoneksiRepository {
   List<JsonRow> rows(dynamic value) =>
       (value as List).map((r) => Map<String, dynamic>.from(r)).toList();
   Future<List<JsonRow>> load(String key) async {
-    if (demo) {
-      return (local[key] ?? [])
-          .map((r) => Map<String, dynamic>.from(r))
+    if (key == 'departments') {
+      return AcademicOptions.departments
+          .map((row) => <String, dynamic>{...row})
           .toList();
+    }
+    if (demo) {
+      if (key == 'notifications') return notificationPage();
+      return (local[key] ?? []).map((r) {
+        final row = Map<String, dynamic>.from(r);
+        if (key == 'portfolios' || key == 'activities') {
+          final child = key == 'portfolios'
+              ? 'portfolio_files'
+              : 'activity_photos';
+          final fk = key == 'portfolios' ? 'portfolio_id' : 'activity_id';
+          row[child] = [
+            ...(row[child] as List? ?? []),
+            ...(local[child] ?? []).where((f) => f[fk] == row['id']),
+          ];
+          if (key == 'activities') {
+            row['activity_links'] = [
+              ...(row['activity_links'] as List? ?? []),
+              ...(local['activity_links'] ?? []).where(
+                (f) => f['activity_id'] == row['id'],
+              ),
+            ];
+          }
+        }
+        return row;
+      }).toList();
     }
     switch (key) {
       case 'departments':
@@ -205,6 +256,19 @@ class KoneksiRepository {
     await client!.from(table).delete().eq('id', id);
   }
 
+  Future<void> removePortfolioFiles(List<String> ids) async {
+    if (ids.isEmpty) return;
+    if (demo) {
+      local['portfolio_files']?.removeWhere((r) => ids.contains(r['id']));
+      return;
+    }
+    await client!
+        .from('portfolio_files')
+        .delete()
+        .inFilter('id', ids)
+        .eq('user_id', uid);
+  }
+
   Future<List<JsonRow>> profileDetails(String id, String table) async {
     if (demo) {
       return (local[table] ?? []).where((r) => r['user_id'] == id).toList();
@@ -217,7 +281,12 @@ class KoneksiRepository {
     ].contains(table)) {
       throw ArgumentError(table);
     }
-    return rows(await client!.from(table).select().eq('user_id', id));
+    return rows(
+      await client!
+          .from(table)
+          .select(table == 'portfolios' ? '*,portfolio_files(*)' : '*')
+          .eq('user_id', id),
+    );
   }
 
   static const buckets = {
@@ -228,10 +297,37 @@ class KoneksiRepository {
   };
   String actualBucket(String bucket) => buckets[bucket] ?? bucket;
   Future<String> signedUrl(String bucket, String path) async => demo
-      ? path
+      ? memoryFiles.containsKey(path)
+            ? 'data:${path.endsWith('.png')
+                  ? 'image/png'
+                  : path.endsWith('.pdf')
+                  ? 'application/pdf'
+                  : 'image/jpeg'};base64,${base64Encode(memoryFiles[path]!)}'
+            : path
       : await client!.storage
             .from(actualBucket(bucket))
-            .createSignedUrl(path, 300);
+            .createSignedUrl(path, 3600);
+  Future<Map<String, String>> signedUrls(
+    String bucket,
+    Iterable<String> paths,
+  ) async {
+    final unique = paths.toSet().toList();
+    if (unique.isEmpty) return {};
+    if (demo) {
+      return {for (final path in unique) path: await signedUrl(bucket, path)};
+    }
+    final urls = <String, String>{};
+    for (var offset = 0; offset < unique.length; offset += 50) {
+      final results = await client!.storage
+          .from(actualBucket(bucket))
+          .createSignedUrlsResult(unique.skip(offset).take(50).toList(), 3600);
+      for (final result in results) {
+        if (result is SignedUrlSuccess) urls[result.path] = result.signedUrl;
+      }
+    }
+    return urls;
+  }
+
   Future<String> upload(
     String bucket,
     String name,
@@ -277,6 +373,8 @@ class KoneksiRepository {
             bytes,
             fileOptions: FileOptions(contentType: mime[ext]!, upsert: false),
           );
+    } else {
+      memoryFiles[path] = bytes;
     }
     return path;
   }
@@ -284,6 +382,10 @@ class KoneksiRepository {
   Future<void> deleteFiles(String bucket, List<String> paths) async {
     if (!demo && paths.isNotEmpty) {
       await client!.storage.from(actualBucket(bucket)).remove(paths);
+    } else {
+      for (final path in paths) {
+        memoryFiles.remove(path);
+      }
     }
   }
 }

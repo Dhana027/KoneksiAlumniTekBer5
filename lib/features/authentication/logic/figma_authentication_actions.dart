@@ -11,9 +11,14 @@ mixin AuthenticationActions on FigmaActionHost {
         try {
           await s.repo.signIn(email, password);
           await s.go('HOME-01', root: true);
-        } catch (e) {
-          s.forms['AUTH-04'] = {...s.forms[s.screen] ?? {}};
-          await s.go('AUTH-04', replace: true);
+        } on AuthException catch (error) {
+          // Supabase uses a common response for invalid login credentials.
+          if (error.code == 'invalid_credentials' ||
+              error.code == 'user_not_found' ||
+              error.message.contains('Invalid login')) {
+            s.forms['AUTH-04'] = {...s.forms[s.screen] ?? {}};
+            await s.go('AUTH-04', replace: true);
+          }
           rethrow;
         }
       });

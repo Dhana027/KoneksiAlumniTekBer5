@@ -4,12 +4,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../app/progress/app_state.dart';
 import '../../app/progress/form_bindings.dart';
 import '../config/academic_options.dart';
 import 'design_node.dart';
+import 'media_gallery.dart';
+import 'request_timeline.dart';
 
 typedef NodeAction = Future<void> Function(DesignNode node);
 
@@ -32,7 +35,13 @@ class DesignCanvas extends StatelessWidget {
     final fields = <String, String>{};
     final keys = formFields[state.screen] ?? <String>[];
     for (var i = 0; i < math.min(fieldNodes.length, keys.length); i++) {
-      fields[fieldNodes[i].baseId] = keys[i];
+      fields[fieldNodes[i].baseId] =
+          fieldNodes[i].values['field'] as String? ?? keys[i];
+    }
+    for (final node in fieldNodes) {
+      if (node.values['field'] is String) {
+        fields[node.baseId] = node.values['field'];
+      }
     }
     final toggleNodes = root.walk.where((n) => n.name == 'div.toggle').toList();
     final toggles = <String, String>{};
@@ -175,6 +184,121 @@ class NodeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = node;
+    if (n.name == 'auth-role-radio') {
+      final selected = n.values['selected'] == true;
+      return Semantics(
+        selected: selected,
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: selected
+                  ? const Color(0xff006481)
+                  : const Color(0xffbec8cf),
+              width: 2,
+            ),
+          ),
+          child: selected
+              ? const SizedBox(
+                  width: 12,
+                  height: 12,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Color(0xff006481),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                )
+              : null,
+        ),
+      );
+    }
+    if (n.name == 'auth-password-rule') {
+      final passed = n.values['passed'] == true;
+      return Semantics(
+        label: passed ? 'Memenuhi syarat' : 'Belum memenuhi syarat',
+        child: Icon(
+          passed ? Icons.check : Icons.close,
+          size: 14,
+          color: passed ? const Color(0xff167c43) : const Color(0xffba1a1a),
+        ),
+      );
+    }
+    if (n.name == 'auth-consent-box') {
+      return Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: state.terms ? const Color(0xff006481) : Colors.white,
+          border: Border.all(color: const Color(0xff006481), width: 2),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: state.terms
+            ? const Icon(Icons.check, size: 14, color: Colors.white)
+            : null,
+      );
+    }
+    if (n.name == 'request-timeline') {
+      return RequestTimeline(
+        request: Map<String, dynamic>.from(n.values['request']),
+      );
+    }
+    if (n.name == 'gallery') {
+      return DesignGallery(
+        images: (n.values['images'] as List? ?? []).cast<String>(),
+        onOpen: (index) => onAction(n.copy(values: {'imageIndex': index})),
+      );
+    }
+    if (n.name == 'thumbnails') {
+      final images = (n.values['images'] as List? ?? []).cast<String>();
+      if (images.isEmpty) {
+        return const Center(child: Text('Belum ada dokumentasi.'));
+      }
+      return ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: images.length,
+        separatorBuilder: (_, i) => const SizedBox(width: 8),
+        itemBuilder: (_, i) => GestureDetector(
+          onTap: () => onAction(n.copy(values: {'imageIndex': i})),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: SizedBox(width: 104, child: designImage(images[i])),
+          ),
+        ),
+      );
+    }
+    if (n.name == 'upload-preview') {
+      final files = (n.values['files'] as List).cast<Map<String, dynamic>>();
+      return Column(
+        children: [
+          Expanded(
+            child: Row(
+              children: [
+                for (final file in files)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: file['extension'] == 'pdf'
+                          ? const Icon(Icons.picture_as_pdf_outlined)
+                          : Image.memory(
+                              file['bytes'],
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, e, st) => const Icon(
+                                Icons.image_not_supported_outlined,
+                              ),
+                            ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: () => onAction(n.copy(values: {'name': 'div.upload'})),
+            child: Text('${files.length} file dipilih · Ganti'),
+          ),
+        ],
+      );
+    }
     if (state.screen == 'AUTH-01' && n.name == 'div.progress') {
       return TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),
@@ -239,10 +363,15 @@ class NodeWidget extends StatelessWidget {
       final children = [
         for (var i = 0; i < n.children.length; i++)
           i == 0
-              ? n.children[i].copy(
-                  values: {'bg': state.terms ? 0xff006481 : 0xffffffff},
-                  children: state.terms ? n.children[i].children : [],
-                )
+              ? state.screen == 'AUTH-10'
+                    ? n.children[i].copy(
+                        values: {'name': 'auth-consent-box'},
+                        children: [],
+                      )
+                    : n.children[i].copy(
+                        values: {'bg': state.terms ? 0xff006481 : 0xffffffff},
+                        children: state.terms ? n.children[i].children : [],
+                      )
               : n.children[i],
       ];
       return Semantics(
@@ -346,11 +475,7 @@ class NodeWidget extends StatelessWidget {
         ),
       );
     } else if (n.values['remoteImage'] != null) {
-      body = Image.network(
-        n.values['remoteImage'],
-        fit: BoxFit.cover,
-        errorBuilder: (_, e, st) => _initials(n),
-      );
+      body = designImage(n.values['remoteImage']);
     } else if (n.values['asset'] != null) {
       final asset = n.values['asset'] as String;
       body = asset.endsWith('.svg')
@@ -380,6 +505,16 @@ class NodeWidget extends StatelessWidget {
               ),
             )
             .toList(),
+      );
+    }
+    if (n.name == 'div.scrollx') {
+      final width = n.children.fold(
+        n.width,
+        (double w, DesignNode c) => math.max(w, c.x + c.width),
+      );
+      body = SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: SizedBox(width: width, height: n.height, child: body),
       );
     }
     final radius = (n.values['radius'] as num? ?? 0).toDouble();
@@ -443,7 +578,7 @@ class NodeWidget extends StatelessWidget {
         child: result,
       );
     }
-    if (_interactive(n)) {
+    if (_interactive(n) && n.values['disabled'] != true) {
       result = Semantics(
         button: true,
         label: n.plainText.isEmpty ? n.name : n.plainText,
@@ -476,6 +611,7 @@ class NodeWidget extends StatelessWidget {
   bool _interactive(DesignNode n) =>
       state.screen == 'DIR-04' && n.name == 'div.between' ||
       n.values['clickable'] == true ||
+      n.values['action'] != null ||
       n.values['recordId'] != null && n.name == 'div.card' ||
       [
         'div.btn',
@@ -506,10 +642,19 @@ class NodeWidget extends StatelessWidget {
             'Detail',
             'Edit',
             'Hapus',
+            'Ganti',
+            'Pilih file',
+            'Ubah foto',
+            'Ganti CV',
+            'Lihat dokumen',
+            'Hapus CV',
             'Tandai dibaca',
+            'Muat notifikasi lainnya',
           ].contains(n.text);
   Widget _input(BuildContext context, String key) {
-    if (['AUTH-08', 'AUTH-09'].contains(state.screen) &&
+    final manualAlumniYear =
+        state.screen == 'AUTH-09' && key == 'graduation_year';
+    if (!manualAlumniYear &&
         (AcademicOptions.isYear(key) || key == 'department_code')) {
       return AcademicDesignSelect(state: state, field: key, node: node);
     }
@@ -614,7 +759,10 @@ class AcademicDesignSelect extends StatelessWidget {
   Widget build(BuildContext context) {
     final department = field == 'department_code';
     final options = department
-        ? {AcademicOptions.departmentCode: AcademicOptions.departmentName}
+        ? {
+            for (final option in AcademicOptions.departments)
+              option['code']!: option['name']!,
+          }
         : {for (final year in AcademicOptions.years) year: year};
     if (field == 'year') options[''] = 'Semua angkatan';
     final selected = state.value(field);
@@ -693,7 +841,7 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
     super.initState();
     controller = TextEditingController(text: widget.state.value(widget.field));
   }
-  
+
   @override
   void didUpdateWidget(NativeDesignInput oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -716,7 +864,15 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
   Widget build(BuildContext context) {
     final n = widget.node;
     final multi = n.name == 'div.textarea';
-    final hint = n.plainText.replaceAll('\n', ' ');
+    final hint =
+        const <String, String>{
+          'full_name': 'Nama lengkap',
+          'phone': 'Nomor telepon',
+          'city': 'Domisili',
+          'bio': 'Ceritakan tentang dirimu',
+          'skills': 'Flutter, SQL, …',
+        }[widget.field] ??
+        n.plainText.replaceAll('\n', ' ');
     final decorations = <({DesignNode node, double x, double y})>[];
     ({DesignNode node, double x, double y})? textSlot;
     void collect(DesignNode item, double x, double y) {
@@ -762,6 +918,16 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
           Positioned.fill(
             child: TextField(
               controller: controller,
+              enabled: !widget.state.busy,
+              maxLength: widget.field == 'bio' ? 200 : null,
+              inputFormatters:
+                  widget.state.screen == 'AUTH-09' &&
+                      widget.field == 'graduation_year'
+                  ? [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(4),
+                    ]
+                  : null,
               obscureText: widget.isPassword && !reveal,
               maxLines: multi ? null : 1,
               minLines: multi ? 3 : 1,
@@ -793,6 +959,7 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
               ),
               decoration: InputDecoration(
                 isDense: true,
+                counterText: '',
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
@@ -810,6 +977,11 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
               ),
               onChanged: (v) {
                 widget.state.field(widget.field, v);
+                if (widget.field == 'bio' ||
+                    (widget.state.screen == 'AUTH-10' &&
+                        widget.field == 'password')) {
+                  widget.state.update();
+                }
                 if (widget.isSearch) widget.state.search(v);
               },
               onSubmitted: (_) {

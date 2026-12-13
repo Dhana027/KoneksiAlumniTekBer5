@@ -257,11 +257,11 @@
                       "name": "Email atau kata sandi tidak sesuai. Periksa lalu coba lagi.",
                       "x": 0.0,
                       "y": 0.0,
-                      "w": 276.0,
+                      "w": 304.0,
                       "h": 34.0,
                       "fontSize": 12.0,
                       "weight": 400,
-                      "text": "Email atau kata sandi tidak sesuai. Periksa lalu\ncoba lagi.",
+                      "text": "Email atau kata sandi tidak sesuai.\nJika belum punya akun, silakan daftar.",
                       "lineHeight": 16.8
                     }
                   ]
@@ -478,7 +478,7 @@
                       "h": 17.0,
                       "fontSize": 12.0,
                       "weight": 400,
-                      "text": "Kata sandi salah.",
+                      "text": "Periksa kembali email dan kata sandi.",
                       "lineHeight": 16.8
                     }
                   ]

@@ -4,6 +4,7 @@ class AcademicOptions {
   static const departmentName = 'Sistem Informasi';
   static const departments = [
     {'code': departmentCode, 'name': departmentName},
+    {'code': 'ID', 'name': 'Inovasi Digital'},
   ];
 
   static bool isYear(String field) =>

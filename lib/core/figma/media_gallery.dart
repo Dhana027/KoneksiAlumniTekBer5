@@ -1,0 +1,164 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+
+Widget designImage(String source, {BoxFit fit = BoxFit.cover}) {
+  Widget failed() => const ColoredBox(
+    color: Color(0xffedf1f4),
+    child: Center(
+      child: Icon(Icons.image_not_supported_outlined, color: Color(0xff6e797f)),
+    ),
+  );
+  try {
+    if (source.startsWith('data:')) {
+      return Image.memory(
+        base64Decode(source.split(',').last),
+        fit: fit,
+        errorBuilder: (_, e, st) => failed(),
+      );
+    }
+    if (source.startsWith('assets/')) {
+      return Image.asset(
+        source,
+        fit: fit,
+        errorBuilder: (_, e, st) => failed(),
+      );
+    }
+    return Image.network(
+      source,
+      fit: fit,
+      errorBuilder: (_, e, st) => failed(),
+    );
+  } catch (_) {
+    return failed();
+  }
+}
+
+class DesignGallery extends StatefulWidget {
+  final List<String> images;
+  final ValueChanged<int> onOpen;
+  const DesignGallery({super.key, required this.images, required this.onOpen});
+  @override
+  State<DesignGallery> createState() => _DesignGalleryState();
+}
+
+class _DesignGalleryState extends State<DesignGallery> {
+  int index = 0;
+  @override
+  void didUpdateWidget(DesignGallery old) {
+    super.didUpdateWidget(old);
+    if (index >= widget.images.length) index = 0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.images.isEmpty) {
+      return const ColoredBox(
+        color: Color(0xffedf1f4),
+        child: Center(
+          child: Text(
+            'Belum ada gambar',
+            style: TextStyle(color: Color(0xff6e797f), fontSize: 13),
+          ),
+        ),
+      );
+    }
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: PageView.builder(
+            key: ValueKey(widget.images.join()),
+            itemCount: widget.images.length,
+            onPageChanged: (i) => setState(() => index = i),
+            itemBuilder: (_, i) => GestureDetector(
+              onTap: () => widget.onOpen(i),
+              child: designImage(widget.images[i]),
+            ),
+          ),
+        ),
+        Positioned(
+          right: 12,
+          bottom: 12,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.black54,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              child: Text(
+                '${index + 1}/${widget.images.length}',
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class MediaViewer extends StatefulWidget {
+  final List<String> images;
+  final int initial;
+  const MediaViewer({super.key, required this.images, this.initial = 0});
+  @override
+  State<MediaViewer> createState() => _MediaViewerState();
+}
+
+class _MediaViewerState extends State<MediaViewer> {
+  late int index;
+  late final PageController pages;
+  @override
+  void initState() {
+    super.initState();
+    index = widget.initial.clamp(0, widget.images.length - 1);
+    pages = PageController(initialPage: index);
+  }
+
+  @override
+  void dispose() {
+    pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Dialog.fullscreen(
+    backgroundColor: Colors.black,
+    child: SafeArea(
+      child: Column(
+        children: [
+          Row(
+            children: [
+              IconButton(
+                tooltip: 'Tutup foto',
+                onPressed: () => Navigator.pop(context),
+                icon: const Icon(Icons.close, color: Colors.white),
+              ),
+              Expanded(
+                child: Text(
+                  '${index + 1}/${widget.images.length}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ),
+              const SizedBox(width: 48),
+            ],
+          ),
+          Expanded(
+            child: PageView.builder(
+              controller: pages,
+              itemCount: widget.images.length,
+              onPageChanged: (i) => setState(() => index = i),
+              itemBuilder: (_, i) => InteractiveViewer(
+                child: Center(
+                  child: designImage(widget.images[i], fit: BoxFit.contain),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

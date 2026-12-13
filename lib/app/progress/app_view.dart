@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/services/progress_repository.dart';
 import '../../core/figma/design_canvas.dart';
 import '../../core/figma/design_node.dart';
+import '../../core/figma/media_gallery.dart';
 import 'app_state.dart';
 import 'data_binding.dart';
 import 'form_bindings.dart';
@@ -233,6 +234,11 @@ class _FigmaAppState extends FigmaActionHost
                               ),
                             ),
                             IconButton(
+                              tooltip: 'Muat ulang',
+                              onPressed: () => s.loadScreen(),
+                              icon: const Icon(Icons.refresh, size: 18),
+                            ),
+                            IconButton(
                               tooltip: 'Tutup pesan',
                               onPressed: () {
                                 s.error = null;
@@ -269,8 +275,91 @@ class _FigmaAppState extends FigmaActionHost
 
   @override
   Future<void> action(DesignNode n) async {
+    try {
+      await dispatch(n);
+    } catch (e) {
+      s.error = AppState.readableError(e);
+      toast(s.error!);
+      s.update();
+    }
+  }
+
+  Future<void> dispatch(DesignNode n) async {
+    if (s.busy || n.values['disabled'] == true) return;
     final label = n.plainText.trim().replaceAll(RegExp(r'\s+'), ' ');
     final path = ancestors(n.id);
+    if (n.values['action'] == 'cv-link') {
+      await run(() async {
+        final path = n.values['storagePath'];
+        if (path == null) throw StateError('CV belum tersedia.');
+        await openLink(await s.repo.signedUrl('cv-documents', path));
+      });
+      return;
+    }
+    if (n.values['action'] == 'gallery') {
+      await showGallery(n);
+      return;
+    }
+    if (n.values['action'] == 'link') {
+      await openLink(n.values['url']);
+      return;
+    }
+    if (s.screen.startsWith('PRT-') &&
+        n.name == 'div.iconbtn' &&
+        (path.any((x) => x.name == 'div.acts') || n.baseId == '2481:10207')) {
+      if (s.screen == 'PRT-01') {
+        s.selected.remove('portfolio');
+        s.forms.remove('PRT-03');
+        pendingFiles.remove('portfolio-files');
+        s.draftUploads.remove('portfolio-files');
+        await s.go('PRT-03');
+      } else if (s.screen == 'PRT-02') {
+        final row = s.selected['portfolio'];
+        if (row == null || row['user_id'] != s.repo.uid) return;
+        await s.go(n.baseId == '2481:10356' ? 'PRT-04' : 'PRT-05');
+      }
+      return;
+    }
+    if (s.screen == 'HOME-02') {
+      if (label.startsWith('Belum dibaca') || label == 'Semua') {
+        await s.chooseCategory(label == 'Semua' ? label : 'Belum dibaca');
+        return;
+      }
+      if (label == 'Muat notifikasi lainnya') {
+        await s.moreNotifications();
+        return;
+      }
+      if (label == 'Terima' || label == 'Tolak') {
+        selectCard(n, 'notification');
+        await respond(label == 'Terima');
+        return;
+      }
+    }
+    if (s.screen == 'IKS-01' &&
+        path.any((x) => x.baseId == '2481:12650') &&
+        n.name == 'div.btn') {
+      await activityFilter();
+      return;
+    }
+    if (s.screen == 'MEN-02' && n.values['slotId'] != null) {
+      s.field('slot_id', n.values['slotId']);
+      s.update();
+      return;
+    }
+    if (s.screen == 'MEN-05' &&
+        ['Terima', 'Tolak', 'Selesaikan', 'Atur pertemuan'].contains(label)) {
+      await manageMentoring(label);
+      return;
+    }
+    if (s.screen == 'JOB-06' &&
+        ['Tinjau', 'Referensikan', 'Tolak'].contains(label)) {
+      await manageReferral(label);
+      return;
+    }
+    if (s.screen == 'HOME-01' && label == 'Lihat semua') {
+      await s.go('JOB-01');
+      return;
+    }
     if (path.any((x) => x.name == 'div.bnav')) {
       final nav = path
           .firstWhere(
@@ -327,6 +416,7 @@ class _FigmaAppState extends FigmaActionHost
       return;
     }
     if (n.name == 'div.upload' ||
+        path.any((x) => x.name == 'div.upload') ||
         label == 'Pilih file' ||
         label == 'Ganti' ||
         label == 'Ubah foto' ||
@@ -357,15 +447,35 @@ class _FigmaAppState extends FigmaActionHost
       await s.go('AUTH-05');
       return;
     }
-    if (s.screen == 'AUTH-07' && n.name == 'div.card') {
-      s.role = label.startsWith('Alumni') ? 'alumni' : 'mahasiswa';
+    if (s.screen == 'AUTH-07' &&
+        ['2481:6140', '2481:6153'].contains(n.baseId)) {
+      s.role = n.baseId == '2481:6153' ? 'alumni' : 'mahasiswa';
       s.update();
-      toast('Peran ${s.role} dipilih');
       return;
     }
     if (s.screen.startsWith('AUTH-')) {
       await authAction(label);
       return;
+    }
+    if (label == 'Batal') {
+      final bucket = s.screen.startsWith('PRT-')
+          ? 'portfolio-files'
+          : s.screen == 'IKS-03'
+          ? 'activity-photos'
+          : null;
+      if (bucket != null) {
+        pendingFiles.remove(bucket);
+        s.draftUploads.remove(bucket);
+      }
+      if ([
+        'PRT-03',
+        'PRT-04',
+        'IKS-03',
+        'MEN-02',
+        'JOB-03',
+      ].contains(s.screen)) {
+        s.forms.remove(s.screen);
+      }
     }
     if (label == 'Batal' ||
         label == 'Tetap masuk' ||
@@ -444,7 +554,7 @@ class _FigmaAppState extends FigmaActionHost
           'Aktivitas IKASI',
           'Update Profile',
         ].contains(label) ||
-        n.name == 'div.card' && s.screen == 'HOME-01') {
+        n.name == 'div.card' && s.screen == 'HOME-01' && n.recordId == null) {
       final route =
           label.startsWith('Direktori') || label == 'Explore Directory'
           ? 'DIR-03'
@@ -486,6 +596,8 @@ class _FigmaAppState extends FigmaActionHost
         final person = s.selected['person'];
         if (person == null) throw StateError('Pilih profil terlebih dahulu.');
         final r = await s.repo.connect(person['id']);
+        person['connection_status'] = r['status'];
+        s.update();
         toast(
           r['status'] == 'accepted'
               ? 'Sudah terhubung'
@@ -502,6 +614,9 @@ class _FigmaAppState extends FigmaActionHost
       return;
     }
     if (label == 'Tambah portofolio') {
+      s.forms.remove('PRT-03');
+      pendingFiles.remove('portfolio-files');
+      s.draftUploads.remove('portfolio-files');
       s.selected.remove('portfolio');
       await s.go('PRT-03');
       return;
@@ -514,10 +629,13 @@ class _FigmaAppState extends FigmaActionHost
       if (label == 'Hapus portofolio') {
         await run(() async {
           final row = s.selected['portfolio'];
-          if (row == null) return;
+          if (row == null || row['user_id'] != s.repo.uid) {
+            throw StateError('Pilih portofolio milikmu.');
+          }
           await s.repo.remove('portfolios', row['id']);
+          s.selected.remove('portfolio');
           s.changed('portfolios');
-          await s.go('PRT-01', replace: true);
+          await s.go('PRT-01', root: true);
         });
         return;
       }
@@ -559,11 +677,16 @@ class _FigmaAppState extends FigmaActionHost
       await cancelRequest('mentoring');
       return;
     }
-    if (label == 'Gabung Sesi') {
+    if (label == 'Gabung Sesi' &&
+        s.selected['mentoring']?['status'] == 'accepted') {
       await openLink(s.selected['mentoring']?['meeting_url']);
       return;
     }
     if (label == 'Post') {
+      if (!s.repo.demo && s.me['account_type'] != 'alumni') {
+        toast('Hanya alumni yang dapat memublikasikan lowongan.');
+        return;
+      }
       await s.go('JOB-07');
       return;
     }
@@ -668,7 +791,7 @@ class _FigmaAppState extends FigmaActionHost
           'Proyek',
           'Desain',
         ].contains(label)) {
-      s.category = label.startsWith('Semua') ? 'Semua' : label;
+      await s.chooseCategory(label.startsWith('Semua') ? 'Semua' : label);
       s.dirty.addAll([
         'mentors',
         'jobs',
@@ -680,7 +803,6 @@ class _FigmaAppState extends FigmaActionHost
       s.update();
       return;
     }
-    if (s.screen == 'HOME-02') await s.go('HOME-03');
   }
 
   @override
@@ -741,7 +863,9 @@ class _FigmaAppState extends FigmaActionHost
       return;
     }
     final next = {
-      'person': s.screen == 'DIR-01' ? 'DIR-02' : 'DIR-10',
+      'person': s.selected['person']?['account_type'] == 'mahasiswa'
+          ? 'DIR-02'
+          : 'DIR-10',
       'portfolio': 'PRT-02',
       'mentoring': 'MEN-05',
       'referral': 'JOB-06',
@@ -752,6 +876,9 @@ class _FigmaAppState extends FigmaActionHost
     }[kind];
     if (kind == 'person' && !s.repo.demo && s.selected['person'] != null) {
       final person = s.selected['person']!;
+      person['connection_status'] = (await s.repo.connectionState(
+        person['id'],
+      ))?['status'];
       person['education'] = await s.repo.profileDetails(
         person['id'],
         'education_history',
@@ -896,9 +1023,29 @@ class _FigmaAppState extends FigmaActionHost
       toast('Tautan tidak valid.');
       return;
     }
-    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+    try {
+      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        toast('Tautan tidak dapat dibuka.');
+      }
+    } catch (_) {
       toast('Tautan tidak dapat dibuka.');
     }
+  }
+
+  @override
+  Future<void> showGallery(DesignNode node) async {
+    final images = (node.values['images'] as List? ?? []).cast<String>();
+    if (images.isEmpty) {
+      toast('Belum ada gambar.');
+      return;
+    }
+    await showDialog(
+      context: ui,
+      builder: (_) => MediaViewer(
+        images: images,
+        initial: node.values['imageIndex'] as int? ?? 0,
+      ),
+    );
   }
 
   @override
@@ -915,9 +1062,7 @@ class _FigmaAppState extends FigmaActionHost
 
   @override
   void validatePassword(String v) {
-    if (v.length < 8 ||
-        !RegExp(r'[A-Za-z]').hasMatch(v) ||
-        !RegExp(r'\d').hasMatch(v)) {
+    if (!meetsPasswordLength(v) || !meetsPasswordComposition(v)) {
       throw StateError('Gunakan minimal 8 karakter, berisi huruf dan angka.');
     }
   }
@@ -957,7 +1102,7 @@ abstract class FigmaActionHost extends State<FigmaApp> {
   Future<void> recoverPassword();
   Future<void> saveAccount();
   Future<void> upload(DesignNode node);
-  Future<void> attachFiles(String bucket, String parent);
+  Future<List<JsonRow>> attachFiles(String bucket, String parent);
   Future<void> openCv({String? userId});
   Future<void> deleteCv();
   Future<bool> directoryAction(DesignNode n, String label);
@@ -973,6 +1118,10 @@ abstract class FigmaActionHost extends State<FigmaApp> {
   Future<void> openNotification();
   Future<void> respond(bool accept);
   Future<void> publishActivity();
+  Future<void> activityFilter();
+  Future<void> manageMentoring(String action);
+  Future<void> manageReferral(String action);
+  Future<void> showGallery(DesignNode node);
   List<DesignNode> ancestors(String id);
   Future<void> action(DesignNode n);
   void selectCard(DesignNode node, String kind);
@@ -999,7 +1148,7 @@ class ConfigMissing extends StatelessWidget {
           child: const Padding(
             padding: EdgeInsets.all(24),
             child: Text(
-              'Konfigurasi Supabase belum lengkap. Isi SUPABASE_URL dan SUPABASE_ANON_KEY pada config/supabase.json, lalu jalankan kembali aplikasi sesuai README.',
+              'Konfigurasi Supabase belum lengkap. Isi SUPABASE_URL dan SUPABASE_ANON_KEY pada konfigurasi aplikasi, lalu jalankan kembali.',
               style: TextStyle(fontSize: 18),
             ),
           ),

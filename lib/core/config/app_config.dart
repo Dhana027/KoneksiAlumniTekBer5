@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 class AppConfig {
-  static const mode = String.fromEnvironment('APP_MODE', defaultValue: 'auto');
+  static const mode = String.fromEnvironment('APP_MODE', defaultValue: 'live');
   static const url = String.fromEnvironment('SUPABASE_URL');
   static const key = String.fromEnvironment('SUPABASE_ANON_KEY');
   static const _redirect = String.fromEnvironment('AUTH_REDIRECT_URL');
@@ -14,7 +14,7 @@ class AppConfig {
     'INITIAL_SCREEN',
     defaultValue: 'AUTH-01',
   );
-  static bool get demo => mode == 'demo' || (mode == 'auto' && key.isEmpty);
+  static bool get demo => mode == 'demo';
   static bool get configured =>
       Uri.tryParse(url)?.scheme == 'https' &&
       key.isNotEmpty &&

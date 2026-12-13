@@ -4,7 +4,10 @@ extension AuthenticationProgressData on KoneksiRepository {
   Future<void> signIn(String email, String password) async {
     if (demo) {
       if (password == 'salah') {
-        throw const AuthException('Email atau kata sandi tidak sesuai.');
+        throw const AuthException(
+          'Invalid login credentials',
+          code: 'invalid_credentials',
+        );
       }
       demoSignedIn = true;
       return;

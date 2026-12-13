@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:intl/intl.dart';
 
 import '../../core/services/progress_repository.dart';
 import '../../core/figma/design_node.dart';
 import 'app_state.dart';
 import 'form_bindings.dart';
+part 'interaction_binding.dart';
 
 String str(dynamic v, [String fallback = '—']) =>
     v == null || v.toString().isEmpty ? fallback : v.toString();
@@ -124,7 +127,8 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
         '2481:9003': initials(r['full_name']),
         '2481:9006': str(r['full_name']),
         '2481:9008': roleCompany(r),
-        '2481:9010': 'Alumni · Angkatan ${str(r['entry_year'])}',
+        '2481:9010':
+            '${r['account_type'] == 'mahasiswa' ? 'Mahasiswa' : 'Alumni'} · Angkatan ${str(r['entry_year'])}',
         '2481:9012': skills.join(' · '),
       };
     case 'MEN-01':
@@ -139,7 +143,7 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
     case 'PRT-01':
       return {
         '2481:10233': str(r['title']),
-        '2481:10238': str(r['project_role']),
+        '2481:10238': str(r['category'], 'Lainnya'),
         '2481:10240': str(r['started_on'], '').split('-').first,
         '2481:10242': str(r['description']),
       };
@@ -153,7 +157,13 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
       };
     case 'IKS-01':
       return {
-        '2481:12689': str(r['category']),
+        '2481:12689':
+            const {
+              'seminar': 'Seminar',
+              'workshop': 'Workshop',
+              'career': 'Career',
+            }[r['category']] ??
+            str(r['category']),
         '2481:12691': '${(r['activity_photos'] as List? ?? []).length} foto',
         '2481:12694': str(r['title']),
         '2481:12708': date(r['starts_at']),
@@ -205,7 +215,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
           [],
     );
   }
-  if (binding != null && (live || s.dirty.contains(binding.key))) {
+  if (binding != null) {
     var rows = s.data[binding.key] ?? <JsonRow>[];
     if (binding.key == 'directory') {
       rows = s.directoryResults();
@@ -216,7 +226,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
             .where((r) => r.values.join(' ').toLowerCase().contains(q))
             .toList();
       }
-      if (s.category != 'Semua') {
+      if (s.category != 'Semua' && binding.key != 'notifications') {
         final cat = s.category.toLowerCase();
         rows = rows
             .where(
@@ -236,10 +246,19 @@ DesignNode bindScreen(AppState s, DesignNode root) {
                   ? r['status'] == 'in_review'
                   : cat == 'direferensikan'
                   ? r['status'] == 'approved'
+                  : cat == 'proyek'
+                  ? !RegExp(r'ui|ux|desain|design|figma')
+                        .hasMatch(r.values.join(' ').toLowerCase())
+                  : cat == 'desain'
+                  ? RegExp(r'ui|ux|desain|design|figma')
+                        .hasMatch(r.values.join(' ').toLowerCase())
                   : r.values.join(' ').toLowerCase().contains(cat),
             )
             .toList();
       }
+    }
+    if (binding.key == 'notifications' && s.category == 'Belum dibaca') {
+      rows = rows.where((r) => r['read_at'] == null).toList();
     }
     final count = rows.length;
     if (s.screen == 'DIR-01') {
@@ -259,7 +278,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
       for (final r in rows) {
         final text = cardText(b.source, r, s);
         final rid = str(r['id'] ?? r['user_id']);
-        final card = template
+        var card = template
             .map((n) {
               final patch = <String, dynamic>{
                 'id': '${n.baseId}@$rid',
@@ -268,8 +287,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
               };
               if (text.containsKey(n.baseId)) patch['text'] = text[n.baseId];
               if (n.values['asset'] != null &&
-                  !n.values['asset'].toString().endsWith('.svg') &&
-                  live) {
+                  !n.values['asset'].toString().endsWith('.svg')) {
                 patch['asset'] = null;
                 patch['remoteImage'] = r['_image'];
                 patch['initials'] = initials(r['full_name'] ?? r['title']);
@@ -277,6 +295,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
               return n.copy(values: patch);
             })
             .copy(values: {'y': y, 'x': old.first.x});
+        if (b.key == 'notifications') card = notificationCard(card, r);
         replacements.add(card);
         y += card.height + 16;
       }
@@ -369,58 +388,12 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     );
   }
 
-  if (live && s.screen == 'HOME-01') {
-    final current = s.me;
-    final percentage =
-        ([
-          current['full_name'],
-          current['bio'],
-          current['city'],
-          current['job_title'],
-          current['avatar_path'],
-        ].where((v) => v != null && v.toString().isNotEmpty).length *
-        20);
+  if (s.screen == 'HOME-01') {
+    final percentage = s.profileCompletion;
     overrides.addAll({
-      '2481:6589':
-          'Halo, ${str(current['full_name'], 'Teman SI')} 👋\nSelamat datang di KonekSI',
+      '2481:6589': 'Halo, ${s.displayName} 👋\nSelamat datang di KonekSI',
       '2481:6611': '$percentage%',
     });
-    final content = root.children
-        .where((n) => n.name == 'div.content')
-        .firstOrNull;
-    if (content != null) {
-      final heading = content.children
-          .where((n) => n.plainText.contains('Job Referral Highlights'))
-          .firstOrNull;
-      if (heading != null) {
-        final keep = content.children.where((n) => n.y <= heading.y).toList();
-        final template = s.catalog['JOB-01'].find('2481:11715')!;
-        var y = heading.y + heading.height + 16;
-        for (final job in (s.data['jobs'] ?? <JsonRow>[]).take(2)) {
-          final text = cardText('JOB-01', job, s);
-          keep.add(
-            template
-                .map(
-                  (n) => n.copy(
-                    values: {
-                      'id': '${n.baseId}@${job['id']}',
-                      'recordId': job['id'],
-                      'recordKind': 'job',
-                      if (text.containsKey(n.baseId)) 'text': text[n.baseId],
-                    },
-                  ),
-                )
-                .copy(values: {'x': 16.0, 'y': y}),
-          );
-          y += template.height + 16;
-        }
-        root = root.map(
-          (n) => n.baseId == content.baseId
-              ? n.copy(values: {'h': y + 16}, children: keep)
-              : n,
-        );
-      }
-    }
   }
   if ((live || s.dirty.contains('cv_documents')) && s.screen == 'ACC-07') {
     final cv = (s.data['cv_documents'] ?? []).firstOrNull;
@@ -482,7 +455,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
           : 'Dari CV & Dokumen',
     });
   }
-  if (live && s.screen == 'HOME-03') {
+  if (s.screen == 'HOME-03') {
     final notice = s.selected['notification'] ?? {};
     final request = s.selected['mentoring'] ?? {};
     overrides.addAll({
@@ -500,20 +473,20 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     });
   }
 
-  if ((live || s.dirty.contains('profiles')) && s.screen.startsWith('ACC-')) {
+  if (s.screen.startsWith('ACC-')) {
     overrides.addAll({
-      '2481:7260': str(me['full_name']),
+      '2481:7260': s.displayName,
       '2481:7257': initials(me['full_name']),
       '2481:7262': str(me['job_title']),
-      '2481:7264':
-          '${str(me['account_type'])} ${str(me['graduation_year'] ?? me['entry_year'])}',
+      '2481:7264': s.academicDescription,
       '2481:7276': str(s.repo.client?.auth.currentUser?.email ?? me['email']),
       '2481:7285': str(me['phone']),
       '2481:7295': str(me['city']),
       '2481:7300': str(me['bio']),
-      '2481:7081': str(me['full_name']),
-      '2481:7083':
-          '${str(me['account_type'])} · ${str(me['graduation_year'] ?? me['entry_year'])}',
+      '2481:7081': s.displayName,
+      '2481:7083': s.academicDescription,
+      '2481:7089': s.emailVerified ? 'Email terverifikasi' : 'Belum verifikasi',
+      '2481:7092': 'Profil ${s.profileCompletion}% lengkap',
     });
   }
   final p = s.selected['person'];
@@ -540,7 +513,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
       '2481:8771': at(skills, 4),
       '2481:8773': at(skills, 5),
     });
-    if (live) {
+    {
       final ex = (p['experiences'] as List? ?? [])
           .map((e) => Map<String, dynamic>.from(e))
           .toList();
@@ -622,11 +595,11 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     overrides.addAll({
       '2481:10382': str(pr['title']),
       '2481:10384': str(pr['description']),
-      '2481:10378': str(pr['project_role']),
+      '2481:10378': str(pr['category'], 'Lainnya'),
       '2481:10380': '${date(pr['started_on'])} — ${date(pr['finished_on'])}',
       '2481:10391': str(pr['project_role']),
-      '2481:10396': '—',
-      '2481:10401': strings(pr['technologies']).join(', '),
+      '2481:10396': str(pr['team']),
+      '2481:10401': strings(pr['tools']).join(', '),
       '2481:10406': pr['is_published'] == true ? 'Dipublikasikan' : 'Draf',
       '2481:10419': at(strings(pr['technologies']), 0),
       '2481:10421': at(strings(pr['technologies']), 1),
@@ -638,7 +611,13 @@ DesignNode bindScreen(AppState s, DesignNode root) {
   if (act != null && s.screen == 'IKS-02') {
     overrides.addAll({
       '2481:12853': str(act['title']),
-      '2481:12851': str(act['category']),
+      '2481:12851':
+          const {
+            'seminar': 'Seminar',
+            'workshop': 'Workshop',
+            'career': 'Career',
+          }[act['category']] ??
+          str(act['category']),
       '2481:12868': date(act['starts_at']),
       '2481:12873': DateTime.tryParse(str(act['starts_at'])) == null
           ? '—'
@@ -701,8 +680,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     if (overrides.containsKey(n.baseId)) {
       return n.copy(values: {'text': overrides[n.baseId]});
     }
-    if (live &&
-        n.values['asset'] != null &&
+    if (n.values['asset'] != null &&
         !n.values['asset'].toString().endsWith('.svg')) {
       final self = n.name == 'budi_santoso.jpg' || n.name == 'nadia_putri.jpg';
       final detailPerson =
@@ -734,36 +712,5 @@ DesignNode bindScreen(AppState s, DesignNode root) {
 
     return n;
   });
-  if (s.screen == 'AUTH-11') {
-    final email = s.verificationEmail;
-    root = root.map(
-      (n) => n.baseId == '2481:6475'
-          ? n.copy(
-              values: {
-                'text': email.isEmpty
-                    ? 'Klik tautan verifikasi di email pendaftaranmu. Setelah berhasil, kamu akan masuk ke Beranda.'
-                    : 'Email verifikasi dikirim ke $email. Klik tautan di email untuk masuk ke Beranda.',
-              },
-            )
-          : n,
-    );
-  }
-  if (s.screen.startsWith('AUTH-')) {
-    root = root.map(
-      (n) => n.text?.contains('nadia.putri@example.com') == true
-          ? n.copy(
-              values: {
-                'text': n.text!.replaceAll(
-                  'nadia.putri@example.com',
-                  s.value(
-                    'email',
-                    on: s.screen == 'AUTH-06' ? 'AUTH-05' : 'AUTH-10',
-                  ),
-                ),
-              },
-            )
-          : n,
-    );
-  }
-  return root;
+  return bindFunctionality(s, root);
 }

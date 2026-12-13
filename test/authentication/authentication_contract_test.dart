@@ -39,6 +39,37 @@ void main() {
     },
   );
   test(
+    'Sign-up sends the manual alumni year and Inovasi Digital code',
+    () async {
+      final api = ApiHarness((req) {
+        expect(req.url.path, '/auth/v1/signup');
+        final data = body(req);
+        expect(data['data']['account_type'], 'alumni');
+        expect(data['data']['department_code'], 'ID');
+        expect(data['data']['graduation_year'], '2018');
+        return reply({
+          'id': selfId,
+          'email': 'nadia@example.com',
+          'created_at': '2026-01-01T00:00:00Z',
+          'aud': 'authenticated',
+          'app_metadata': {},
+          'user_metadata': data['data'],
+        });
+      }, authFlowType: SupabaseService.authOptions.authFlowType);
+      addTearDown(api.close);
+      expect(
+        await api.repo.signUp('nadia@example.com', 'Demo12345', {
+          'full_name': 'Nadia Putri',
+          'account_type': 'alumni',
+          'department_code': 'ID',
+          'graduation_year': '2018',
+        }),
+        false,
+      );
+      expect(api.requests, hasLength(1));
+    },
+  );
+  test(
     'Resend uses the registered email and the application redirect',
     () async {
       final api = ApiHarness((req) {

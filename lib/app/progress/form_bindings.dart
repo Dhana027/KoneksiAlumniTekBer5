@@ -1,3 +1,8 @@
+bool meetsPasswordLength(String password) => password.length >= 8;
+
+bool meetsPasswordComposition(String password) =>
+    RegExp(r'[A-Za-z]').hasMatch(password) && RegExp(r'\d').hasMatch(password);
+
 /// Urutan field mengikuti layer setiap form dalam Figma final.
 const formFields = <String, List<String>>{
   'AUTH-03': ['email', 'password'],
@@ -6,7 +11,7 @@ const formFields = <String, List<String>>{
   'AUTH-08': ['full_name', 'nrp', 'entry_year', 'department_code'],
   'AUTH-09': ['full_name', 'nrp', 'graduation_year', 'department_code'],
   'AUTH-10': ['email', 'password', 'confirm_password'],
-  'ACC-03': ['full_name', 'phone', 'city', 'bio'],
+  'ACC-03': ['full_name', 'phone', 'city', 'bio', 'skills'],
   'ACC-04': [
     'department_code',
     'graduation_year',
@@ -39,6 +44,9 @@ const formFields = <String, List<String>>{
     'project_role',
     'description',
     'project_url',
+    'team',
+    'tools',
+    'technologies',
   ],
   'PRT-04': [
     'title',
@@ -48,6 +56,9 @@ const formFields = <String, List<String>>{
     'project_role',
     'description',
     'project_url',
+    'team',
+    'tools',
+    'technologies',
   ],
   'MEN-01': ['keyword'],
   'MEN-02': ['goals', 'topic', 'preparation', 'slot_id', 'availability_notes'],
