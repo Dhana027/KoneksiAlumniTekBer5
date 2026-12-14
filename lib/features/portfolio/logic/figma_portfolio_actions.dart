@@ -36,8 +36,6 @@ mixin PortfolioActions on FigmaActionHost {
             : s.value('category'),
         'team': team,
         'tools': tools,
-        // Kolom `technologies` hanya berisi keahlian; kategori disimpan di
-        // kolom `category` sendiri.
         'technologies': skills,
         'is_published': old?['is_published'] ?? false,
       };
@@ -108,8 +106,6 @@ mixin PortfolioActions on FigmaActionHost {
       .toSet()
       .toList();
 
-  /// Memecah isian berpemisah koma dan membatasi jumlah serta panjang item
-  /// agar sesuai constraint database.
   List<String> _limitedList(String label, String value) {
     final items = commaValues(value);
     if (items.length > 20) {
@@ -121,13 +117,11 @@ mixin PortfolioActions on FigmaActionHost {
     return items;
   }
 
-  /// Membuang gambar yang belum disimpan agar tidak terbawa ke portofolio lain.
   void clearPortfolioDraft() {
     pendingFiles.remove('portfolio-files');
     s.draftUploads.remove('portfolio-files');
   }
 
-  /// Ikon (+) / tombol "Tambah portofolio": selalu form kosong.
   Future<void> openCreatePortfolio() async {
     clearPortfolioDraft();
     s.selected.remove('portfolio');
@@ -135,8 +129,6 @@ mixin PortfolioActions on FigmaActionHost {
     await s.go('PRT-03');
   }
 
-  /// Membuka Edit (PRT-04) atau Konfirmasi Hapus (PRT-05) untuk portofolio
-  /// yang sedang dipilih di Detail Portofolio.
   Future<void> openPortfolioAction(String target) async {
     final row = s.selected['portfolio'];
     if (row == null || row['id'] == null) {
@@ -151,7 +143,6 @@ mixin PortfolioActions on FigmaActionHost {
     await s.go(target);
   }
 
-  /// Menghapus portofolio yang dipilih beserta file Storage-nya.
   Future<void> deleteSelectedPortfolio() async {
     await run(() async {
       final row = s.selected['portfolio'];

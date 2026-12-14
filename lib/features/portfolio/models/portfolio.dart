@@ -1,8 +1,3 @@
-/// Satu item portofolio milik pengguna (tabel `public.portfolios`).
-///
-/// Kolom yang dipakai sesuai SQL: id, user_id, title, description,
-/// project_role, project_url, started_on, finished_on, category, team,
-/// tools, technologies (keahlian), is_published, is_featured, created_at.
 class Portfolio {
   final String id;
   final String userId;
@@ -16,7 +11,6 @@ class Portfolio {
   final String? team;
   final List<String> tools;
 
-  /// Keahlian yang digunakan (kolom `technologies`, tanpa kategori).
   final List<String> technologies;
   final bool isPublished;
   final bool isFeatured;
@@ -53,8 +47,6 @@ class Portfolio {
         .map((item) => item.toString())
         .toList();
     var category = (map['category'] as String?)?.trim() ?? '';
-    // Data lama: kategori disimpan sebagai elemen pertama `technologies`
-    // dan kolom `category` belum ada. Pisahkan tanpa membuang keahlian.
     if (!map.containsKey('category') &&
         technologies.isNotEmpty &&
         _knownCategories.contains(technologies.first)) {
@@ -89,17 +81,12 @@ class Portfolio {
     return null;
   }
 
-  /// Label kategori pada kartu (UI/UX, Web Dev, Data, ...), dari kolom
-  /// `category`. Kategori tidak lagi diambil dari daftar keahlian.
   String? get categoryLabel => category.isEmpty ? null : category;
 
-  /// Tahun yang tampil di kartu: tahun mulai proyek, atau tahun dibuat.
   int get displayYear => (startedOn ?? createdAt).year;
 
-  /// Daftar keahlian untuk chip di screen detail (seluruh `technologies`).
   List<String> get skillLabels => technologies;
 
-  /// Periode proyek, misalnya "Feb — Mei 2025". Null jika tanggal kosong.
   String? get periodLabel {
     final start = startedOn;
     final end = finishedOn;
@@ -114,15 +101,12 @@ class Portfolio {
     return '$startMonth ${start.year} — $endMonth ${end.year}';
   }
 
-  /// Status proyek diturunkan dari tanggal: ada tanggal selesai berarti
-  /// "Selesai", hanya ada tanggal mulai berarti "Berjalan".
   String? get statusLabel {
     if (finishedOn != null) return 'Selesai';
     if (startedOn != null) return 'Berjalan';
     return null;
   }
 
-  /// Tautan proyek tanpa awalan http(s), misalnya "figma.com/file/konek-si".
   String? get displayProjectUrl {
     final url = projectUrl?.trim();
     if (url == null || url.isEmpty) return null;
@@ -135,10 +119,6 @@ class Portfolio {
   ];
 }
 
-/// Filter pada screen Portofolio saya (chip Semua / Proyek / Desain).
-///
-/// "Desain" ditentukan dari kategori, keahlian, peran, atau judul. Selain itu
-/// dianggap "Proyek". Ubah `_designKeywords` jika kelompok menyepakati aturan lain.
 enum PortfolioFilter {
   all('Semua'),
   project('Proyek'),

@@ -3,7 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/portfolio.dart';
 import '../models/portfolio_draft.dart';
 
-/// Error yang pesannya aman ditampilkan langsung ke pengguna.
 class PortfolioException implements Exception {
   final String message;
 
@@ -13,9 +12,6 @@ class PortfolioException implements Exception {
   String toString() => message;
 }
 
-/// Akses data portofolio ke Supabase (tabel `public.portfolios` dan
-/// `public.portfolio_files`, bucket privat `portfolios`).
-/// Screen tidak boleh memanggil Supabase langsung, cukup lewat repository ini.
 class PortfolioRepository {
   static const String _portfolioColumns =
       'id, user_id, title, description, project_role, project_url, '
@@ -25,7 +21,6 @@ class PortfolioRepository {
   static const String _storageBucket = 'portfolios';
   static const List<String> _imageMimeTypes = ['image/jpeg', 'image/png'];
 
-  /// Masa berlaku signed URL gambar, dalam detik.
   static const int _signedUrlSeconds = 3600;
 
   final SupabaseClient _client;
@@ -33,9 +28,6 @@ class PortfolioRepository {
   PortfolioRepository({SupabaseClient? client})
     : _client = client ?? Supabase.instance.client;
 
-  /// Mengambil portofolio milik pengguna yang sedang login, terbaru dulu.
-  /// Akses dibatasi RLS di database, filter user_id hanya untuk memastikan
-  /// yang tampil hanya milik sendiri.
   Future<List<Portfolio>> fetchMyPortfolios() async {
     final userId = _client.auth.currentUser?.id;
     if (userId == null) {
@@ -59,8 +51,6 @@ class PortfolioRepository {
     }
   }
 
-  /// Mengambil satu portofolio berdasarkan id.
-  /// Mengembalikan null jika tidak ditemukan (misalnya sudah dihapus).
   Future<Portfolio?> fetchPortfolioById(String portfolioId) async {
     try {
       final row = await _client
@@ -79,9 +69,6 @@ class PortfolioRepository {
     }
   }
 
-  /// Mengambil gambar portofolio (JPEG/PNG) sebagai signed URL berumur pendek,
-  /// berurutan sesuai kolom `position`. Bucket `portfolios` bersifat privat,
-  /// jadi URL publik tidak dipakai.
   Future<List<String>> fetchPortfolioImageUrls(String portfolioId) async {
     try {
       final rows = await _client
@@ -102,13 +89,6 @@ class PortfolioRepository {
     }
   }
 
-  /// Menyimpan portofolio baru beserta gambarnya.
-  ///
-  /// Urutan: (1) insert baris `portfolios`, (2) unggah tiap gambar ke bucket
-  /// `portfolios` dengan path `{user_id}/{portfolio_id}/{nama_file}`, (3) insert
-  /// metadata ke `portfolio_files`. Jika ada langkah gagal, file yang sudah
-  /// terunggah dan baris portofolio dibersihkan kembali.
-  /// Mengembalikan id portofolio yang baru dibuat.
   Future<String> createPortfolio({
     required PortfolioDraft draft,
     List<PortfolioImageUpload> images = const [],
@@ -135,8 +115,6 @@ class PortfolioRepository {
             'team': draft.team,
             'tools': draft.tools ?? const <String>[],
             'technologies': draft.technologies,
-            // Sesuai teks di desain: proyek yang ditambahkan tampil di profil
-            // dan Talent Pool.
             'is_published': true,
           })
           .select('id')
@@ -187,10 +165,6 @@ class PortfolioRepository {
     }
   }
 
-  /// Memperbarui portofolio yang sudah ada. Jika [newCover] diisi, gambar
-  /// sampul (gambar pertama pada `portfolio_files`) diganti.
-  ///
-  /// Kolom `is_published` dan `is_featured` tidak diubah di sini.
   Future<void> updatePortfolio({
     required String portfolioId,
     required PortfolioDraft draft,
@@ -250,12 +224,6 @@ class PortfolioRepository {
     }
   }
 
-  /// Menghapus satu portofolio milik pengguna yang sedang login.
-  ///
-  /// Baris `portfolio_files` ikut terhapus otomatis (on delete cascade),
-  /// sedangkan file di bucket `portfolios` dihapus saat baris induk
-  /// masih ada agar lolos kebijakan Storage. Hanya portofolio dengan [portfolioId] ini
-  /// yang terhapus.
   Future<void> deletePortfolio(String portfolioId) async {
     final userId = _client.auth.currentUser?.id;
     if (userId == null) {
@@ -265,7 +233,6 @@ class PortfolioRepository {
     var storagePaths = <String>[];
 
     try {
-      // Path file dicatat dulu, karena barisnya hilang bersama portofolio.
       final fileRows = await _client
           .from('portfolio_files')
           .select('storage_path')
@@ -274,7 +241,6 @@ class PortfolioRepository {
           .map((row) => row['storage_path'] as String)
           .toList();
 
-      // Delete while the parent still exists: Storage policy checks portfolio ownership.
       if (storagePaths.isNotEmpty) {
         await _client.storage.from(_storageBucket).remove(storagePaths);
       }
@@ -301,9 +267,6 @@ class PortfolioRepository {
     }
   }
 
-  /// Mengganti gambar sampul: unggah file baru, perbarui baris
-  /// `portfolio_files` pertama (atau buat baru jika belum ada), lalu hapus
-  /// file lama dari Storage.
   Future<void> _replaceCover({
     required String userId,
     required String portfolioId,
@@ -352,7 +315,6 @@ class PortfolioRepository {
             .eq('id', existing['id'] as String);
       }
     } catch (_) {
-      // Metadata gagal disimpan: hapus file baru agar tidak jadi file yatim.
       await _removeStorageObjects([newPath]);
       rethrow;
     }
@@ -366,13 +328,9 @@ class PortfolioRepository {
     try {
       await _client.storage.from(_storageBucket).remove(paths);
     } catch (_) {
-      // Penghapusan file gagal: tidak memengaruhi hasil yang dilihat pengguna.
     }
   }
 
-  /// Membersihkan data setengah jadi jika penyimpanan gagal di tengah jalan.
-  /// Menghapus baris `portfolios` otomatis menghapus baris `portfolio_files`
-  /// (on delete cascade), sedangkan objek Storage dihapus manual.
   Future<void> _rollbackCreate(
     String? portfolioId,
     List<String> uploadedPaths,
@@ -385,26 +343,21 @@ class PortfolioRepository {
         await _client.from('portfolios').delete().eq('id', portfolioId);
       }
     } catch (_) {
-      // Pembersihan gagal: abaikan, error utama tetap dilaporkan ke pengguna.
     }
   }
 
   String _friendlyDatabaseMessage(PostgrestException error) {
-    // 23514 = check constraint (tautan harus http/https, tanggal selesai
-    // tidak boleh sebelum tanggal mulai, judul 1-200 karakter).
     if (error.code == '23514') {
       return 'Data portofolio belum valid. Periksa kembali isianmu.';
     }
     return error.message;
   }
 
-  /// Format tanggal untuk kolom `date`, misalnya 2025-02-01.
   String? _toDateString(DateTime? date) {
     if (date == null) return null;
     return date.toIso8601String().split('T').first;
   }
 
-  /// Nama file untuk kolom `file_name` (1-255 karakter).
   String _safeFileName(String name, int position, String extension) {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return 'gambar_$position.$extension';
