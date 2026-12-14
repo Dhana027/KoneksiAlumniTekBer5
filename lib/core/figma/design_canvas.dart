@@ -244,10 +244,17 @@ class NodeWidget extends StatelessWidget {
       );
     }
     if (n.name == 'gallery') {
-      return DesignGallery(
+      final gallery = DesignGallery(
         images: (n.values['images'] as List? ?? []).cast<String>(),
         onOpen: (index) => onAction(n.copy(values: {'imageIndex': index})),
       );
+      final galleryRadius = (n.values['radius'] as num? ?? 0).toDouble();
+      return galleryRadius > 0
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(galleryRadius),
+              child: gallery,
+            )
+          : gallery;
     }
     if (n.name == 'thumbnails') {
       final images = (n.values['images'] as List? ?? []).cast<String>();

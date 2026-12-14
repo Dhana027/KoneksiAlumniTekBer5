@@ -304,20 +304,21 @@ class _FigmaAppState extends FigmaActionHost
       await openLink(n.values['url']);
       return;
     }
-    if (s.screen.startsWith('PRT-') &&
+    // Daftar Portofolio: ikon (+) langsung membuka form Tambah Portofolio.
+    if (s.screen == 'PRT-01' &&
         n.name == 'div.iconbtn' &&
-        (path.any((x) => x.name == 'div.acts') || n.baseId == '2481:10207')) {
-      if (s.screen == 'PRT-01') {
-        s.selected.remove('portfolio');
-        s.forms.remove('PRT-03');
-        pendingFiles.remove('portfolio-files');
-        s.draftUploads.remove('portfolio-files');
-        await s.go('PRT-03');
-      } else if (s.screen == 'PRT-02') {
-        final row = s.selected['portfolio'];
-        if (row == null || row['user_id'] != s.repo.uid) return;
-        await s.go(n.baseId == '2481:10356' ? 'PRT-04' : 'PRT-05');
-      }
+        n.baseId == '2481:10207') {
+      await openCreatePortfolio();
+      return;
+    }
+    // Detail Portofolio: pensil -> Edit, sampah -> Konfirmasi Hapus.
+    // Keduanya memakai portofolio yang sedang dibuka (s.selected['portfolio']).
+    if (s.screen == 'PRT-02' &&
+        n.name == 'div.iconbtn' &&
+        path.any((x) => x.name == 'div.acts')) {
+      await openPortfolioAction(
+        n.baseId == '2481:10360' ? 'PRT-05' : 'PRT-04',
+      );
       return;
     }
     if (s.screen == 'HOME-02') {
@@ -408,6 +409,7 @@ class _FigmaAppState extends FigmaActionHost
     }
     if (path.any((x) => x.name == 'div.back') &&
         (n.name == 'div.back' || n.name == 'div.iconbtn')) {
+      if (['PRT-03', 'PRT-04'].contains(s.screen)) clearPortfolioDraft();
       await s.back();
       return;
     }
@@ -613,12 +615,8 @@ class _FigmaAppState extends FigmaActionHost
       await chat();
       return;
     }
-    if (label == 'Tambah portofolio') {
-      s.forms.remove('PRT-03');
-      pendingFiles.remove('portfolio-files');
-      s.draftUploads.remove('portfolio-files');
-      s.selected.remove('portfolio');
-      await s.go('PRT-03');
+    if (label == 'Tambah portofolio' && s.screen == 'PRT-01') {
+      await openCreatePortfolio();
       return;
     }
     if (s.screen.startsWith('PRT-')) {
@@ -626,26 +624,8 @@ class _FigmaAppState extends FigmaActionHost
         await savePortfolio();
         return;
       }
-      if (label == 'Hapus portofolio') {
-        await run(() async {
-          final row = s.selected['portfolio'];
-          if (row == null || row['user_id'] != s.repo.uid) {
-            throw StateError('Pilih portofolio milikmu.');
-          }
-          await s.repo.remove('portfolios', row['id']);
-          s.selected.remove('portfolio');
-          s.changed('portfolios');
-          await s.go('PRT-01', root: true);
-        });
-        return;
-      }
-      if (n.name == 'div.iconbtn' &&
-          ancestors(n.id).any((x) => x.name == 'div.appbar')) {
-        if (n.x < 40 && n.baseId == '2481:10356') {
-          await s.go('PRT-04');
-        } else {
-          await showPortfolioMenu();
-        }
+      if (label == 'Hapus portofolio' && s.screen == 'PRT-05') {
+        await deleteSelectedPortfolio();
         return;
       }
       if (label.contains('figma.com') || label == 'Tautan proyek') {
@@ -808,6 +788,9 @@ class _FigmaAppState extends FigmaActionHost
   @override
   void selectCard(DesignNode node, String kind) {
     var row = s.record(kind, node.recordId);
+    // Kartu portofolio selalu membawa ID-nya sendiri. Jika ID itu tidak
+    // ditemukan, jangan diam-diam memilih portofolio lain berdasarkan urutan.
+    if (row == null && kind == 'portfolio' && node.recordId != null) return;
     if (row == null) {
       final cfg = lists[s.screen];
       final path = ancestors(node.id);
@@ -1108,7 +1091,6 @@ abstract class FigmaActionHost extends State<FigmaApp> {
   Future<bool> directoryAction(DesignNode n, String label);
   Future<void> chat();
   Future<void> savePortfolio();
-  Future<void> showPortfolioMenu();
   Future<void> submitMentoring();
   Future<void> cancelRequest(String kind);
   Future<void> mentorRegistration();

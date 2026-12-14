@@ -355,9 +355,8 @@ class KoneksiRepository {
         !['png', 'jpg', 'jpeg'].contains(ext)) {
       throw StateError('Pilih JPG/PNG.');
     }
-    if (actual == 'portfolios' &&
-        !['pdf', 'png', 'jpg', 'jpeg'].contains(ext)) {
-      throw StateError('Portofolio mendukung PDF/JPG/PNG.');
+    if (actual == 'portfolios' && !['png', 'jpg', 'jpeg'].contains(ext)) {
+      throw StateError('Gambar portofolio harus berformat JPG atau PNG.');
     }
     if (['portfolios', 'activity-photos'].contains(actual) &&
         parentId == null) {

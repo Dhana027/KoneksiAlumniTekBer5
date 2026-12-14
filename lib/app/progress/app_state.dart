@@ -349,6 +349,7 @@ class AppState extends ChangeNotifier {
       if (row['avatar_path'] != null) {
         row['_image'] = avatars[row['avatar_path']];
       }
+      if (key == 'portfolios') normalizePortfolio(row);
       if (child == null) continue;
       final files =
           (row[child] as List? ?? [])

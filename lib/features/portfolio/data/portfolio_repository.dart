@@ -19,8 +19,8 @@ class PortfolioException implements Exception {
 class PortfolioRepository {
   static const String _portfolioColumns =
       'id, user_id, title, description, project_role, project_url, '
-      'started_on, finished_on, technologies, is_published, '
-      'is_featured, created_at';
+      'started_on, finished_on, category, team, tools, technologies, '
+      'is_published, is_featured, created_at';
 
   static const String _storageBucket = 'portfolios';
   static const List<String> _imageMimeTypes = ['image/jpeg', 'image/png'];
@@ -131,6 +131,9 @@ class PortfolioRepository {
             'project_url': draft.projectUrl,
             'started_on': _toDateString(draft.startedOn),
             'finished_on': _toDateString(draft.finishedOn),
+            'category': draft.category,
+            'team': draft.team,
+            'tools': draft.tools ?? const <String>[],
             'technologies': draft.technologies,
             // Sesuai teks di desain: proyek yang ditambahkan tampil di profil
             // dan Talent Pool.
@@ -208,6 +211,9 @@ class PortfolioRepository {
             'project_url': draft.projectUrl,
             'started_on': _toDateString(draft.startedOn),
             'finished_on': _toDateString(draft.finishedOn),
+            'category': draft.category,
+            if (draft.team != null) 'team': draft.team,
+            if (draft.tools != null) 'tools': draft.tools,
             'technologies': draft.technologies,
           })
           .eq('id', portfolioId)

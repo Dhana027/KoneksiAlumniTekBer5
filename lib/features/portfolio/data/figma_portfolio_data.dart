@@ -24,29 +24,31 @@ extension PortfolioProgressData on KoneksiRepository {
                   .single(),
       );
     }
-    final tech = (row['technologies'] as List? ?? [])
-        .map((v) => v.toString())
-        .toList();
-    final draft = PortfolioDraft(
-      title: row['title'] ?? '',
-      description: row['description'] ?? '',
-      category: tech.firstOrNull ?? 'Lainnya',
-      skills: tech.skip(1).toList(),
-      startedOn: DateTime.tryParse(row['started_on'] ?? ''),
-      finishedOn: DateTime.tryParse(row['finished_on'] ?? ''),
-      projectRole: row['project_role'],
-      projectUrl: row['project_url'],
-    );
-    final repository = PortfolioRepository(client: client);
-    final String target;
-    if (id == null) {
-      target = await repository.createPortfolio(draft: draft);
-    } else {
-      target = id;
-      await repository.updatePortfolio(portfolioId: target, draft: draft);
-    }
+    const fields = {
+      'title',
+      'description',
+      'project_role',
+      'project_url',
+      'started_on',
+      'finished_on',
+      'technologies',
+      'category',
+      'team',
+      'tools',
+      'is_published',
+      'is_featured',
+    };
+    row.removeWhere((k, v) => !fields.contains(k));
     return Map<String, dynamic>.from(
-      await client!.from('portfolios').select().eq('id', target).single(),
+      id == null
+          ? await client!.from('portfolios').insert(row).select().single()
+          : await client!
+                .from('portfolios')
+                .update(row)
+                .eq('id', id)
+                .eq('user_id', uid)
+                .select()
+                .single(),
     );
   }
 }

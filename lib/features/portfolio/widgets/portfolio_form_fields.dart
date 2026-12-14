@@ -52,8 +52,7 @@ class PortfolioFormData {
   factory PortfolioFormData.fromPortfolio(Portfolio portfolio) {
     return PortfolioFormData(
       title: portfolio.title,
-      category:
-          portfolio.technologies.isEmpty ? null : portfolio.technologies.first,
+      category: portfolio.category,
       startedOn: portfolio.startedOn,
       finishedOn: portfolio.finishedOn,
       role: portfolio.projectRole ?? '',
@@ -237,4 +236,4 @@ class PortfolioFormFields extends StatelessWidget {
       ],
     );
   }
-}
+}

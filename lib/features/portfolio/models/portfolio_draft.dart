@@ -26,7 +26,15 @@ class PortfolioDraft {
   final String? projectRole;
   final String? projectUrl;
 
+  /// Keahlian yang digunakan (kolom `technologies`). Kategori TIDAK lagi
+  /// dicampur ke daftar ini; kategori punya kolom `category` sendiri.
   final List<String> skills;
+
+  /// Nama/keterangan tim (kolom `team`). Null = tidak diubah saat update.
+  final String? team;
+
+  /// Daftar tools (kolom `tools`). Null = tidak diubah saat update.
+  final List<String>? tools;
 
   const PortfolioDraft({
     required this.title,
@@ -37,9 +45,11 @@ class PortfolioDraft {
     this.projectRole,
     this.projectUrl,
     this.skills = const [],
+    this.team,
+    this.tools,
   });
 
-  List<String> get technologies => [category, ...skills];
+  List<String> get technologies => skills;
 }
 
 class PortfolioImageUpload {

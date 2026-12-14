@@ -23,7 +23,11 @@ DesignNode withText(DesignNode n, String text) {
   });
 }
 
-DesignNode appendFields(DesignNode root, Map<String, String> fields) {
+DesignNode appendFields(
+  DesignNode root,
+  Map<String, String> fields, {
+  Map<String, String> hints = const {},
+}) {
   final content = root.children
       .where((n) => n.name == 'div.content')
       .firstOrNull;
@@ -74,7 +78,7 @@ DesignNode appendFields(DesignNode root, Map<String, String> fields) {
               'y': 15.0,
               'w': 328.0,
               'h': 18.0,
-              'text': 'Isi ${entry.value.toLowerCase()}',
+              'text': hints[entry.key] ?? 'Isi ${entry.value.toLowerCase()}',
               'color': 0xff8a949a,
             }),
           ],
@@ -168,16 +172,28 @@ DesignNode dynamicChips(
   );
 }
 
-DesignNode galleryNode(DesignNode old, List<String> images) => old.copy(
-  values: {
-    'name': 'gallery',
-    'images': images,
-    'action': 'gallery',
-    'asset': null,
-    'remoteImage': null,
-  },
-  children: [],
-);
+DesignNode galleryNode(
+  DesignNode old,
+  List<String> images, {
+  bool keepPlaceholder = false,
+}) {
+  // Tanpa gambar: pertahankan placeholder desain tanpa penunjuk "1/3".
+  if (images.isEmpty && keepPlaceholder) {
+    return old.copy(
+      children: old.children.where((c) => c.name != 'span.badge-photo').toList(),
+    );
+  }
+  return old.copy(
+    values: {
+      'name': 'gallery',
+      'images': images,
+      'action': 'gallery',
+      'asset': null,
+      'remoteImage': null,
+    },
+    children: [],
+  );
+}
 
 DesignNode notificationCard(DesignNode card, JsonRow row) {
   final rid = row['id'];
@@ -294,11 +310,19 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
     });
   }
   if (['PRT-03', 'PRT-04'].contains(s.screen)) {
-    root = appendFields(root, {
-      'team': 'Tim',
-      'tools': 'Tools (pisahkan dengan koma)',
-      'technologies': 'Keahlian (pisahkan dengan koma)',
-    });
+    root = appendFields(
+      root,
+      {
+        'team': 'Tim',
+        'tools': 'Tools (pisahkan dengan koma)',
+        'technologies': 'Keahlian (pisahkan dengan koma)',
+      },
+      hints: {
+        'team': 'Contoh: Kelompok 5 · 4 orang',
+        'tools': 'Contoh: Figma, Flutter',
+        'technologies': 'Contoh: User Research, Prototyping',
+      },
+    );
   }
   if (s.screen == 'ACC-03') {
     root = appendFields(root, {'skills': 'Keahlian (pisahkan dengan koma)'});
@@ -560,7 +584,11 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
       root = replaceSized(
         root,
         hero.baseId,
-        galleryNode(hero, strings(portfolio['_images'])),
+        galleryNode(
+          hero,
+          strings(portfolio['_images']),
+          keepPlaceholder: true,
+        ),
       );
     }
     final group = root.walk
@@ -608,7 +636,7 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
       '2481:10384': str(portfolio['description']),
       '2481:10391': str(portfolio['project_role']),
       '2481:10396': str(portfolio['team']),
-      '2481:10401': strings(portfolio['tools']).join(', '),
+      '2481:10401': joined(portfolio['tools']),
       '2481:10406': portfolio['is_published'] == true
           ? 'Dipublikasikan'
           : 'Draf',
@@ -633,12 +661,33 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
             )
           : n,
     );
+    // Lebarkan kolom nilai agar teks seperti "Dipublikasikan" tidak terpotong.
+    root = root.map((n) {
+      if ([
+        '2481:10767',
+        '2481:10772',
+        '2481:10777',
+        '2481:10782',
+      ].contains(n.baseId)) {
+        return n.copy(
+          values: {'x': 100.0, 'w': 232.0},
+          children: n.children
+              .map((c) => c.copy(values: {'w': 232.0}))
+              .toList(),
+        );
+      }
+      return n;
+    });
     final hero = root.find('2481:10745');
     if (hero != null) {
       root = replaceSized(
         root,
         hero.baseId,
-        galleryNode(hero, strings(portfolio['_images'])),
+        galleryNode(
+          hero,
+          strings(portfolio['_images']),
+          keepPlaceholder: true,
+        ),
       );
     }
     final group = root.walk

@@ -35,6 +35,39 @@ List<String> strings(dynamic v) =>
     (v as List? ?? []).map((e) => e.toString()).toList();
 String at(List<String> a, int i) => i < a.length ? a[i] : '';
 
+/// Menggabungkan daftar menjadi teks berpemisah koma, atau [fallback] bila kosong.
+String joined(dynamic v, [String fallback = '—']) {
+  final items = strings(v).where((e) => e.trim().isNotEmpty).toList();
+  return items.isEmpty ? fallback : items.join(', ');
+}
+
+const portfolioCategories = [
+  'UI/UX',
+  'Web Dev',
+  'Mobile Dev',
+  'Data',
+  'Lainnya',
+];
+
+/// Menyesuaikan baris portofolio lama agar tetap tampil benar.
+///
+/// Sebelum kolom `category` ada, kategori disimpan sebagai elemen pertama
+/// `technologies`. Hanya baris yang belum punya kunci `category` sama sekali
+/// (database belum dimigrasi) yang dipisah ulang; baris baru tidak diubah,
+/// sehingga keahlian bernama sama dengan kategori tidak ikut terhapus.
+void normalizePortfolio(Map<String, dynamic> row) {
+  final tech = strings(row['technologies']);
+  if (!row.containsKey('category') &&
+      tech.isNotEmpty &&
+      portfolioCategories.contains(tech.first)) {
+    row['category'] = tech.first;
+    row['technologies'] = tech.skip(1).toList();
+  }
+  row['category'] = str(row['category'], 'Lainnya');
+  row['technologies'] = strings(row['technologies']);
+  row['tools'] = strings(row['tools']);
+}
+
 class ListBinding {
   final String key, kind, source, template;
   final List<String> cards;
@@ -292,7 +325,15 @@ DesignNode bindScreen(AppState s, DesignNode root) {
                 patch['remoteImage'] = r['_image'];
                 patch['initials'] = initials(r['full_name'] ?? r['title']);
               }
-              return n.copy(values: patch);
+              // Cover card portofolio: placeholder bawaan Figma berupa SVG,
+              // jadi diganti gambar pertama jika ada. Tanpa gambar, placeholder
+              // tetap tampil.
+              final cover =
+                  b.key == 'portfolios' &&
+                  n.baseId == '2481:10226' &&
+                  r['_image'] != null;
+              if (cover) patch['remoteImage'] = r['_image'];
+              return n.copy(values: patch, children: cover ? [] : null);
             })
             .copy(values: {'y': y, 'x': old.first.x});
         if (b.key == 'notifications') card = notificationCard(card, r);
@@ -599,7 +640,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
       '2481:10380': '${date(pr['started_on'])} — ${date(pr['finished_on'])}',
       '2481:10391': str(pr['project_role']),
       '2481:10396': str(pr['team']),
-      '2481:10401': strings(pr['tools']).join(', '),
+      '2481:10401': joined(pr['tools']),
       '2481:10406': pr['is_published'] == true ? 'Dipublikasikan' : 'Draf',
       '2481:10419': at(strings(pr['technologies']), 0),
       '2481:10421': at(strings(pr['technologies']), 1),

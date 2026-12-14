@@ -69,8 +69,6 @@ mixin AccountActions on FigmaActionHost {
       type: FileType.custom,
       allowedExtensions: bucket == 'cv-documents'
           ? ['pdf', 'docx']
-          : bucket == 'portfolio-files'
-          ? ['pdf', 'jpg', 'jpeg', 'png']
           : ['jpg', 'jpeg', 'png'],
     );
     if (result == null) return;
@@ -81,6 +79,13 @@ mixin AccountActions on FigmaActionHost {
     final maxMB = bucket == 'cv-documents' && !s.screen.startsWith('MEN-')
         ? 10
         : 5;
+    if (bucket == 'portfolio-files' &&
+        result.files.any(
+          (f) => !['jpg', 'jpeg', 'png'].contains(f.extension?.toLowerCase()),
+        )) {
+      toast('Gambar proyek harus berformat JPG atau PNG.');
+      return;
+    }
     for (final f in result.files) {
       if (f.bytes == null || f.size == 0 || f.size > maxMB * 1024 * 1024) {
         toast('Setiap file harus berukuran 1 byte hingga $maxMB MB.');
@@ -89,8 +94,19 @@ mixin AccountActions on FigmaActionHost {
     }
     if (['portfolio-files', 'activity-photos'].contains(bucket)) {
       pendingFiles[bucket] = result.files;
+      // Pratinjau gambar yang dipilih ditampilkan pada area unggah form.
+      s.draftUploads[bucket] = result.files
+          .map(
+            (f) => <String, dynamic>{
+              'name': f.name,
+              'bytes': f.bytes,
+              'extension': f.extension,
+            },
+          )
+          .toList();
+      s.update();
       toast(
-        '${result.files.length} file dipilih. File disimpan saat form dikirim.',
+        '${result.files.length} gambar dipilih. Gambar disimpan saat form dikirim.',
       );
       return;
     }
@@ -135,10 +151,10 @@ mixin AccountActions on FigmaActionHost {
   }
 
   @override
-  Future<void> attachFiles(String bucket, String parent) async {
+  Future<List<JsonRow>> attachFiles(String bucket, String parent) async {
     final files = pendingFiles[bucket] ?? [];
     final uploaded = <String>[];
-    final records = <String>[];
+    final records = <JsonRow>[];
     final table = bucket == 'portfolio-files'
         ? 'portfolio_files'
         : 'activity_photos';
@@ -170,15 +186,16 @@ mixin AccountActions on FigmaActionHost {
           'mime_type': mime,
           'position': i + 1,
         });
-        records.add(row['id']);
+        records.add(row);
       }
     } catch (e) {
-      for (final id in records) {
-        await s.repo.remove(table, id);
+      for (final row in records) {
+        await s.repo.remove(table, row['id']);
       }
       await s.repo.deleteFiles(bucket, uploaded);
       rethrow;
     }
+    return records;
   }
 
   @override

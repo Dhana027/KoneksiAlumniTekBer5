@@ -1,8 +1,8 @@
 /// Satu item portofolio milik pengguna (tabel `public.portfolios`).
 ///
 /// Kolom yang dipakai sesuai SQL: id, user_id, title, description,
-/// project_role, project_url, started_on, finished_on, technologies,
-/// is_published, is_featured, created_at.
+/// project_role, project_url, started_on, finished_on, category, team,
+/// tools, technologies (keahlian), is_published, is_featured, created_at.
 class Portfolio {
   final String id;
   final String userId;
@@ -12,6 +12,11 @@ class Portfolio {
   final String? projectUrl;
   final DateTime? startedOn;
   final DateTime? finishedOn;
+  final String category;
+  final String? team;
+  final List<String> tools;
+
+  /// Keahlian yang digunakan (kolom `technologies`, tanpa kategori).
   final List<String> technologies;
   final bool isPublished;
   final bool isFeatured;
@@ -27,12 +32,35 @@ class Portfolio {
     required this.startedOn,
     required this.finishedOn,
     required this.technologies,
+    this.category = 'Lainnya',
+    this.team,
+    this.tools = const [],
     required this.isPublished,
     required this.isFeatured,
     required this.createdAt,
   });
 
+  static const List<String> _knownCategories = [
+    'UI/UX',
+    'Web Dev',
+    'Mobile Dev',
+    'Data',
+    'Lainnya',
+  ];
+
   factory Portfolio.fromMap(Map<String, dynamic> map) {
+    var technologies = ((map['technologies'] as List?) ?? const [])
+        .map((item) => item.toString())
+        .toList();
+    var category = (map['category'] as String?)?.trim() ?? '';
+    // Data lama: kategori disimpan sebagai elemen pertama `technologies`
+    // dan kolom `category` belum ada. Pisahkan tanpa membuang keahlian.
+    if (!map.containsKey('category') &&
+        technologies.isNotEmpty &&
+        _knownCategories.contains(technologies.first)) {
+      category = technologies.first;
+      technologies = technologies.sublist(1);
+    }
     return Portfolio(
       id: map['id'] as String,
       userId: map['user_id'] as String,
@@ -42,7 +70,12 @@ class Portfolio {
       projectUrl: map['project_url'] as String?,
       startedOn: _parseDate(map['started_on']),
       finishedOn: _parseDate(map['finished_on']),
-      technologies: ((map['technologies'] as List?) ?? const [])
+      technologies: technologies,
+      category: category.isEmpty ? 'Lainnya' : category,
+      team: (map['team'] as String?)?.trim().isEmpty ?? true
+          ? null
+          : (map['team'] as String).trim(),
+      tools: ((map['tools'] as List?) ?? const [])
           .map((item) => item.toString())
           .toList(),
       isPublished: (map['is_published'] as bool?) ?? false,
@@ -56,24 +89,15 @@ class Portfolio {
     return null;
   }
 
-  /// Label kategori pada kartu (UI/UX, Web Dev, Data, ...).
-  /// Tabel tidak punya kolom kategori, jadi dipakai teknologi pertama,
-  /// lalu peran di proyek sebagai cadangan.
-  String? get categoryLabel {
-    if (technologies.isNotEmpty) return technologies.first;
-    final role = projectRole?.trim();
-    if (role != null && role.isNotEmpty) return role;
-    return null;
-  }
+  /// Label kategori pada kartu (UI/UX, Web Dev, Data, ...), dari kolom
+  /// `category`. Kategori tidak lagi diambil dari daftar keahlian.
+  String? get categoryLabel => category.isEmpty ? null : category;
 
   /// Tahun yang tampil di kartu: tahun mulai proyek, atau tahun dibuat.
   int get displayYear => (startedOn ?? createdAt).year;
 
-  /// Daftar teknologi/keahlian untuk chip di screen detail.
-  /// Elemen pertama `technologies` dipakai sebagai kategori (lihat
-  /// [categoryLabel]), sisanya tampil sebagai keahlian.
-  List<String> get skillLabels =>
-      technologies.length > 1 ? technologies.sublist(1) : const [];
+  /// Daftar keahlian untuk chip di screen detail (seluruh `technologies`).
+  List<String> get skillLabels => technologies;
 
   /// Periode proyek, misalnya "Feb — Mei 2025". Null jika tanggal kosong.
   String? get periodLabel {
@@ -113,8 +137,7 @@ class Portfolio {
 
 /// Filter pada screen Portofolio saya (chip Semua / Proyek / Desain).
 ///
-/// CATATAN: tabel `portfolios` belum punya kolom kategori, jadi "Desain"
-/// ditentukan dari kata kunci pada teknologi, peran, atau judul. Selain itu
+/// "Desain" ditentukan dari kategori, keahlian, peran, atau judul. Selain itu
 /// dianggap "Proyek". Ubah `_designKeywords` jika kelompok menyepakati aturan lain.
 enum PortfolioFilter {
   all('Semua'),
@@ -145,6 +168,7 @@ enum PortfolioFilter {
 
   static bool _isDesign(Portfolio portfolio) {
     final text = [
+      portfolio.category,
       ...portfolio.technologies,
       portfolio.projectRole ?? '',
       portfolio.title,

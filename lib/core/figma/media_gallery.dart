@@ -47,7 +47,12 @@ class _DesignGalleryState extends State<DesignGallery> {
   @override
   void didUpdateWidget(DesignGallery old) {
     super.didUpdateWidget(old);
-    if (index >= widget.images.length) index = 0;
+    // PageView memakai key dari daftar gambar, jadi halaman kembali ke awal
+    // saat daftar berubah; penunjuk 1/N harus ikut kembali.
+    if (old.images.join('|') != widget.images.join('|') ||
+        index >= widget.images.length) {
+      index = 0;
+    }
   }
 
   @override
@@ -67,7 +72,7 @@ class _DesignGalleryState extends State<DesignGallery> {
       children: [
         Positioned.fill(
           child: PageView.builder(
-            key: ValueKey(widget.images.join()),
+            key: ValueKey(widget.images.join('|')),
             itemCount: widget.images.length,
             onPageChanged: (i) => setState(() => index = i),
             itemBuilder: (_, i) => GestureDetector(
