@@ -3,9 +3,37 @@ part of '../../../core/services/progress_repository.dart';
 extension MentoringProgressData on KoneksiRepository {
   Future<List<JsonRow>> mentoringLoad(String key) async {
     if (key == 'mentoring_requests') {
-      return rows(
+      final requests = rows(
         await client!.from(key).select().order('created_at', ascending: false),
       );
+      // Perubahan 15 Des: tabel pengajuan tidak menyimpan nama. Lengkapi
+      // `student_name` & `mentor_name` agar alumni melihat daftar mahasiswa
+      // yang mengajukan, dan mahasiswa melihat nama mentornya.
+      final ids = {
+        for (final r in requests) ...[r['student_id'], r['mentor_id']],
+      }.whereType<String>().toList();
+      if (ids.isEmpty) return requests;
+      final names = <String, String>{};
+      try {
+        for (final r in rows(
+          await client!
+              .from('member_directory')
+              .select('id, full_name')
+              .inFilter('id', ids),
+        )) {
+          names['${r['id']}'] = '${r['full_name'] ?? ''}';
+        }
+      } catch (_) {
+        // Nama hanya pelengkap tampilan; abaikan jika direktori tidak terbaca.
+      }
+      return [
+        for (final r in requests)
+          {
+            ...r,
+            'student_name': names[r['student_id']] ?? '',
+            'mentor_name': names[r['mentor_id']] ?? '',
+          },
+      ];
     }
     return rows(
           await client!.from('mentor_directory').select().order('full_name'),
@@ -35,6 +63,23 @@ extension MentoringProgressData on KoneksiRepository {
               .order('starts_at'),
         );
   Future<JsonRow> requestMentoringRow(JsonRow r) async {
+    if (r['cv_storage_path'] != null) {
+      final id = await client!.rpc(
+        'request_mentoring_with_cv',
+        params: {
+          'p_mentor_id': r['mentor_id'],
+          'p_goals': r['goals'],
+          'p_preparation': r['preparation'] ?? '',
+          'p_availability_notes': r['availability_notes'] ?? '',
+          'p_slot_id': r['slot_id'],
+          'p_proposed_start': r['proposed_start'],
+          'p_proposed_end': r['proposed_end'],
+          'p_cv_storage_path': r['cv_storage_path'],
+        },
+      );
+      return {'id': id, ...r};
+    }
+
     final id = await MentoringRepository(client: client).requestMentoring(
       mentorId: r['mentor_id'],
       goals: r['goals'],

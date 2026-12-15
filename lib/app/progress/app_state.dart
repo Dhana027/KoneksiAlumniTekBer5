@@ -292,7 +292,9 @@ class AppState extends ChangeNotifier {
         data['mentor_slots'] = await repo.slots(
           mentor['user_id'] ?? mentor['id'],
         );
-        if (!data['mentor_slots']!.any((r) => r['id'] == value('slot_id'))) {
+        // Perubahan 15 Des: jangan hapus pilihan "usulan" (waktu dari mahasiswa).
+        if (value('slot_id') != 'usulan' &&
+            !data['mentor_slots']!.any((r) => r['id'] == value('slot_id'))) {
           field('slot_id', '');
         }
       }

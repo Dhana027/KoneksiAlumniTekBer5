@@ -744,6 +744,65 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
       );
     }
   }
+  // Perubahan 15 Des: "Cari Mentor" tanpa filter kategori (UI/UX, Data, dst.)
+  // dan tanpa tombol filter. Yang dipakai hanya pencarian nama/bidang.
+  if (s.screen == 'MEN-01') {
+    final chips = root.find('2481:10946');
+    if (chips != null) {
+      root = replaceSized(
+        root,
+        chips.baseId,
+        chips.copy(values: {'h': 0.0, 'opacity': 0.0}, children: []),
+      );
+    }
+    root = root.map(
+      (n) => n.baseId == '2481:10928'
+          ? n.copy(
+              children: n.children
+                  .where((c) => c.baseId != '2481:10935')
+                  .map(
+                    (c) => c.baseId == '2481:10929'
+                        ? c.copy(values: {'w': n.width})
+                        : c,
+                  )
+                  .toList(),
+            )
+          : n,
+    );
+  }
+  // Perubahan 15 Des: lebar chip bidang mentor mengikuti panjang teksnya
+  // (sebelumnya ikut lebar tetap Figma sehingga teks terpotong).
+  if (s.screen == 'MEN-01') {
+    root = root.map((n) {
+      if (n.baseId != '2481:10966' || n.recordId == null) return n;
+      final mentor = s.record('mentor', n.recordId) ?? {};
+      return mentoringTopicRow(
+        n,
+        strings(mentor['topics']),
+        recordId: n.recordId,
+        recordKind: 'mentor',
+      );
+    });
+  }
+  if (s.screen == 'MEN-02' && s.selected['mentor'] != null) {
+    final row = root.find('2481:11110');
+    if (row != null) {
+      root = replaceSized(
+        root,
+        row.baseId,
+        mentoringTopicRow(row, strings(s.selected['mentor']!['topics'])),
+      );
+    }
+  }
+  // Perubahan 15 Des: jumlah di chip "Semua (n)" mengikuti data asli.
+  if (s.screen == 'MEN-04') {
+    final total = (s.data['mentoring_requests'] ?? []).length;
+    root = root.map(
+      (n) => n.baseId == '2481:11289'
+          ? n.copy(values: {'text': 'Semua ($total)'})
+          : n,
+    );
+  }
   if (s.screen == 'MEN-02') {
     root = root.map(
       (n) => n.baseId == '2481:11144' && s.value('cv_file_name').isNotEmpty
@@ -753,47 +812,70 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
     final slots = s.data['mentor_slots'] ?? <JsonRow>[];
     final row = root.find('2481:11174');
     if (row != null) {
+      // Perubahan 15 Des: chip jadwal selalu berlabel (bukan tombol kosong),
+      // ditambah chip "Usulkan waktu lain" agar mahasiswa bebas memilih
+      // jadwal yang diharapkan. Jadwal akhir tetap disetujui alumni.
+      String label(dynamic v) {
+        final d = DateTime.tryParse(v?.toString() ?? '');
+        return d == null
+            ? 'Jadwal'
+            : DateFormat('EEE, d MMM · HH.mm', 'id_ID').format(d.toLocal());
+      }
+
+      final proposed = s.value('proposed_start');
+      final options = <({String id, String text})>[
+        for (final slot in slots)
+          (id: str(slot['id']), text: label(slot['starts_at'])),
+        (
+          id: 'usulan',
+          text: s.value('slot_id') == 'usulan' && proposed.isNotEmpty
+              ? 'Usulan: ${label(proposed)}'
+              : '+ Usulkan waktu lain',
+        ),
+      ];
+      var x = 0.0;
+      final chips = <DesignNode>[];
+      for (var i = 0; i < options.length; i++) {
+        final o = options[i];
+        final active = s.value('slot_id') == o.id;
+        final w = math.max(120.0, o.text.length * 7.0 + 32);
+        chips.add(
+          DesignNode(
+            {
+              'id': 'slot-$i',
+              'name': 'span.chip',
+              'slotId': o.id,
+              'x': x,
+              'y': 0.0,
+              'w': w,
+              'h': 36.0,
+              'radius': 18.0,
+              'bg': active ? 0xff006481 : 0xffffffff,
+              'border': active ? 0xff006481 : 0xffbec8cf,
+            },
+            [
+              DesignNode({
+                'id': 'slot-label$i',
+                'name': 'text',
+                'x': 12.0,
+                'y': 10.0,
+                'w': w - 24,
+                'h': 16.0,
+                'text': o.text,
+                'fontSize': 12.0,
+                'weight': 600,
+                'align': 'center',
+                'color': active ? 0xffffffff : 0xff191c1d,
+              }),
+            ],
+          ),
+        );
+        x += w + 8;
+      }
       root = replaceSized(
         root,
         row.baseId,
-        row.copy(
-          values: {'name': 'div.scrollx'},
-          children: [
-            for (var i = 0; i < slots.length; i++)
-              DesignNode(
-                {
-                  'id': 'slot-$i',
-                  'name': 'span.chip',
-                  'slotId': slots[i]['id'],
-                  'x': i * 190.0,
-                  'y': 0.0,
-                  'w': 182.0,
-                  'h': 36.0,
-                  'radius': 18.0,
-                  'bg': s.value('slot_id') == slots[i]['id']
-                      ? 0xff006481
-                      : 0xffffffff,
-                  'border': 0xffbec8cf,
-                },
-                [
-                  DesignNode({
-                    'id': 'slot-label$i',
-                    'name': 'text',
-                    'x': 10.0,
-                    'y': 10.0,
-                    'w': 162.0,
-                    'h': 16.0,
-                    'text': date(slots[i]['starts_at'], time: true),
-                    'fontSize': 12.0,
-                    'align': 'center',
-                    'color': s.value('slot_id') == slots[i]['id']
-                        ? 0xffffffff
-                        : 0xff191c1d,
-                  }),
-                ],
-              ),
-          ],
-        ),
+        row.copy(values: {'name': 'div.scrollx'}, children: chips),
       );
     }
   }
@@ -808,14 +890,22 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
     );
     final current = request['status'];
     final isMentor = request['mentor_id'] == s.repo.uid;
+    final mentorActive = ['pending', 'accepted'].contains(current);
     final actionbar = root.children
         .where((n) => n.name == 'div.actionbar')
         .firstOrNull;
     if (actionbar != null) {
+      // Perubahan 15 Des: sebelum sesi berakhir mentor melihat
+      // "Batalkan sesi"; setelah lewat waktunya berganti "Selesaikan".
+      final sessionEnd = DateTime.tryParse('${request['confirmed_end'] ?? ''}');
+      final sessionOver =
+          sessionEnd != null && !sessionEnd.isAfter(DateTime.now());
       final labels = isMentor && current == 'pending'
           ? ['Tolak', 'Terima']
           : isMentor && current == 'accepted'
-          ? ['Atur pertemuan', 'Selesaikan']
+          ? sessionOver
+                ? ['Atur pertemuan', 'Selesaikan']
+                : ['Batalkan sesi', 'Atur pertemuan']
           : ['Batalkan', 'Gabung Sesi'];
       final disabled = [
         !['pending', 'accepted'].contains(current),
@@ -829,8 +919,10 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
             for (var i = 0; i < actionbar.children.length; i++)
               withText(actionbar.children[i], labels[i]).copy(
                 values: {
-                  'disabled': isMentor ? false : disabled[i],
-                  if (!isMentor && disabled[i]) 'opacity': 0.45,
+                  // Perubahan 15 Des: tombol mentor nonaktif setelah sesi
+                  // ditolak/dibatalkan/selesai.
+                  'disabled': isMentor ? !mentorActive : disabled[i],
+                  if (isMentor ? !mentorActive : disabled[i]) 'opacity': 0.45,
                 },
               ),
           ],
@@ -1085,4 +1177,56 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
         : n,
   );
   return root;
+}
+
+// Perubahan 15 Des: baris chip bidang mentor dengan lebar sesuai teks.
+// Jika melebihi lebar kartu, baris bisa digeser ke samping.
+DesignNode mentoringTopicRow(
+  DesignNode row,
+  List<String> topics, {
+  String? recordId,
+  String? recordKind,
+}) {
+  var x = 0.0;
+  final chips = <DesignNode>[];
+  for (var i = 0; i < topics.length; i++) {
+    final text = topics[i].trim();
+    if (text.isEmpty) continue;
+    final w = text.length * 7.2 + 26;
+    chips.add(
+      DesignNode(
+        {
+          'id': '${row.baseId}-topic$i${recordId == null ? '' : '@$recordId'}',
+          'name': 'span.chip',
+          'x': x,
+          'y': 0.0,
+          'w': w,
+          'h': row.height,
+          'bg': 0xffbee9ff,
+          'radius': 999.0,
+          'recordId': ?recordId,
+          'recordKind': ?recordKind,
+          if (recordId == null) 'disabled': true,
+        },
+        [
+          DesignNode({
+            'id': '${row.baseId}-topictext$i${recordId == null ? '' : '@$recordId'}',
+            'name': 'text',
+            'x': 12.0,
+            'y': (row.height - 14) / 2,
+            'w': w - 24,
+            'h': 14.0,
+            'fontSize': 12.0,
+            'weight': 600,
+            'lineHeight': 14.0,
+            'text': text,
+            'recordId': ?recordId,
+            'recordKind': ?recordKind,
+          }),
+        ],
+      ),
+    );
+    x += w + 8;
+  }
+  return row.copy(values: {'name': 'div.scrollx'}, children: chips);
 }

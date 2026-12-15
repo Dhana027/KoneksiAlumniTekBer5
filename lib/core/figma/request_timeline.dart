@@ -109,6 +109,23 @@ class RequestTimeline extends StatelessWidget {
                             color: Color(0xff6e797f),
                           ),
                         ),
+                        // Perubahan 15 Des: tampilkan alasan pembatalan/
+                        // penolakan di bawah langkah "Dibatalkan"/"Ditolak".
+                        if (stopped &&
+                            step.label != 'Pengajuan dikirim' &&
+                            '${request['response_note'] ?? ''}'.trim().isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              'Alasan: ${'${request['response_note']}'.trim()}',
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Color(0xffba1a1a),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
