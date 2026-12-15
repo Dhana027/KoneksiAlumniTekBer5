@@ -67,6 +67,8 @@ mixin JobReferralActions on FigmaActionHost {
         'employment_type': s.value('employment_type'),
         'workplace': s.value('location').toLowerCase().contains('remote')
             ? 'remote'
+            : s.value('location').toLowerCase().contains('hybrid')
+            ? 'hybrid'
             : 'onsite',
         'description': s.value('description'),
         'responsibilities': lines(s.value('responsibilities')),

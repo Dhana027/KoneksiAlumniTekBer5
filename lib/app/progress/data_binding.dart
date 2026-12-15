@@ -19,6 +19,178 @@ String initials(dynamic name) => str(name, '?')
     .map((s) => s.isEmpty ? '' : s[0])
     .join()
     .toUpperCase();
+
+/// Memotong teks satu baris dengan tanda … agar muat di kotak berlebar tetap.
+String fitText(String text, double width, double charWidth) {
+  final max = (width / charWidth).floor();
+  if (max < 2 || text.length <= max) return text;
+  return '${text.substring(0, max - 1).trimRight()}…';
+}
+
+/// Perkiraan jumlah baris teks setelah dibungkus per kata pada lebar tertentu.
+int wrapLines(String text, double width, double charWidth) {
+  final max = math.max(1, (width / charWidth).floor());
+  var lines = 0;
+  for (final paragraph in text.split('\n')) {
+    var used = 0;
+    var count = 1;
+    for (final word in paragraph.split(' ')) {
+      if (used == 0) {
+        used = word.length;
+      } else if (used + 1 + word.length <= max) {
+        used += 1 + word.length;
+      } else {
+        count++;
+        used = word.length;
+      }
+      while (used > max) {
+        count++;
+        used -= max;
+      }
+    }
+    lines += count;
+  }
+  return math.max(1, lines);
+}
+
+/// Teks dan lebar tag lokasi + tipe pada kartu lowongan (JOB-01).
+class JobTags {
+  final String location;
+  final String type;
+  final double locationWidth;
+  final double typeWidth;
+  const JobTags(this.location, this.type, this.locationWidth, this.typeWidth);
+}
+
+JobTags jobTags(JsonRow r) {
+  const charWidth = 6.3;
+  final type = str(r['employment_type']).replaceAll('_', ' ');
+  final typeWidth = (type.length * charWidth + 16).ceilToDouble();
+  final location = fitText(
+    '${str(r['location'])} · ${str(r['workplace'])}',
+    324 - 8 - typeWidth - 16,
+    charWidth,
+  );
+  return JobTags(
+    location,
+    type,
+    (location.length * charWidth + 16).ceilToDouble(),
+    typeWidth,
+  );
+}
+
+class _JobList {
+  final String card, col, ul;
+  final List<String> items;
+  const _JobList(this.card, this.col, this.ul, this.items);
+}
+
+/// Detail lowongan (JOB-02): tinggi kotak mengikuti panjang data asli, lalu
+/// kartu di bawahnya digeser. Kartu daftar yang kosong disembunyikan.
+DesignNode reflowJobDetail(DesignNode root, JsonRow j) {
+  const bodyLine = 21.0, itemLine = 21.7, itemWidth = 288.0, charWidth = 8.0;
+  final lists = [
+    _JobList(
+      '2481:11917',
+      '2481:11918',
+      '2481:11931',
+      strings(j['responsibilities']).where((e) => e.trim().isNotEmpty).toList(),
+    ),
+    _JobList(
+      '2481:11941',
+      '2481:11942',
+      '2481:11951',
+      strings(j['qualifications']).where((e) => e.trim().isNotEmpty).toList(),
+    ),
+    _JobList(
+      '2481:11961',
+      '2481:11962',
+      '2481:11970',
+      strings(j['benefits']).where((e) => e.trim().isNotEmpty).toList(),
+    ),
+  ];
+  final descriptionHeight =
+      wrapLines(str(j['description'], ''), 324, charWidth) * bodyLine;
+  final heights = <String, double>{
+    '2481:11915': descriptionHeight,
+    '2481:11916': descriptionHeight,
+    '2481:11903': 30.01 + descriptionHeight,
+  };
+  final cardHeights = <String, double>{
+    '2481:11902': 64.01 + descriptionHeight,
+  };
+  final hidden = <String>{};
+  final listItems = <String, List<String>>{};
+  final rowHeights = <String, List<double>>{};
+  for (final l in lists) {
+    if (l.items.isEmpty) {
+      hidden.add(l.card);
+      continue;
+    }
+    final rows = [
+      for (final item in l.items)
+        wrapLines(item, itemWidth, charWidth) * itemLine,
+    ];
+    final ulHeight = rows.fold<double>(0, (a, b) => a + b) + 4 * (rows.length - 1);
+    listItems[l.ul] = l.items;
+    rowHeights[l.ul] = rows;
+    heights[l.ul] = ulHeight;
+    heights[l.col] = 30 + ulHeight;
+    cardHeights[l.card] = 64 + ulHeight;
+  }
+  return root.map((node) {
+    if (node.baseId == '2481:11854') {
+      var shift = 0.0;
+      final kept = <DesignNode>[];
+      for (final card in node.children) {
+        if (hidden.contains(card.baseId)) {
+          shift -= card.height + 16;
+          continue;
+        }
+        final newHeight = cardHeights[card.baseId] ?? card.height;
+        kept.add(card.copy(values: {'y': card.y + shift, 'h': newHeight}));
+        shift += newHeight - card.height;
+      }
+      return node.copy(
+        values: {'h': node.height + shift},
+        children: kept,
+      );
+    }
+    final items = listItems[node.baseId];
+    if (items != null && node.children.length > 1) {
+      final template = node.children[1];
+      final rows = rowHeights[node.baseId]!;
+      var y = 0.0;
+      final rebuilt = <DesignNode>[];
+      for (var i = 0; i < items.length; i++) {
+        final text = template.children.first;
+        rebuilt.add(
+          template.copy(
+            values: {'id': '${template.baseId}@$i', 'y': y, 'h': rows[i]},
+            children: [
+              text.copy(
+                values: {
+                  'id': '${text.baseId}@$i',
+                  'text': items[i],
+                  'y': 0.0,
+                  'w': itemWidth,
+                  'h': rows[i],
+                },
+              ),
+              ...template.children
+                  .skip(1)
+                  .map((c) => c.copy(values: {'id': '${c.baseId}@$i'})),
+            ],
+          ),
+        );
+        y += rows[i] + 4;
+      }
+      return node.copy(values: {'h': heights[node.baseId]}, children: rebuilt);
+    }
+    final h = heights[node.baseId];
+    return h == null ? node : node.copy(values: {'h': h});
+  });
+}
 String date(dynamic value, {bool time = false}) {
   final d = DateTime.tryParse(value?.toString() ?? '');
   return d == null
@@ -206,11 +378,12 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
         '2481:10242': str(r['description']),
       };
     case 'JOB-01':
+      final tags = jobTags(r);
       return {
-        '2481:11721': str(r['title']),
-        '2481:11723': str(r['company']),
-        '2481:11728': '${str(r['location'])} · ${str(r['workplace'])}',
-        '2481:11730': str(r['employment_type']).replaceAll('_', ' '),
+        '2481:11721': fitText(str(r['title']), 232, 8.6),
+        '2481:11723': fitText(str(r['company']), 232, 7.4),
+        '2481:11728': tags.location,
+        '2481:11730': tags.type,
         '2481:11734': 'Referral dari jaringan alumni SI ITS',
       };
     case 'IKS-01':
@@ -249,9 +422,9 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
         r['jobs'] as Map? ?? s.record('job', r['job_id']) ?? {},
       );
       return {
-        '2481:12217': str(j['title']),
+        '2481:12217': fitText(str(j['title']), 216, 8.3),
         '2481:12224': status(r['status']),
-        '2481:12226': str(j['company']),
+        '2481:12226': fitText(str(j['company']), 332, 7.4),
         '2481:12229': 'Diajukan ${date(r['created_at'])}',
       };
     default:
@@ -355,6 +528,21 @@ DesignNode bindScreen(AppState s, DesignNode root) {
               if (n.baseId == '2481:10238') patch['w'] = 78.0;
               if (n.baseId == '2481:10239') patch['x'] = 102.0;
               if (n.baseId == '2481:10240') patch['w'] = 58.0;
+              if (b.source == 'JOB-01') {
+                final tags = jobTags(r);
+                if (n.baseId == '2481:11727') patch['w'] = tags.locationWidth;
+                if (n.baseId == '2481:11728') {
+                  patch['w'] = tags.locationWidth - 16;
+                }
+                if (n.baseId == '2481:11729') {
+                  patch.addAll({'x': tags.locationWidth + 8, 'w': tags.typeWidth});
+                }
+                if (n.baseId == '2481:11730') patch['w'] = tags.typeWidth - 16;
+              }
+              if (b.source == 'JOB-05' &&
+                  ['2481:12216', '2481:12217'].contains(n.baseId)) {
+                patch['w'] = 216.0;
+              }
               if (n.baseId == '2481:12688') patch['w'] = 90.0;
               if (n.baseId == '2481:12689') {
                 patch.addAll({'x': 8.0, 'w': 74.0, 'align': 'center'});
@@ -685,14 +873,11 @@ DesignNode bindScreen(AppState s, DesignNode root) {
   }
   final j = s.selected['job'];
   if (j != null && s.screen == 'JOB-02') {
-    final responsibilities = strings(j['responsibilities']),
-        qualifications = strings(j['qualifications']),
-        benefits = strings(j['benefits']);
     overrides.addAll({
       '2481:11862': str(j['workplace']),
       '2481:11864': str(j['employment_type']).replaceAll('_', ' '),
-      '2481:11867': str(j['title']),
-      '2481:11869': str(j['company']),
+      '2481:11867': fitText(str(j['title']), 250, 11.8),
+      '2481:11869': fitText(str(j['company']), 250, 7.4),
       '2481:11875': str(j['location']),
       '2481:11880': str(j['employment_type']).replaceAll('_', ' '),
       '2481:11885': j['closes_at'] == null
@@ -702,15 +887,6 @@ DesignNode bindScreen(AppState s, DesignNode root) {
       '2481:11899': str(j['referrer_name'], 'Jaringan Alumni SI ITS'),
       '2481:11901': '',
       '2481:11916': str(j['description']),
-      '2481:11934': at(responsibilities, 0),
-      '2481:11936': at(responsibilities, 1),
-      '2481:11939': responsibilities.skip(2).join('\n'),
-      '2481:11953': at(qualifications, 0),
-      '2481:11956': at(qualifications, 1),
-      '2481:11960': qualifications.skip(2).join('\n'),
-      '2481:11972': at(benefits, 0),
-      '2481:11975': at(benefits, 1),
-      '2481:11978': benefits.skip(2).join('\n'),
     });
   }
   final pr = s.selected['portfolio'];
@@ -807,11 +983,19 @@ DesignNode bindScreen(AppState s, DesignNode root) {
         s.record('job', ref['job_id']) ??
         Map<String, dynamic>.from(ref['jobs'] ?? {});
     overrides.addAll({
-      '2481:12353': str(job['title']),
-      '2481:12355': str(job['company']),
+      '2481:12353': fitText(str(job['title']), 172, 8.1),
+      '2481:12355': fitText(str(job['company']), 172, 7.3),
       '2481:12360': status(ref['status']),
-      '2481:12366': 'Alumni pemberi referral',
-      '2481:12371': str(ref['cv_file_name'], 'Tidak dilampirkan'),
+      '2481:12366': fitText(
+        str(job['referrer_name'], 'Alumni pemberi referral'),
+        244,
+        7.8,
+      ),
+      '2481:12371': fitText(
+        str(ref['cv_file_name'], 'Tidak dilampirkan'),
+        244,
+        7.8,
+      ),
       '2481:12376': date(ref['created_at']),
       '2481:12398': date(ref['created_at'], time: true),
       '2481:12409': date(ref['responded_at'], time: true),
@@ -838,6 +1022,9 @@ DesignNode bindScreen(AppState s, DesignNode root) {
           return n.copy(values: {'x': firstChip + 8, 'w': secondChip});
         case '2481:11864':
           return n.copy(values: {'w': secondChip - 24});
+        case '2481:11868':
+        case '2481:11869':
+          return n.copy(values: {'w': 250.0});
         case '2481:11874':
           return n.copy(values: {'x': 64.0, 'w': 260.0});
         case '2481:11875':
@@ -852,6 +1039,50 @@ DesignNode bindScreen(AppState s, DesignNode root) {
         case '2481:11900':
         case '2481:11901':
           return n.copy(values: {'w': 268.0});
+        default:
+          return n;
+      }
+    });
+    root = reflowJobDetail(root, j);
+  }
+  if (s.screen == 'JOB-06') {
+    // Lebar kotak desain berasal dari contoh Figma; lebarkan agar data asli muat.
+    // Langkah progres hanya bercentang jika status referral memang sudah sampai
+    // di langkah itu (desain Figma menampilkan semua langkah selesai).
+    final refStatus = s.selected['referral']?['status'];
+    final reviewed = ['in_review', 'approved', 'rejected'].contains(refStatus);
+    final referred = refStatus == 'approved';
+    const doneGrey = 4292994020;
+    DesignNode pending(DesignNode n) => n.copy(
+      values: {'bg': 4294967295, 'border': doneGrey},
+    );
+    DesignNode greyLine(DesignNode n) => n.copy(values: {'bg': doneGrey});
+    root = root.map((n) {
+      switch (n.baseId) {
+        case '2481:12370':
+          return n.copy(values: {'x': 80.0, 'w': 244.0});
+        case '2481:12371':
+          return n.copy(values: {'w': 244.0});
+        case '2481:12401':
+          return reviewed ? n : pending(n);
+        case '2481:12402':
+          return reviewed ? n : n.copy(values: {'opacity': 0.0});
+        case '2481:12404':
+          return referred ? n : greyLine(n);
+        case '2481:12393':
+          return reviewed ? n : greyLine(n);
+        case '2481:12412':
+          return referred ? n : pending(n);
+        case '2481:12413':
+          return referred ? n : n.copy(values: {'opacity': 0.0});
+        case '2481:12415':
+          return referred ? n : greyLine(n);
+        case '2481:12355':
+          return n.copy(values: {'w': 172.0});
+        case '2481:12365':
+          return n.copy(values: {'x': 80.0, 'w': 244.0});
+        case '2481:12366':
+          return n.copy(values: {'w': 244.0});
         default:
           return n;
       }
