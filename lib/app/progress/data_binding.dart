@@ -216,6 +216,12 @@ String fileDetails(JsonRow cv) {
 }
 
 String status(dynamic v) => statuses[v] ?? str(v);
+
+/// Lebar badge status pada kartu pengajuan (JOB-05): menyesuaikan panjang teks.
+double statusTextWidth(dynamic v) =>
+    math.max(61.0, (status(v).length * 7.4).ceilToDouble());
+double statusChipWidth(dynamic v) => statusTextWidth(v) + 42;
+double statusTitleWidth(dynamic v) => 332 - statusChipWidth(v) - 12;
 String directoryYearLabel(JsonRow person) {
   final type = person['account_type'] == 'mahasiswa' ? 'Mahasiswa' : 'Alumni';
   final entry = str(person['entry_year'], '');
@@ -422,7 +428,7 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
         r['jobs'] as Map? ?? s.record('job', r['job_id']) ?? {},
       );
       return {
-        '2481:12217': fitText(str(j['title']), 216, 8.3),
+        '2481:12217': fitText(str(j['title']), statusTitleWidth(r['status']), 8.3),
         '2481:12224': status(r['status']),
         '2481:12226': fitText(str(j['company']), 332, 7.4),
         '2481:12229': 'Diajukan ${date(r['created_at'])}',
@@ -541,7 +547,18 @@ DesignNode bindScreen(AppState s, DesignNode root) {
               }
               if (b.source == 'JOB-05' &&
                   ['2481:12216', '2481:12217'].contains(n.baseId)) {
-                patch['w'] = 216.0;
+                patch['w'] = statusTitleWidth(r['status']);
+              }
+              if (b.source == 'JOB-05') {
+                if (n.baseId == '2481:12218') {
+                  patch.addAll({
+                    'x': 332 - statusChipWidth(r['status']),
+                    'w': statusChipWidth(r['status']),
+                  });
+                }
+                if (n.baseId == '2481:12224') {
+                  patch['w'] = statusTextWidth(r['status']);
+                }
               }
               if (n.baseId == '2481:12688') patch['w'] = 90.0;
               if (n.baseId == '2481:12689') {
