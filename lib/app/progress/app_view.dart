@@ -17,12 +17,20 @@ import 'form_bindings.dart';
 
 import '../app_router.dart';
 import 'feature_screen.dart';
+// Mentoring: logic tiap layar ada di file screen masing-masing.
+import '../../features/mentoring/screens/mentoring_01_hub_screen.dart'
+    show MentoringHubActions;
+import '../../features/mentoring/screens/mentoring_02_form_pengajuan_screen.dart'
+    show FormPengajuanMentoringActions, mentoringUsulanSlot;
+import '../../features/mentoring/screens/mentoring_03_konfirmasi_pengajuan_screen.dart'
+    show KonfirmasiPengajuanMentoringActions;
+import '../../features/mentoring/screens/mentoring_05_status_mentoring_screen.dart'
+    show StatusMentoringActions;
 
 part '../../features/authentication/logic/figma_authentication_actions.dart';
 part '../../features/account/logic/figma_account_actions.dart';
 part '../../features/directory/logic/figma_directory_actions.dart';
 part '../../features/portfolio/logic/figma_portfolio_actions.dart';
-part '../../features/mentoring/logic/figma_mentoring_actions.dart';
 part '../../features/job_referral/logic/figma_job_referral_actions.dart';
 part '../../features/home_notifications/logic/figma_home_notifications_actions.dart';
 part '../../features/ikasi_activities/logic/figma_ikasi_activities_actions.dart';
@@ -40,7 +48,10 @@ class _FigmaAppState extends FigmaActionHost
         AccountActions,
         DirectoryActions,
         PortfolioActions,
-        MentoringActions,
+        MentoringHubActions,
+        FormPengajuanMentoringActions,
+        KonfirmasiPengajuanMentoringActions,
+        StatusMentoringActions,
         JobReferralActions,
         HomeActions,
         ActivityActions {
@@ -343,13 +354,7 @@ class _FigmaAppState extends FigmaActionHost
       return;
     }
     if (s.screen == 'MEN-02' && n.values['slotId'] != null) {
-      // Perubahan 15 Des: chip "Usulkan waktu lain" membuka pemilih tanggal & jam.
-      if (n.values['slotId'] == mentoringUsulanSlot) {
-        await proposeMentoringTime();
-        return;
-      }
-      s.field('slot_id', n.values['slotId']);
-      s.update();
+      await pilihJadwalMentoring(n.values['slotId']);
       return;
     }
     if (s.screen == 'MEN-05' &&
@@ -661,21 +666,14 @@ class _FigmaAppState extends FigmaActionHost
       return;
     }
     if (s.screen == 'MEN-03') {
-      await s.go(
-        label == 'Lihat Pengajuan Saya' ? 'MEN-04' : 'MEN-01',
-        root: true,
-      );
+      await navigasiKonfirmasiMentoring(label);
       return;
     }
     if (s.screen == 'MEN-05' && label == 'Batalkan') {
       await cancelRequest('mentoring');
       return;
     }
-    if (label == 'Gabung Sesi' &&
-        s.selected['mentoring']?['status'] == 'accepted') {
-      await openLink(s.selected['mentoring']?['meeting_url']);
-      return;
-    }
+    if (label == 'Gabung Sesi' && await gabungSesiMentoring()) return;
     if (label == 'Post') {
       if (!s.repo.demo && s.me['account_type'] != 'alumni') {
         toast('Hanya alumni yang dapat memublikasikan lowongan.');

@@ -43,11 +43,11 @@ import 'package:fp_tekber_kel5/features/portfolio/screens/figma_portfolio_02_det
 import 'package:fp_tekber_kel5/features/portfolio/screens/figma_portfolio_03_create_screen.dart';
 import 'package:fp_tekber_kel5/features/portfolio/screens/figma_portfolio_04_edit_screen.dart';
 import 'package:fp_tekber_kel5/features/portfolio/screens/figma_portfolio_05_delete_confirmation.dart';
-import 'package:fp_tekber_kel5/features/mentoring/screens/figma_mentoring_01_hub_screen.dart';
-import 'package:fp_tekber_kel5/features/mentoring/screens/figma_mentoring_02_request_form_screen.dart';
-import 'package:fp_tekber_kel5/features/mentoring/screens/figma_mentoring_03_request_confirmation_screen.dart';
-import 'package:fp_tekber_kel5/features/mentoring/screens/figma_mentoring_04_my_requests_screen.dart';
-import 'package:fp_tekber_kel5/features/mentoring/screens/figma_mentoring_05_request_detail_screen.dart';
+import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_01_hub_screen.dart';
+import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_02_form_pengajuan_screen.dart';
+import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_03_konfirmasi_pengajuan_screen.dart';
+import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_04_daftar_pengajuan_screen.dart';
+import 'package:fp_tekber_kel5/features/mentoring/screens/mentoring_05_status_mentoring_screen.dart';
 import 'package:fp_tekber_kel5/features/job_referral/screens/figma_job_01_referral_list_screen.dart';
 import 'package:fp_tekber_kel5/features/job_referral/screens/figma_job_02_job_detail_screen.dart';
 import 'package:fp_tekber_kel5/features/job_referral/screens/figma_job_03_referral_request_form_screen.dart';
@@ -115,12 +115,11 @@ class AppRouter {
     '/portfolio/prt_03': (_) => const FigmaPortfolio03CreateScreen(),
     '/portfolio/prt_04': (_) => const FigmaPortfolio04EditScreen(),
     '/portfolio/prt_05': (_) => const FigmaPortfolio05DeleteConfirmation(),
-    '/mentoring/men_01': (_) => const FigmaMentoring01HubScreen(),
-    '/mentoring/men_02': (_) => const FigmaMentoring02RequestFormScreen(),
-    '/mentoring/men_03': (_) =>
-        const FigmaMentoring03RequestConfirmationScreen(),
-    '/mentoring/men_04': (_) => const FigmaMentoring04MyRequestsScreen(),
-    '/mentoring/men_05': (_) => const FigmaMentoring05RequestDetailScreen(),
+    '/mentoring/men_01': (_) => const MentoringHubScreen(),
+    '/mentoring/men_02': (_) => const FormPengajuanMentoringScreen(),
+    '/mentoring/men_03': (_) => const KonfirmasiPengajuanMentoringScreen(),
+    '/mentoring/men_04': (_) => const DaftarPengajuanMentoringScreen(),
+    '/mentoring/men_05': (_) => const StatusMentoringScreen(),
     '/job_referral/job_01': (_) => const FigmaJob01ReferralListScreen(),
     '/job_referral/job_02': (_) => const FigmaJob02JobDetailScreen(),
     '/job_referral/job_03': (_) => const FigmaJob03ReferralRequestFormScreen(),
