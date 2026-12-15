@@ -71,7 +71,7 @@ mixin JobReferralActions on FigmaActionHost {
         'description': s.value('description'),
         'responsibilities': lines(s.value('responsibilities')),
         'qualifications': lines(s.value('qualifications')),
-        'benefits': <String>[],
+        'benefits': lines(s.value('benefits')),
         'closes_at': s.value('closes_at').isEmpty
             ? null
             : DateTime.parse(s.value('closes_at'))
@@ -81,6 +81,7 @@ mixin JobReferralActions on FigmaActionHost {
         'status': 'published',
         'allows_referral': true,
       });
+      s.forms.remove('JOB-07');
       s.changed('jobs');
       await s.go('JOB-01');
       toast('Lowongan dipublikasikan.');

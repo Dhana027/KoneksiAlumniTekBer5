@@ -421,6 +421,13 @@ class NodeWidget extends StatelessWidget {
       );
     }
     if (n.name == 'div.checkrow') {
+      // JOB-07: tiap keuntungan punya status centang sendiri (disimpan di
+      // form 'benefits', satu per baris). Layar lain tetap memakai state.terms.
+      final benefitScreen = state.screen == 'JOB-07';
+      final benefitLabel = n.plainText.trim();
+      final checked = benefitScreen
+          ? state.value('benefits').split('\n').contains(benefitLabel)
+          : state.terms;
       final children = [
         for (var i = 0; i < n.children.length; i++)
           i == 0
@@ -430,18 +437,32 @@ class NodeWidget extends StatelessWidget {
                         children: [],
                       )
                     : n.children[i].copy(
-                        values: {'bg': state.terms ? 0xff006481 : 0xffffffff},
-                        children: state.terms ? n.children[i].children : [],
+                        values: {'bg': checked ? 0xff006481 : 0xffffffff},
+                        children: checked ? n.children[i].children : [],
                       )
               : n.children[i],
       ];
       return Semantics(
-        checked: state.terms,
+        checked: checked,
         label: n.plainText,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
-            state.terms = !state.terms;
+            if (benefitScreen) {
+              final chosen = state
+                  .value('benefits')
+                  .split('\n')
+                  .where((v) => v.isNotEmpty)
+                  .toList();
+              if (chosen.contains(benefitLabel)) {
+                chosen.remove(benefitLabel);
+              } else {
+                chosen.add(benefitLabel);
+              }
+              state.field('benefits', chosen.join('\n'));
+            } else {
+              state.terms = !state.terms;
+            }
             state.update();
           },
           child: NodeWidget(

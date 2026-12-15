@@ -699,7 +699,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
           ? 'Tidak ditentukan'
           : date(j['closes_at']),
       '2481:11890': date(j['created_at']),
-      '2481:11899': 'Jaringan Alumni SI ITS',
+      '2481:11899': str(j['referrer_name'], 'Jaringan Alumni SI ITS'),
       '2481:11901': '',
       '2481:11916': str(j['description']),
       '2481:11934': at(responsibilities, 0),
@@ -820,6 +820,41 @@ DesignNode bindScreen(AppState s, DesignNode root) {
           : '—',
       '2481:12429': status(ref['status']),
       '2481:12438': str(ref['response_note'], 'Belum ada tanggapan.'),
+    });
+  }
+  if (j != null && s.screen == 'JOB-02') {
+    // Kotak teks pada desain berlebar tetap (dari contoh Figma); lebarkan agar
+    // data asli (lokasi, tipe, nama referrer) tidak terpotong.
+    double chipWidth(String text) => (text.length * 7.7 + 24).ceilToDouble();
+    final firstChip = chipWidth(str(j['workplace']));
+    final secondChip = chipWidth(str(j['employment_type']).replaceAll('_', ' '));
+    root = root.map((n) {
+      switch (n.baseId) {
+        case '2481:11861':
+          return n.copy(values: {'w': firstChip});
+        case '2481:11862':
+          return n.copy(values: {'w': firstChip - 24});
+        case '2481:11863':
+          return n.copy(values: {'x': firstChip + 8, 'w': secondChip});
+        case '2481:11864':
+          return n.copy(values: {'w': secondChip - 24});
+        case '2481:11874':
+          return n.copy(values: {'x': 64.0, 'w': 260.0});
+        case '2481:11875':
+          return n.copy(values: {'w': 260.0, 'align': 'right'});
+        case '2481:11879':
+          return n.copy(values: {'x': 164.0, 'w': 160.0});
+        case '2481:11880':
+          return n.copy(values: {'w': 160.0, 'align': 'right'});
+        case '2481:11897':
+        case '2481:11898':
+        case '2481:11899':
+        case '2481:11900':
+        case '2481:11901':
+          return n.copy(values: {'w': 268.0});
+        default:
+          return n;
+      }
     });
   }
   root = root.map((n) {
