@@ -21,9 +21,10 @@ void main() {
     await tester.pumpWidget(FigmaApp(state: state));
     await tester.pumpAndSettle();
     final fields = find.byType(TextField);
-    expect(fields, findsNWidgets(2));
-    await tester.enterText(fields.at(0), 'yossi@example.com');
-    await tester.enterText(fields.at(1), 'Demo12345');
+    expect(fields, findsNWidgets(3));
+    await tester.enterText(fields.at(0), 'Yossi Kurniawan');
+    await tester.enterText(fields.at(1), 'yossi@example.com');
+    await tester.enterText(fields.at(2), 'Demo12345');
     await tester.tap(find.text('Masuk').first);
     await tester.pumpAndSettle();
     expect(state.screen, 'HOME-01');
@@ -219,8 +220,9 @@ void main() {
       await tester.pumpWidget(FigmaApp(state: state));
       await tester.pumpAndSettle();
       final fields = find.byType(TextField);
-      await tester.enterText(fields.at(0), 'demo@example.com');
-      await tester.enterText(fields.at(1), 'salah');
+      await tester.enterText(fields.at(0), 'Yossi Kurniawan');
+      await tester.enterText(fields.at(1), 'demo@example.com');
+      await tester.enterText(fields.at(2), 'salah');
       await tester.tap(find.text('Masuk').first);
       await tester.pumpAndSettle();
       expect(state.screen, 'AUTH-04');

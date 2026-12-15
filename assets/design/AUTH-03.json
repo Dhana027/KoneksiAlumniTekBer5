@@ -194,10 +194,103 @@
           ]
         },
         {
-          "id": "2481:5885",
+          "id": "AUTH-03-name-2481-6217",
           "name": "div.field",
           "x": 16.0,
           "y": 144.2,
+          "w": 358.0,
+          "h": 69.0,
+          "children": [
+            {
+              "id": "AUTH-03-name-2481-6218",
+              "name": "span.label:margin",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 358.0,
+              "h": 21.0,
+              "children": [
+                {
+                  "id": "AUTH-03-name-2481-6219",
+                  "name": "span.label",
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 358.0,
+                  "h": 15.0,
+                  "children": [
+                    {
+                      "id": "AUTH-03-name-2481-6220",
+                      "name": "Nama lengkap *",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 358.0,
+                      "h": 15.0,
+                      "fontSize": 13.0,
+                      "weight": 600,
+                      "text": "Nama lengkap *",
+                      "runs": [
+                        {
+                          "text": "Nama lengkap ",
+                          "fontSize": 13.0,
+                          "weight": 600
+                        },
+                        {
+                          "text": "*",
+                          "color": 4290386458,
+                          "fontSize": 13.0,
+                          "weight": 600
+                        }
+                      ],
+                      "lineHeight": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "AUTH-03-name-2481-6221",
+              "name": "div.input",
+              "x": 0.0,
+              "y": 21.0,
+              "w": 358.0,
+              "h": 48.0,
+              "bg": 4294967295,
+              "border": 4290693327,
+              "radius": 8.0,
+              "borderWidth": 1,
+              "children": [
+                {
+                  "id": "AUTH-03-name-2481-6222",
+                  "name": "span.grow",
+                  "x": 15.0,
+                  "y": 16.0,
+                  "w": 328.0,
+                  "h": 16.0,
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "AUTH-03-name-2481-6223",
+                      "name": "Nama lengkap",
+                      "x": 0.0,
+                      "y": 0.0,
+                      "w": 328.0,
+                      "h": 16.0,
+                      "fontSize": 14.0,
+                      "weight": 400,
+                      "text": "Masukkan nama lengkap",
+                      "lineHeight": 16.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "field": "full_name"
+        },
+        {
+          "id": "2481:5885",
+          "name": "div.field",
+          "x": 16.0,
+          "y": 229.2,
           "w": 358.0,
           "h": 69.0,
           "children": [
@@ -285,7 +378,7 @@
           "id": "2481:5895",
           "name": "div.field",
           "x": 16.0,
-          "y": 233.2,
+          "y": 318.2,
           "w": 358.0,
           "h": 69.0,
           "children": [
@@ -382,7 +475,7 @@
           "id": "2481:5908",
           "name": "div:margin",
           "x": 16.0,
-          "y": 322.2,
+          "y": 407.2,
           "w": 358.0,
           "h": 11.0,
           "children": [
@@ -416,7 +509,7 @@
           "id": "2481:5911",
           "name": "div.btn",
           "x": 16.0,
-          "y": 353.2,
+          "y": 438.2,
           "w": 358.0,
           "h": 48.0,
           "bg": 4278215809,
@@ -445,7 +538,7 @@
           "id": "2481:5927",
           "name": "div.body",
           "x": 16.0,
-          "y": 421.2,
+          "y": 506.2,
           "w": 358.0,
           "h": 21.0,
           "children": [

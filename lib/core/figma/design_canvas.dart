@@ -184,6 +184,68 @@ class NodeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = node;
+    if (n.name == 'profile-files') {
+      final example = n.values['example'] == true;
+      Widget button(String action, String label, IconData icon) => Expanded(
+        child: OutlinedButton.icon(
+          onPressed: () => onAction(n.copy(values: {'action': action})),
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            backgroundColor: Colors.white,
+            side: const BorderSide(color: Color(0xffbed3db)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          icon: Icon(icon, size: 18),
+          label: Text(
+            label,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+        ),
+      );
+      return Column(
+        children: [
+          if (example)
+            const SizedBox(
+              height: 28,
+              child: Center(
+                child: Text(
+                  'Profil contoh · Data fiktif',
+                  style: TextStyle(
+                    color: Color(0xff006481),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          Expanded(
+            child: Row(
+              children: [
+                if (n.values['bio'] == true)
+                  button('preview-bio', 'Lihat biografi', Icons.badge_outlined),
+                if (n.values['bio'] == true && n.values['cv'] == true)
+                  const SizedBox(width: 10),
+                if (n.values['cv'] == true)
+                  button('view-cv', 'Lihat CV', Icons.description_outlined),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+    if (n.name == 'attachment') {
+      return OutlinedButton.icon(
+        onPressed: n.values['disabled'] == true ? null : () => onAction(n),
+        icon: const Icon(Icons.description_outlined, size: 18),
+        label: Text(
+          n.text ?? 'Lihat dokumen',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      );
+    }
     if (n.name == 'auth-role-radio') {
       final selected = n.values['selected'] == true;
       return Semantics(
@@ -617,6 +679,15 @@ class NodeWidget extends StatelessWidget {
   );
   bool _interactive(DesignNode n) =>
       state.screen == 'DIR-04' && n.name == 'div.between' ||
+      state.screen.startsWith('DIR-') &&
+          [
+            '2481:8477',
+            '2481:8479',
+            '2481:8970',
+            '2481:8972',
+            '2481:9695',
+            '2481:9697',
+          ].contains(n.baseId) ||
       n.values['clickable'] == true ||
       n.values['action'] != null ||
       n.values['recordId'] != null && n.name == 'div.card' ||
@@ -774,7 +845,12 @@ class AcademicDesignSelect extends StatelessWidget {
               option['code']!: option['name']!,
           }
         : {for (final year in AcademicOptions.years) year: year};
-    if (field == 'year') options[''] = 'Semua angkatan';
+    if (field == 'year') {
+      options
+        ..clear()
+        ..[''] = 'Semua angkatan'
+        ..addAll({for (final year in state.directoryYears) year: year});
+    }
     final selected = state.value(field);
     final validSelection = options.containsKey(selected) ? selected : null;
     final label = department
@@ -1026,8 +1102,18 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
 String mentoringSlotLabel(DateTime value) {
   const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
   const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-    'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'Mei',
+    'Jun',
+    'Jul',
+    'Agu',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
   ];
   final d = value.toLocal();
   String two(int n) => n.toString().padLeft(2, '0');

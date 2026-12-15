@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import '../documents/attachment_viewer.dart';
+
 Widget designImage(String source, {BoxFit fit = BoxFit.cover}) {
   Widget failed() => const ColoredBox(
     color: Color(0xffedf1f4),
@@ -106,13 +108,39 @@ class _DesignGalleryState extends State<DesignGallery> {
 class MediaViewer extends StatefulWidget {
   final List<String> images;
   final int initial;
-  const MediaViewer({super.key, required this.images, this.initial = 0});
+  final Future<Attachment> Function(int)? download;
+  const MediaViewer({
+    super.key,
+    required this.images,
+    this.initial = 0,
+    this.download,
+  });
   @override
   State<MediaViewer> createState() => _MediaViewerState();
 }
 
 class _MediaViewerState extends State<MediaViewer> {
   late int index;
+  bool saving = false;
+  Future<void> save() async {
+    if (saving || widget.download == null) return;
+    setState(() => saving = true);
+    try {
+      final file = await widget.download!(index);
+      if (mounted) await saveAttachment(context, file.name, file.bytes);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Gambar tidak dapat diunduh. Periksa akses file.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
   late final PageController pages;
   @override
   void initState() {
@@ -128,9 +156,9 @@ class _MediaViewerState extends State<MediaViewer> {
   }
 
   @override
-  Widget build(BuildContext context) => Dialog.fullscreen(
+  Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.black,
-    child: SafeArea(
+    body: SafeArea(
       child: Column(
         children: [
           Row(
@@ -147,7 +175,14 @@ class _MediaViewerState extends State<MediaViewer> {
                   style: const TextStyle(color: Colors.white),
                 ),
               ),
-              const SizedBox(width: 48),
+              IconButton(
+                tooltip: 'Unduh gambar',
+                onPressed: saving || widget.download == null ? null : save,
+                icon: Icon(
+                  saving ? Icons.hourglass_empty : Icons.download_outlined,
+                  color: Colors.white,
+                ),
+              ),
             ],
           ),
           Expanded(

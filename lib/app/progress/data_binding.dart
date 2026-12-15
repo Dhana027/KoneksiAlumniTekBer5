@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/painting.dart' as painting;
 import 'package:intl/intl.dart';
 
 import '../../core/services/progress_repository.dart';
@@ -7,6 +8,7 @@ import '../../core/figma/design_node.dart';
 import 'app_state.dart';
 import 'form_bindings.dart';
 part 'interaction_binding.dart';
+part 'directory_binding.dart';
 
 String str(dynamic v, [String fallback = '—']) =>
     v == null || v.toString().isEmpty ? fallback : v.toString();
@@ -26,7 +28,30 @@ String date(dynamic value, {bool time = false}) {
         ).format(d.toLocal());
 }
 
+String fileDetails(JsonRow cv) {
+  final size = cv['file_size'] as num?;
+  final created = cv['created_at'];
+  return [
+    if (size != null && size > 0)
+      size < 1024
+          ? '$size byte'
+          : size < 1048576
+          ? '${(size / 1024).toStringAsFixed(1)} KB'
+          : '${(size / 1048576).toStringAsFixed(1)} MB',
+    if (created != null) date(created),
+  ].join(' · ');
+}
+
 String status(dynamic v) => statuses[v] ?? str(v);
+String directoryYearLabel(JsonRow person) {
+  final type = person['account_type'] == 'mahasiswa' ? 'Mahasiswa' : 'Alumni';
+  final entry = str(person['entry_year'], '');
+  final graduation = str(person['graduation_year'], '');
+  if (entry.isNotEmpty) return '$type · Angkatan $entry';
+  if (graduation.isNotEmpty) return '$type · Lulus $graduation';
+  return type;
+}
+
 String roleCompany(JsonRow r) => [
   r['job_title'],
   r['company'],
@@ -160,8 +185,7 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
         '2481:9003': initials(r['full_name']),
         '2481:9006': str(r['full_name']),
         '2481:9008': roleCompany(r),
-        '2481:9010':
-            '${r['account_type'] == 'mahasiswa' ? 'Mahasiswa' : 'Alumni'} · Angkatan ${str(r['entry_year'])}',
+        '2481:9010': directoryYearLabel(r),
         '2481:9012': skills.join(' · '),
       };
     case 'MEN-01':
@@ -235,7 +259,6 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
 }
 
 DesignNode bindScreen(AppState s, DesignNode root) {
-  final live = !s.repo.demo;
   var binding = lists[s.screen];
   if (['DIR-04', 'DIR-05', 'DIR-06', 'DIR-09'].contains(s.screen)) {
     final content = root.children
@@ -324,6 +347,26 @@ DesignNode bindScreen(AppState s, DesignNode root) {
                 'recordKind': b.kind,
               };
               if (text.containsKey(n.baseId)) patch['text'] = text[n.baseId];
+              if (['2481:10232', '2481:10233'].contains(n.baseId)) {
+                patch['w'] = 308.0;
+              }
+              if (n.baseId == '2481:10237') patch['w'] = 94.0;
+              if (n.baseId == '2481:10238') patch['w'] = 78.0;
+              if (n.baseId == '2481:10239') patch['x'] = 102.0;
+              if (n.baseId == '2481:10240') patch['w'] = 58.0;
+              if (n.baseId == '2481:12688') patch['w'] = 90.0;
+              if (n.baseId == '2481:12689') {
+                patch.addAll({'x': 8.0, 'w': 74.0, 'align': 'center'});
+              }
+              if (n.baseId == '2481:12690') {
+                patch.addAll({'w': 69.0, 'x': 275.0});
+              }
+              if (n.baseId == '2481:12691') {
+                patch.addAll({'w': 49.0, 'align': 'center'});
+              }
+              if (['2481:9006', '2481:9008', '2481:9010'].contains(n.baseId)) {
+                patch['w'] = 276.0;
+              }
               if (n.values['asset'] != null &&
                   !n.values['asset'].toString().endsWith('.svg')) {
                 patch['asset'] = null;
@@ -392,7 +435,31 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     });
   }
   final overrides = <String, String>{};
-  if (s.screen == 'DIR-04' && (live || s.dirty.contains('search_history'))) {
+  if (s.screen == 'DIR-12') {
+    overrides.addAll({
+      '2481:10125': s.directoryFailureMessage.title,
+      '2481:10127': s.directoryFailureMessage.body,
+    });
+    root = root.map((n) {
+      if (n.values['asset'] != null &&
+          n.width >= 40 &&
+          n.height >= 40 &&
+          n.y < 400) {
+        return n.copy(
+          values: {
+            'asset': null,
+            'text': '!',
+            'fontSize': 40.0,
+            'weight': 700,
+            'align': 'center',
+            'color': 0xffba1a1a,
+          },
+        );
+      }
+      return n;
+    });
+  }
+  if (s.screen == 'DIR-04') {
     final recent = [...s.data['search_history'] ?? <JsonRow>[]]
       ..sort(
         (a, b) =>
@@ -426,7 +493,11 @@ DesignNode bindScreen(AppState s, DesignNode root) {
   if (s.screen.startsWith('PRT-') &&
       owner != null &&
       owner['id'] != s.repo.uid) {
-    overrides['2481:10206'] = 'Portofolio ${str(owner['full_name'])}';
+    overrides['2481:10206'] = 'Portofolio';
+    overrides['2481:10214'] = str(owner['full_name'], 'Portofolio anggota');
+    overrides['2481:10216'] = owner['_sample'] != null
+        ? 'Profil contoh · Buka proyek untuk melihat dan mengunduh gambarnya.'
+        : 'Proyek yang dipublikasikan oleh pemilik profil.';
     root = root.map(
       (n) => (n.baseId == '2481:10283' || n.name == 'div.acts')
           ? n.copy(children: [])
@@ -441,13 +512,11 @@ DesignNode bindScreen(AppState s, DesignNode root) {
       '2481:6611': '$percentage%',
     });
   }
-  if ((live || s.dirty.contains('cv_documents')) && s.screen == 'ACC-07') {
+  if (s.screen == 'ACC-07') {
     final cv = (s.data['cv_documents'] ?? []).firstOrNull;
     overrides.addAll({
       '2481:7787': str(cv?['file_name'], 'Belum ada CV'),
-      '2481:7789': cv == null
-          ? ''
-          : '${((cv['file_size'] as num? ?? 0) / 1048576).toStringAsFixed(1)} MB · ${date(cv['created_at'])}',
+      '2481:7789': cv == null ? '' : fileDetails(cv),
     });
   }
   if (s.screen == 'AUTH-07') {
@@ -542,7 +611,7 @@ DesignNode bindScreen(AppState s, DesignNode root) {
       '2481:9821': initials(p['full_name']),
       '2481:9824': str(p['full_name']),
       '2481:9826': roleCompany(p),
-      '2481:9828': 'Alumni · Angkatan ${str(p['entry_year'])}',
+      '2481:9828': directoryYearLabel(p),
       '2481:9833': str(p['city']),
       '2481:9857': str(p['bio'], 'Belum ada ringkasan.'),
       '2481:9870': at(skills, 0),
@@ -572,17 +641,24 @@ DesignNode bindScreen(AppState s, DesignNode root) {
             ? 'Belum ada pengalaman.'
             : '${ex.first['position']} · ${ex.first['organization']}',
         '2481:9896': ex.isEmpty ? '' : str(ex.first['description'], ''),
-        '2481:9902': '',
-        '2481:9904': '',
-        '2481:9906': '',
+        '2481:9902': ex.length < 2 ? '' : date(ex[1]['start_date']),
+        '2481:9904': ex.length < 2
+            ? ''
+            : roleCompany({
+                'job_title': ex[1]['position'],
+                'company': ex[1]['organization'],
+              }),
+        '2481:9906': ex.length < 2 ? '' : str(ex[1]['description'], ''),
         '2481:9919': ed.isEmpty
             ? 'Belum ada pendidikan.'
             : str(ed.first['institution']),
         '2481:9921': ed.isEmpty
             ? ''
             : '${str(ed.first['start_year'])} — ${str(ed.first['end_year'])}',
-        '2481:9940': 'Lihat portofolio yang dipublikasikan',
-        '2481:9942': '',
+        '2481:9940': str(p['_project']?['title'], 'Lihat portofolio'),
+        '2481:9942': p['_project'] != null
+            ? 'Pratinjau dan unduh gambar'
+            : 'Lihat proyek yang dipublikasikan',
         '2481:8792': ex.isEmpty
             ? 'Belum ada pengalaman.'
             : str(ex.first['position']),
@@ -781,5 +857,5 @@ DesignNode bindScreen(AppState s, DesignNode root) {
 
     return n;
   });
-  return bindFunctionality(s, root);
+  return bindDocumentsAndDirectory(s, bindFunctionality(s, root));
 }

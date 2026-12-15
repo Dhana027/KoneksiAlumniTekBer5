@@ -5,6 +5,10 @@ void main() {
     'Profile update omits identity, role and trigger-owned columns',
     () async {
       final api = ApiHarness((req) {
+        if (req.url.path.endsWith('/profile_skills')) {
+          expect(req.url.queryParameters['user_id'], 'eq.$selfId');
+          return reply([]);
+        }
         if (req.url.path.endsWith('/profiles')) {
           expect(req.method, 'PATCH');
           expect(req.url.queryParameters['id'], 'eq.$selfId');
@@ -30,7 +34,7 @@ void main() {
         'email': 'forged',
       });
       expect(result['full_name'], 'Yossi');
-      expect(api.requests.length, 2);
+      expect(api.requests.length, 3);
     },
   );
   test(

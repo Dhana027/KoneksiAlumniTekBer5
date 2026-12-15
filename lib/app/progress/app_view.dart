@@ -8,6 +8,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/services/progress_repository.dart';
+import '../../core/documents/attachment_viewer.dart';
+import '../../core/documents/attachment_data.dart';
 import '../../core/figma/design_canvas.dart';
 import '../../core/figma/design_node.dart';
 import '../../core/figma/media_gallery.dart';
@@ -299,12 +301,32 @@ class _FigmaAppState extends FigmaActionHost
     if (s.busy || n.values['disabled'] == true) return;
     final label = n.plainText.trim().replaceAll(RegExp(r'\s+'), ' ');
     final path = ancestors(n.id);
-    if (n.values['action'] == 'cv-link') {
+    if (n.values['action'] == 'preview-bio') {
+      final person = s.screen == 'ACC-02' ? s.me : s.selected['person'];
+      if (person == null) return;
+      await run(() async {
+        final png = await profilePng(person);
+        final name = str(person['full_name'], 'KonekSI').replaceAll(' ', '_');
+        await showAttachment(Attachment('Biografi_$name.png', png));
+      });
+      return;
+    }
+    if (n.values['action'] == 'cv-link' || n.values['action'] == 'file-link') {
       await run(() async {
         final path = n.values['storagePath'];
-        if (path == null) throw StateError('CV belum tersedia.');
-        await openLink(await s.repo.signedUrl('cv-documents', path));
+        if (path == null) throw StateError('Dokumen belum tersedia.');
+        await showAttachment(
+          await s.repo.storedAttachment(
+            n.values['bucket'] ?? 'cv-documents',
+            path,
+            n.values['fileName'],
+          ),
+        );
       });
+      return;
+    }
+    if (n.values['action'] == 'own-cv') {
+      await openCv();
       return;
     }
     if (n.values['action'] == 'gallery') {
@@ -327,9 +349,7 @@ class _FigmaAppState extends FigmaActionHost
     if (s.screen == 'PRT-02' &&
         n.name == 'div.iconbtn' &&
         path.any((x) => x.name == 'div.acts')) {
-      await openPortfolioAction(
-        n.baseId == '2481:10360' ? 'PRT-05' : 'PRT-04',
-      );
+      await openPortfolioAction(n.baseId == '2481:10360' ? 'PRT-05' : 'PRT-04');
       return;
     }
     if (s.screen == 'HOME-02') {
@@ -610,6 +630,13 @@ class _FigmaAppState extends FigmaActionHost
     if (s.screen.startsWith('DIR-')) {
       if (await directoryAction(n, label)) return;
     }
+    if (s.screen.startsWith('DIR-') &&
+        s.selected['person']?['_sample'] != null &&
+        const ['Connect', 'Message', 'Kirim Pesan'].contains(label) &&
+        !s.repo.demo) {
+      toast('Profil contoh tidak menerima pesan atau koneksi.');
+      return;
+    }
     if (label == 'Connect') {
       await run(() async {
         final person = s.selected['person'];
@@ -869,7 +896,10 @@ class _FigmaAppState extends FigmaActionHost
       'activity': 'IKS-02',
       'notification': 'HOME-03',
     }[kind];
-    if (kind == 'person' && !s.repo.demo && s.selected['person'] != null) {
+    if (kind == 'person' &&
+        !s.repo.demo &&
+        s.selected['person'] != null &&
+        s.selected['person']?['_sample'] == null) {
       final person = s.selected['person']!;
       person['connection_status'] = (await s.repo.connectionState(
         person['id'],
@@ -960,16 +990,14 @@ class _FigmaAppState extends FigmaActionHost
             )
             .toList();
         // Perubahan 15 Des: mahasiswa juga bisa mengusulkan waktu sendiri.
-        options.add(
-          const MapEntry(mentoringUsulanSlot, 'Usulkan waktu lain…'),
-        );
+        options.add(const MapEntry(mentoringUsulanSlot, 'Usulkan waktu lain…'));
       } catch (e) {
         toast(AppState.readableError(e));
         return;
       }
     } else {
       final field = key == 'year' ? 'entry_year' : key;
-      options = (s.data['directory'] ?? [])
+      options = s.membersOfType
           .map((r) => str(r[field], ''))
           .where((v) => v.isNotEmpty)
           .toSet()
@@ -1050,6 +1078,25 @@ class _FigmaAppState extends FigmaActionHost
       builder: (_) => MediaViewer(
         images: images,
         initial: node.values['imageIndex'] as int? ?? 0,
+        download: (index) async {
+          final source = images[index];
+          if (source.startsWith('assets/samples/')) {
+            return Attachment(source.split('/').last, await assetBytes(source));
+          }
+          final isProject = s.screen.startsWith('PRT-');
+          final parent = s.selected[isProject ? 'portfolio' : 'activity'];
+          final files =
+              parent?[isProject ? 'portfolio_files' : 'activity_photos']
+                  as List? ??
+              [];
+          final file = files.where((f) => f['_url'] == source).firstOrNull;
+          if (file == null) throw StateError('Gambar tidak tersedia.');
+          return s.repo.storedAttachment(
+            isProject ? 'portfolio-files' : 'activity-photos',
+            file['storage_path'],
+            file['file_name'],
+          );
+        },
       ),
     );
   }
@@ -1109,6 +1156,17 @@ abstract class FigmaActionHost extends State<FigmaApp> {
   Future<void> saveAccount();
   Future<void> upload(DesignNode node);
   Future<List<JsonRow>> attachFiles(String bucket, String parent);
+  Future<void> showAttachment(Attachment file) async {
+    if (!mounted) return;
+    messenger.currentState?.removeCurrentSnackBar();
+    await navigator.currentState!.push<void>(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => AttachmentViewer(file: file),
+      ),
+    );
+  }
+
   Future<void> openCv({String? userId});
   Future<void> deleteCv();
   Future<bool> directoryAction(DesignNode n, String label);

@@ -37,6 +37,10 @@ void main() {
           expect(req.method, 'GET');
           return reply([]);
         }
+        if (req.url.path.endsWith('/connection_requests')) {
+          expect(req.method, 'GET');
+          return reply([]);
+        }
         expect(req.url.path, '/rest/v1/rpc/request_connection');
         expect(body(req), {'p_recipient_id': otherId});
         return reply(resourceId);
@@ -45,7 +49,7 @@ void main() {
       await api.login();
       await api.repo.load('directory');
       expect((await api.repo.connect(otherId))['id'], resourceId);
-      expect(api.requests.length, 2);
+      expect(api.requests.length, 3);
     },
   );
   test(

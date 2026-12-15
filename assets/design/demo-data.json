@@ -35,10 +35,49 @@
         "Python"
       ],
       "city": "Surabaya, Jawa Timur",
-      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "bio": "Saya membantu tim produk memahami kebiasaan pengguna lewat analisis kohor dan visualisasi data.",
       "department_code": "SI",
       "avatar_path": null,
-      "linkedin_url": null
+      "linkedin_url": null,
+      "_sample": "raka",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2018,
+          "end_year": 2022
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Data Analyst",
+          "organization": "Nusa Digital",
+          "description": "Menyatukan data kunjungan dan transaksi untuk melihat kapan pengguna berhenti kembali.",
+          "start_date": "2022-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-raka",
+        "user_id": "00000000-0000-4000-8000-000000000010",
+        "title": "Dashboard retensi pengguna",
+        "category": "Data",
+        "team": "Tim Nusa Digital",
+        "description": "Menyatukan data kunjungan dan transaksi untuk melihat kapan pengguna berhenti kembali. Tim produk dapat membandingkan retensi per minggu dan memilih tahap orientasi yang perlu diperbaiki.",
+        "project_role": "Data Analyst",
+        "tools": [
+          "Power BI"
+        ],
+        "technologies": [
+          "Data Analytics",
+          "SQL",
+          "Python"
+        ],
+        "started_on": "2022-06-01",
+        "finished_on": "2022-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/raka-project.png"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000011",
@@ -54,10 +93,49 @@
         "User Research"
       ],
       "city": "Surabaya, Jawa Timur",
-      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "bio": "Saya merancang pengalaman digital yang mudah diakses, terutama untuk layanan kesehatan.",
       "department_code": "SI",
       "avatar_path": null,
-      "linkedin_url": null
+      "linkedin_url": null,
+      "_sample": "nadia",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2018,
+          "end_year": 2022
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Product Designer",
+          "organization": "Arunika Studio",
+          "description": "Menguji prototipe pemesanan jadwal dan merapikan alur konfirmasi bagi pasien baru.",
+          "start_date": "2022-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-nadia",
+        "user_id": "00000000-0000-4000-8000-000000000011",
+        "title": "Reservasi klinik kampus",
+        "category": "UI/UX",
+        "team": "Tim Arunika Studio",
+        "description": "Menguji prototipe pemesanan jadwal dan merapikan alur konfirmasi bagi pasien baru. Pasien dapat memilih dokter, memeriksa waktu dan mengubah reservasi dari satu halaman.",
+        "project_role": "Product Designer",
+        "tools": [
+          "Figma"
+        ],
+        "technologies": [
+          "UI/UX Design",
+          "Figma",
+          "User Research"
+        ],
+        "started_on": "2022-06-01",
+        "finished_on": "2022-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/nadia-project.png"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000012",
@@ -73,10 +151,217 @@
         "Dart"
       ],
       "city": "Surabaya, Jawa Timur",
-      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "bio": "Saya mengembangkan aplikasi mobile dengan fokus pada navigasi dan akses informasi saat jaringan terbatas.",
       "department_code": "SI",
       "avatar_path": null,
-      "linkedin_url": null
+      "linkedin_url": null,
+      "_sample": "arga",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2020,
+          "end_year": 2024
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Software Engineer",
+          "organization": "Nusa Digital",
+          "description": "Membangun pencarian halte dan penyimpanan rute favorit yang dapat dibuka kembali secara luring.",
+          "start_date": "2024-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-arga",
+        "user_id": "00000000-0000-4000-8000-000000000012",
+        "title": "Penunjuk rute kampus",
+        "category": "Mobile Dev",
+        "team": "Tim Nusa Digital",
+        "description": "Membangun pencarian halte dan penyimpanan rute favorit yang dapat dibuka kembali secara luring. Pengguna bisa membandingkan dua rute berdasarkan durasi dan jarak berjalan kaki.",
+        "project_role": "Software Engineer",
+        "tools": [
+          "Flutter"
+        ],
+        "technologies": [
+          "Software Engineering",
+          "Flutter",
+          "Dart"
+        ],
+        "started_on": "2024-06-01",
+        "finished_on": "2024-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/arga-project.png"
+      }
+    },
+    {
+      "id": "contoh-4",
+      "full_name": "Laras Utami",
+      "job_title": "Product Manager",
+      "company": "Ruang Karya",
+      "entry_year": 2019,
+      "graduation_year": 2023,
+      "skills": [
+        "Product",
+        "User Research",
+        "SQL"
+      ],
+      "city": "Bandung",
+      "account_type": "alumni",
+      "department_code": "SI",
+      "_sample": "laras",
+      "bio": "Saya menghubungkan temuan riset pengguna dengan prioritas pengembangan produk.",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2019,
+          "end_year": 2023
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Product Manager",
+          "organization": "Ruang Karya",
+          "description": "Mengelompokkan usulan pelanggan dan menyepakati urutan rilis bersama tim desain serta teknik.",
+          "start_date": "2023-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-laras",
+        "user_id": "contoh-4",
+        "title": "Peta prioritas fitur",
+        "category": "Lainnya",
+        "team": "Tim Ruang Karya",
+        "description": "Mengelompokkan usulan pelanggan dan menyepakati urutan rilis bersama tim desain serta teknik. Setiap usulan memiliki pemilik, perkiraan upaya, dan ukuran keberhasilan yang jelas.",
+        "project_role": "Product Manager",
+        "tools": [
+          "FigJam"
+        ],
+        "technologies": [
+          "Product",
+          "User Research",
+          "SQL"
+        ],
+        "started_on": "2023-06-01",
+        "finished_on": "2023-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/laras-project.png"
+      }
+    },
+    {
+      "id": "contoh-5",
+      "full_name": "Bima Aditya",
+      "job_title": "Data Analyst",
+      "company": "Saku Bisnis",
+      "entry_year": 2021,
+      "graduation_year": 2025,
+      "skills": [
+        "Data Analytics",
+        "SQL",
+        "Tableau"
+      ],
+      "city": "Malang",
+      "account_type": "alumni",
+      "department_code": "SI",
+      "_sample": "bima",
+      "bio": "Saya mengolah data transaksi untuk membantu pemilik toko memahami kinerja setiap cabang.",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2021,
+          "end_year": 2025
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Data Analyst",
+          "organization": "Saku Bisnis",
+          "description": "Menyusun laporan penjualan harian dengan perbandingan produk, periode, dan lokasi toko.",
+          "start_date": "2025-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-bima",
+        "user_id": "contoh-5",
+        "title": "Analisis penjualan ritel",
+        "category": "Data",
+        "team": "Tim Saku Bisnis",
+        "description": "Menyusun laporan penjualan harian dengan perbandingan produk, periode, dan lokasi toko. Manajer dapat menelusuri perubahan pendapatan sampai ke kategori produk yang paling berpengaruh.",
+        "project_role": "Data Analyst",
+        "tools": [
+          "Tableau"
+        ],
+        "technologies": [
+          "Data Analytics",
+          "SQL",
+          "Tableau"
+        ],
+        "started_on": "2025-06-01",
+        "finished_on": "2025-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/bima-project.png"
+      }
+    },
+    {
+      "id": "contoh-6",
+      "full_name": "Dini Anggraini",
+      "job_title": "UX Researcher",
+      "company": "Arunika Studio",
+      "entry_year": 2022,
+      "graduation_year": 2026,
+      "skills": [
+        "User Research",
+        "Figma",
+        "UX Writing"
+      ],
+      "city": "Jakarta",
+      "account_type": "alumni",
+      "department_code": "SI",
+      "_sample": "dini",
+      "bio": "Saya meneliti cara pengguna memahami instruksi dan pesan kesalahan pada aplikasi.",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2022,
+          "end_year": 2026
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Ux Researcher",
+          "organization": "Arunika Studio",
+          "description": "Menjalankan wawancara dan uji pemahaman untuk memperbaiki instruksi pada alur pendaftaran.",
+          "start_date": "2026-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-dini",
+        "user_id": "contoh-6",
+        "title": "Riset pengalaman orientasi",
+        "category": "UI/UX",
+        "team": "Tim Arunika Studio",
+        "description": "Menjalankan wawancara dan uji pemahaman untuk memperbaiki instruksi pada alur pendaftaran. Panduan penulisan baru memuat istilah konsisten dan contoh pesan yang dapat ditindaklanjuti.",
+        "project_role": "Ux Researcher",
+        "tools": [
+          "Figma"
+        ],
+        "technologies": [
+          "User Research",
+          "Figma",
+          "UX Writing"
+        ],
+        "started_on": "2026-06-01",
+        "finished_on": "2026-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/dini-project.png"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000013",
@@ -92,10 +377,49 @@
         "Kubernetes"
       ],
       "city": "Surabaya, Jawa Timur",
-      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "bio": "Saya mempelajari perancangan antarmuka dan pengelolaan layanan cloud untuk praktikum.",
       "department_code": "SI",
       "avatar_path": null,
-      "linkedin_url": null
+      "linkedin_url": null,
+      "_sample": "jane",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2022,
+          "end_year": 2026
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Ui/Ux Architect",
+          "organization": "TechFlow",
+          "description": "Membuat portal pemantauan layanan dan merapikan alur permintaan ruang kerja.",
+          "start_date": "2023-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-jane",
+        "user_id": "00000000-0000-4000-8000-000000000013",
+        "title": "Portal layanan komputasi",
+        "category": "Web Dev",
+        "team": "Tim TechFlow",
+        "description": "Membuat portal pemantauan layanan dan merapikan alur permintaan ruang kerja. Mahasiswa dapat mengenali status layanan dan waktu pemakaian dari satu halaman.",
+        "project_role": "Ui/Ux Architect",
+        "tools": [
+          "Go"
+        ],
+        "technologies": [
+          "GoLang",
+          "AWS",
+          "Kubernetes"
+        ],
+        "started_on": "2023-06-01",
+        "finished_on": "2023-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/jane-project.png"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000014",
@@ -111,10 +435,49 @@
         "React"
       ],
       "city": "Surabaya, Jawa Timur",
-      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "bio": "Saya merancang komponen antarmuka yang konsisten untuk layanan mahasiswa.",
       "department_code": "SI",
       "avatar_path": null,
-      "linkedin_url": null
+      "linkedin_url": null,
+      "_sample": "marcus",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2023,
+          "end_year": 2027
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Product Designer",
+          "organization": "TechFlow",
+          "description": "Menyusun pustaka tombol dan formulir yang mudah digunakan kembali oleh tim pengembang.",
+          "start_date": "2024-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-marcus",
+        "user_id": "00000000-0000-4000-8000-000000000014",
+        "title": "Pustaka desain kampus",
+        "category": "UI/UX",
+        "team": "Tim TechFlow",
+        "description": "Menyusun pustaka tombol dan formulir yang mudah digunakan kembali oleh tim pengembang. Tim memiliki contoh tampilan kosong, berhasil, dan gagal untuk setiap komponen.",
+        "project_role": "Product Designer",
+        "tools": [
+          "Figma"
+        ],
+        "technologies": [
+          "Figma",
+          "Design Systems",
+          "React"
+        ],
+        "started_on": "2024-06-01",
+        "finished_on": "2024-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/marcus-project.png"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000015",
@@ -130,10 +493,49 @@
         "SQL"
       ],
       "city": "Surabaya, Jawa Timur",
-      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "bio": "Saya tertarik pada analisis pendidikan dan penyajian data yang mudah dibaca.",
       "department_code": "SI",
       "avatar_path": null,
-      "linkedin_url": null
+      "linkedin_url": null,
+      "_sample": "sofia",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2024,
+          "end_year": 2028
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Data Analyst",
+          "organization": "Analytics.ai",
+          "description": "Membuat ringkasan kehadiran berdasarkan kelas dan pertemuan.",
+          "start_date": "2025-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-sofia",
+        "user_id": "00000000-0000-4000-8000-000000000015",
+        "title": "Dashboard kehadiran kelas",
+        "category": "Data",
+        "team": "Tim Analytics.ai",
+        "description": "Membuat ringkasan kehadiran berdasarkan kelas dan pertemuan. Koordinator dapat mengenali kelas yang membutuhkan tindak lanjut lebih awal.",
+        "project_role": "Data Analyst",
+        "tools": [
+          "Tableau"
+        ],
+        "technologies": [
+          "Python",
+          "Tableau",
+          "SQL"
+        ],
+        "started_on": "2025-06-01",
+        "finished_on": "2025-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/sofia-project.png"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000016",
@@ -149,10 +551,49 @@
         "Hubspot"
       ],
       "city": "Surabaya, Jawa Timur",
-      "bio": "Mengolah pengalaman menjadi karya dan senang berbagi pengetahuan dengan jejaring Sistem Informasi ITS.",
+      "bio": "Saya menggabungkan riset pemasaran dengan analisis perilaku pengunjung situs.",
       "department_code": "SI",
       "avatar_path": null,
-      "linkedin_url": null
+      "linkedin_url": null,
+      "_sample": "david",
+      "education": [
+        {
+          "institution": "Institut Teknologi Sepuluh Nopember",
+          "degree": "S1 Sistem Informasi",
+          "start_year": 2021,
+          "end_year": 2025
+        }
+      ],
+      "experiences": [
+        {
+          "position": "Growth Lead",
+          "organization": "GreenGrowth",
+          "description": "Membandingkan sumber kunjungan dan tindakan pengunjung setelah membuka halaman promosi.",
+          "start_date": "2022-06-01"
+        }
+      ],
+      "show_cv": true,
+      "_project": {
+        "id": "sample-david",
+        "user_id": "00000000-0000-4000-8000-000000000016",
+        "title": "Evaluasi kampanye digital",
+        "category": "Data",
+        "team": "Tim GreenGrowth",
+        "description": "Membandingkan sumber kunjungan dan tindakan pengunjung setelah membuka halaman promosi. Tim dapat memilih kanal yang cocok untuk peluncuran program berikutnya.",
+        "project_role": "Growth Lead",
+        "tools": [
+          "HubSpot"
+        ],
+        "technologies": [
+          "Strategy",
+          "SEO/SEM",
+          "Hubspot"
+        ],
+        "started_on": "2022-06-01",
+        "finished_on": "2022-09-01",
+        "is_published": true,
+        "_cover": "assets/samples/david-project.png"
+      }
     }
   ],
   "mentors": [
@@ -281,7 +722,8 @@
       "description": "SI Expert Talk #6 merupakan sesi berbagi pengalaman bersama alumni Sistem Informasi ITS yang berkarier di bidang Product Management: proses pengembangan produk digital, tantangan industri, dan tips membangun produk berdampak.",
       "status": "published",
       "activity_photos": [],
-      "activity_links": []
+      "activity_links": [],
+      "_cover": "assets/samples/ikasi-0.png"
     },
     {
       "id": "00000000-0000-4000-8000-000000000071",
@@ -292,7 +734,8 @@
       "description": "Workshop intensif proses desain UI/UX dari riset hingga prototyping.",
       "status": "published",
       "activity_photos": [],
-      "activity_links": []
+      "activity_links": [],
+      "_cover": "assets/samples/ikasi-1.png"
     },
     {
       "id": "00000000-0000-4000-8000-000000000072",
@@ -303,7 +746,8 @@
       "description": "Pengembangan karier dan pengenalan peluang profesional bagi mahasiswa.",
       "status": "published",
       "activity_photos": [],
-      "activity_links": []
+      "activity_links": [],
+      "_cover": "assets/samples/ikasi-2.png"
     }
   ],
   "portfolios": [
@@ -321,7 +765,8 @@
         "Flutter"
       ],
       "is_published": true,
-      "portfolio_files": []
+      "portfolio_files": [],
+      "_cover": "assets/samples/demo-0.png"
     },
     {
       "id": "00000000-0000-4000-8000-000000000091",
@@ -337,7 +782,8 @@
         "Flutter"
       ],
       "is_published": true,
-      "portfolio_files": []
+      "portfolio_files": [],
+      "_cover": "assets/samples/demo-1.png"
     },
     {
       "id": "00000000-0000-4000-8000-000000000092",
@@ -353,7 +799,8 @@
         "Flutter"
       ],
       "is_published": true,
-      "portfolio_files": []
+      "portfolio_files": [],
+      "_cover": "assets/samples/demo-2.png"
     }
   ],
   "profile_settings": [

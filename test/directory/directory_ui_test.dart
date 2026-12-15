@@ -6,7 +6,7 @@ void main() {
     final repo = fixture();
     final state = AppState(repo, catalog, initial: 'DIR-03');
     await state.loadScreen();
-    expect(state.directoryResults('').length, 3);
+    expect(state.directoryResults('').length, 6);
     state.filters['company'] = 'Nusa Digital';
     expect(state.directoryResults('').length, 2);
     state.chosenSkills.add('SQL');

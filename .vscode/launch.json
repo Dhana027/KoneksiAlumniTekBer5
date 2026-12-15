@@ -2,6 +2,24 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "KonekSI Supabase Chrome",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--web-port=3000",
+        "--dart-define-from-file=config/supabase.json"
+      ]
+    },
+    {
+      "name": "KonekSI Supabase Android",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": [
+        "--dart-define-from-file=config/supabase.json"
+      ]
+    },
+    {
       "name": "KonekSI demo Chrome",
       "request": "launch",
       "type": "dart",
@@ -19,13 +37,14 @@
       ]
     },
     {
-      "name": "KonekSI Supabase Chrome",
+      "name": "KonekSI demo Direktori Chrome",
       "request": "launch",
       "type": "dart",
       "deviceId": "chrome",
       "toolArgs": [
         "--web-port=3000",
-        "--dart-define-from-file=config/supabase.json"
+        "--dart-define-from-file=config/demo.json",
+        "--dart-define=INITIAL_SCREEN=DIR-03"
       ]
     }
   ]

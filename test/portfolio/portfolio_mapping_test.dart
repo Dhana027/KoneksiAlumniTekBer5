@@ -93,12 +93,18 @@ void main() {
           home: SizedBox(
             width: 300,
             height: 200,
-            child: DesignGallery(images: const [_png, _png, _png], onOpen: (_) {}),
+            child: DesignGallery(
+              images: const [_png, _png, _png],
+              onOpen: (_) {},
+            ),
           ),
         ),
       );
       expect(find.text('1/3'), findsOneWidget);
-      await tester.drag(find.byType(PageView), const Offset(-280, 0));
+      await tester.drag(
+        find.byType(PageView),
+        Offset(-tester.getSize(find.byType(PageView)).width * 0.8, 0),
+      );
       await tester.pumpAndSettle();
       expect(find.text('2/3'), findsOneWidget);
     });

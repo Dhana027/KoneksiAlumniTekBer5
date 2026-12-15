@@ -5,8 +5,8 @@ bool meetsPasswordComposition(String password) =>
 
 /// Urutan field mengikuti layer setiap form dalam Figma final.
 const formFields = <String, List<String>>{
-  'AUTH-03': ['email', 'password'],
-  'AUTH-04': ['email', 'password'],
+  'AUTH-03': ['full_name', 'email', 'password'],
+  'AUTH-04': ['full_name', 'email', 'password'],
   'AUTH-05': ['email'],
   'AUTH-08': ['full_name', 'nrp', 'entry_year', 'department_code'],
   'AUTH-09': ['full_name', 'nrp', 'graduation_year', 'department_code'],

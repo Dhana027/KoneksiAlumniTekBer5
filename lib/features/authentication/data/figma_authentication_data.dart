@@ -33,6 +33,40 @@ extension AuthenticationProgressData on KoneksiRepository {
     return result.session != null;
   }
 
+  Future<void> saveDisplayNameMetadata(String name) async {
+    if (demo) {
+      local['profiles']?.firstOrNull?['full_name'] = name.trim();
+      return;
+    }
+    await client!.auth.updateUser(
+      UserAttributes(
+        data: {'full_name': name.trim(), 'display_name': name.trim()},
+      ),
+    );
+  }
+
+  Future<bool> updateDisplayName(String name) async {
+    if (name.trim().length < 2 || name.trim().length > 100) {
+      throw StateError('Nama lengkap harus berisi 2–100 karakter.');
+    }
+    if (!signedIn) throw StateError('Masuk terlebih dahulu.');
+    await saveDisplayNameMetadata(name);
+    if (demo) return true;
+    try {
+      final profile = await client!
+          .from('profiles')
+          .update({'full_name': name.trim()})
+          .eq('id', uid)
+          .select('id')
+          .maybeSingle();
+      accountSummary = {};
+      return profile != null;
+    } catch (e) {
+      // Nama di Auth tetap tersimpan saat layanan profil belum tersedia.
+      return false;
+    }
+  }
+
   Future<void> resend(String email) async {
     if (!demo) {
       await client!.auth.resend(

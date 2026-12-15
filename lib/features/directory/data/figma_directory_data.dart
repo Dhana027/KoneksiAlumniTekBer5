@@ -10,9 +10,43 @@ extension DirectoryProgressData on KoneksiRepository {
               .eq('user_id', uid)
               .order('last_used_at', ascending: false),
         )
-      : rows(
-          await client!.from('member_directory').select().order('full_name'),
-        );
+      : visibleDirectory();
+
+  Future<List<JsonRow>> visibleDirectory() async {
+    final members = <JsonRow>[];
+    const batch = 500;
+    while (true) {
+      final page = rows(
+        await client!
+            .from('member_directory')
+            .select()
+            .order('full_name')
+            .order('id')
+            .range(members.length, members.length + batch - 1),
+      );
+      members.addAll(page);
+      if (page.length < batch) return members;
+    }
+  }
+
+  // Hanya untuk direktori kosong yang berhasil dimuat, sebelum filter apa pun.
+  Future<List<JsonRow>> withSampleAlumni(List<JsonRow> members) async {
+    if (members.any((r) => r['account_type'] == 'alumni')) return members;
+    final source = jsonDecode(
+      await rootBundle.loadString('assets/design/demo-data.json'),
+    );
+    final examples = rows(source['directory'])
+        .where((r) => r['account_type'] == 'alumni' && r['_sample'] != null);
+    return examples.map((r) {
+      final id = 'sample-${r['_sample']}';
+      return <String, dynamic>{
+        ...r,
+        'id': id,
+        '_project': {...r['_project'] as Map<String, dynamic>, 'user_id': id},
+      };
+    }).toList();
+  }
+
   Future<List<JsonRow>> searchDirectory({
     String? query,
     String? accountType,
@@ -65,8 +99,34 @@ extension DirectoryProgressData on KoneksiRepository {
     );
   }
 
+  Future<JsonRow?> connectionState(String recipient) async {
+    if (demo) {
+      return (local['connection_requests'] ?? [])
+          .where(
+            (r) =>
+                [r['sender_id'], r['recipient_id']].contains(uid) &&
+                [r['sender_id'], r['recipient_id']].contains(recipient) &&
+                ['pending', 'accepted'].contains(r['status']),
+          )
+          .lastOrNull;
+    }
+    final row = await client!
+        .from('connection_requests')
+        .select()
+        .or(
+          'and(sender_id.eq.$uid,recipient_id.eq.$recipient),and(sender_id.eq.$recipient,recipient_id.eq.$uid)',
+        )
+        .inFilter('status', ['pending', 'accepted'])
+        .order('created_at', ascending: false)
+        .limit(1)
+        .maybeSingle();
+    return row == null ? null : Map<String, dynamic>.from(row);
+  }
+
   Future<JsonRow> connect(String recipient) async {
     if (recipient == uid) throw StateError('Pilih anggota lain.');
+    final existing = await connectionState(recipient);
+    if (existing != null) return existing;
     if (demo) {
       return save('connection_requests', {
         'sender_id': uid,
@@ -89,29 +149,6 @@ extension DirectoryProgressData on KoneksiRepository {
             }[status] ??
             status,
       );
-
-  /// Status koneksi antara user aktif dan anggota yang sedang dilihat.
-  Future<JsonRow?> connectionState(String recipient) async {
-    if (demo) {
-      final found = (local['connection_requests'] ?? <JsonRow>[]).where(
-        (r) =>
-            (r['sender_id'] == uid && r['recipient_id'] == recipient) ||
-            (r['sender_id'] == recipient && r['recipient_id'] == uid),
-      );
-      return found.isEmpty ? null : Map<String, dynamic>.from(found.last);
-    }
-    final result = await client!
-        .from('connection_requests')
-        .select()
-        .or(
-          'and(sender_id.eq.$uid,recipient_id.eq.$recipient),and(sender_id.eq.$recipient,recipient_id.eq.$uid)',
-        )
-        .order('created_at', ascending: false)
-        .limit(1)
-        .maybeSingle();
-    return result == null ? null : Map<String, dynamic>.from(result);
-  }
-
   Future<String> conversation(String recipient) async {
     if (demo) {
       final record = await save('conversations', {
@@ -139,33 +176,44 @@ extension DirectoryProgressData on KoneksiRepository {
   }
 
   Stream<List<JsonRow>> messages(String key) async* {
-    if (demo) {
-      yield (local['messages'] ?? [])
-          .where((r) => r['conversation_id'] == key)
-          .toList();
-      return;
-    }
-    var id = key;
-    if (key.startsWith('new:')) {
-      final found = rows(
-        await client!
-            .from('my_conversations')
-            .select()
-            .eq('other_user_id', key.substring(4)),
-      );
-      if (found.isEmpty) {
-        yield [];
-        return;
+    Future<List<JsonRow>> fetch() async {
+      if (demo) {
+        return (local['messages'] ?? [])
+            .where((r) => r['conversation_id'] == key)
+            .toList();
       }
-      id = found.first['id'];
+      var id = key;
+      if (key.startsWith('new:')) {
+        final found = rows(
+          await client!
+              .from('my_conversations')
+              .select()
+              .eq('other_user_id', key.substring(4)),
+        );
+        if (found.isEmpty) return [];
+        id = found.first['id'];
+      }
+      final result = rows(
+        await client!
+            .from('messages')
+            .select()
+            .eq('conversation_id', id)
+            .order('created_at'),
+      );
+      if (result.any((r) => r['sender_id'] != uid && r['read_at'] == null)) {
+        await client!.rpc(
+          'mark_conversation_read',
+          params: {'p_conversation_id': id},
+        );
+      }
+      return result;
     }
-    yield rows(
-      await client!
-          .from('messages')
-          .select()
-          .eq('conversation_id', id)
-          .order('created_at'),
-    );
+
+    yield await fetch();
+    if (!demo) {
+      yield* Stream.periodic(const Duration(seconds: 4))
+          .asyncMap((_) => fetch());
+    }
   }
 
   Future<JsonRow> sendMessageRow(JsonRow row) async {

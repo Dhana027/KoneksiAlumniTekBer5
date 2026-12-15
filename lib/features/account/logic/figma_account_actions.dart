@@ -28,7 +28,9 @@ mixin AccountActions on FigmaActionHost {
         final value = s.value(k).trim();
         if (k == 'full_name') require(value, 'Nama tidak boleh kosong.');
         row[k] = k.endsWith('_year')
-            ? year(value)
+            ? value.isEmpty
+                  ? null
+                  : year(value)
             : k == 'interests'
             ? value
                   .split(',')
@@ -41,7 +43,18 @@ mixin AccountActions on FigmaActionHost {
             ? normalizeUrl(value)
             : value;
       }
+      final skills = row.remove('skills');
       await s.repo.save('profiles', row, conflict: 'id');
+      if (s.screen == 'ACC-03') {
+        await s.repo.saveMySkills(
+          (skills ?? '')
+              .toString()
+              .split(',')
+              .map((v) => v.trim())
+              .where((v) => v.isNotEmpty)
+              .toList(),
+        );
+      }
       await s.refresh('profiles');
       s.changed('profiles');
       toast('Perubahan tersimpan.');
@@ -76,7 +89,9 @@ mixin AccountActions on FigmaActionHost {
       toast('Maksimal $maxCount file.');
       return;
     }
-    final maxMB = bucket == 'cv-documents' && !s.screen.startsWith('MEN-')
+    final maxMB = bucket == 'avatars'
+        ? 2
+        : bucket == 'cv-documents' && !s.screen.startsWith('MEN-')
         ? 10
         : 5;
     if (bucket == 'portfolio-files' &&
@@ -113,14 +128,24 @@ mixin AccountActions on FigmaActionHost {
     await run(() async {
       final f = result.files.single;
       final path = await s.repo.upload(bucket, f.name, f.bytes!, maxMB: maxMB);
+      var saved = false;
       try {
         if (bucket == 'avatars') {
+          final oldAvatar = s.me['avatar_path'];
           await s.repo.save('profiles', {
             'id': s.repo.uid,
             'avatar_path': path,
           }, conflict: 'id');
+          saved = true;
           await s.refresh('profiles');
           s.changed('profiles');
+          if (oldAvatar != null) {
+            try {
+              await s.repo.deleteFiles('avatars', [oldAvatar]);
+            } catch (_) {
+              /* Foto baru sudah tersimpan. */
+            }
+          }
           toast('Foto diperbarui.');
         } else {
           final old = (await s.repo.load('cv_documents')).firstOrNull;
@@ -128,23 +153,31 @@ mixin AccountActions on FigmaActionHost {
             'user_id': s.repo.uid,
             'file_name': f.name,
             'storage_path': path,
-            'file_size': f.size,
+            'file_size': f.bytes!.length,
+            'created_at': DateTime.now().toUtc().toIso8601String(),
           }, conflict: 'user_id');
+          saved = true;
           if (old != null) {
             try {
-              await s.repo.deleteFiles(bucket, [old['storage_path']]);
+              if (!await s.repo.cvReferenced(old['storage_path'])) {
+                await s.repo.deleteFiles(bucket, [old['storage_path']]);
+              }
             } catch (_) {
               /* Dokumen baru sudah tersimpan; dokumen lama bisa dibersihkan kemudian. */
             }
           }
           await s.refresh('cv_documents');
           uploadedCvName = f.name;
+          if (s.screen == 'MEN-02') {
+            s.field('cv_storage_path', path);
+            s.field('cv_file_name', f.name);
+          }
           s.changed('cv_documents');
           if (s.screen.startsWith('ACC-')) await s.go('ACC-07');
           toast('CV tersimpan.');
         }
       } catch (e) {
-        await s.repo.deleteFiles(bucket, [path]);
+        if (!saved) await s.repo.deleteFiles(bucket, [path]);
         rethrow;
       }
     });
@@ -189,10 +222,10 @@ mixin AccountActions on FigmaActionHost {
         records.add(row);
       }
     } catch (e) {
+      await s.repo.deleteFiles(bucket, uploaded);
       for (final row in records) {
         await s.repo.remove(table, row['id']);
       }
-      await s.repo.deleteFiles(bucket, uploaded);
       rethrow;
     }
     return records;
@@ -201,8 +234,11 @@ mixin AccountActions on FigmaActionHost {
   @override
   Future<void> openCv({String? userId}) async {
     await run(() async {
-      if (s.repo.demo) {
-        await s.go('ACC-08');
+      final person = s.selected['person'];
+      if (userId != null &&
+          person?['id'] == userId &&
+          person?['_sample'] != null) {
+        await showAttachment(await s.repo.sampleCv(person!));
         return;
       }
       final rows = userId == null
@@ -213,16 +249,37 @@ mixin AccountActions on FigmaActionHost {
           'CV belum tersedia atau pemilik belum mengizinkan akses.',
         );
       }
-      final url = await s.repo.signedUrl(
+      final file = await s.repo.storedAttachment(
         'cv-documents',
         rows.first['storage_path'],
+        rows.first['file_name'],
       );
-      await openLink(url);
+      await showAttachment(file);
     });
   }
 
   @override
   Future<void> deleteCv() async {
+    final ok = await showDialog<bool>(
+      context: ui,
+      builder: (c) => AlertDialog(
+        title: const Text('Hapus CV?'),
+        content: const Text(
+          'CV tidak lagi ditampilkan pada profilmu. Lampiran pengajuan yang sudah dikirim tetap tersimpan.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
     await run(() async {
       final rows = await s.repo.load('cv_documents');
       if (rows.isEmpty) return;
@@ -234,7 +291,9 @@ mixin AccountActions on FigmaActionHost {
       } else {
         s.repo.local['cv_documents'] = [];
       }
-      await s.repo.deleteFiles('cv-documents', [rows.first['storage_path']]);
+      if (!await s.repo.cvReferenced(rows.first['storage_path'])) {
+        await s.repo.deleteFiles('cv-documents', [rows.first['storage_path']]);
+      }
       s.changed('cv_documents');
       await s.go('ACC-06');
     });

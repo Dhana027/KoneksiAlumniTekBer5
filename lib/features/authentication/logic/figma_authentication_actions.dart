@@ -5,12 +5,15 @@ mixin AuthenticationActions on FigmaActionHost {
   Future<void> authAction(String label) async {
     if (['Masuk', 'Coba lagi'].contains(label)) {
       await run(() async {
+        final fullName = s.value('full_name').trim();
+        if (fullName.length < 2 || fullName.length > 100) {
+          throw StateError('Isi nama lengkap sepanjang 2–100 karakter.');
+        }
         final email = s.value('email'), password = s.value('password');
         validateEmail(email);
         require(password, 'Isi kata sandi.');
         try {
           await s.repo.signIn(email, password);
-          await s.go('HOME-01', root: true);
         } on AuthException catch (error) {
           // Supabase uses a common response for invalid login credentials.
           if (error.code == 'invalid_credentials' ||
@@ -21,6 +24,16 @@ mixin AuthenticationActions on FigmaActionHost {
           }
           rethrow;
         }
+        var nameStatus = '';
+        try {
+          if (!await s.repo.updateDisplayName(fullName)) {
+            nameStatus = 'Nama akun tersimpan. Profil belum tersinkron dengan layanan data.';
+          }
+        } catch (_) {
+          nameStatus = 'Masuk berhasil. Nama belum dapat disimpan; coba melalui Edit profil.';
+        }
+        await s.go('HOME-01', root: true);
+        if (nameStatus.isNotEmpty) toast(nameStatus);
       });
       return;
     }

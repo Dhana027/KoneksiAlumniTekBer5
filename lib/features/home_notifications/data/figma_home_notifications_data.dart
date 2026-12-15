@@ -1,44 +1,78 @@
 part of '../../../core/services/progress_repository.dart';
 
 extension HomeProgressData on KoneksiRepository {
-  Future<List<JsonRow>> notificationLoad() async => rows(
-    await client!
-        .from('notifications')
-        .select()
-        .eq('user_id', uid)
-        .order('created_at', ascending: false)
-        .limit(100),
-  );
-
-  /// Ambil halaman notifikasi untuk daftar notifikasi dan tombol
-  /// "Muat notifikasi lainnya".
+  Future<List<JsonRow>> notificationLoad() => notificationPage();
   Future<List<JsonRow>> notificationPage({
     int offset = 0,
-    int limit = 20,
     bool unread = false,
+    int limit = 20,
   }) async {
+    List<JsonRow> result;
     if (demo) {
-      final items = [...(local['notifications'] ?? <JsonRow>[])];
+      final items = [...?local['notifications']];
       items.sort(
         (a, b) => (b['created_at']?.toString() ?? '').compareTo(
           a['created_at']?.toString() ?? '',
         ),
       );
-      final filtered = unread
-          ? items.where((n) => n['read_at'] == null).toList()
-          : items;
-      if (offset >= filtered.length) return <JsonRow>[];
-      final end = math.min(offset + limit, filtered.length);
-      return filtered.sublist(offset, end);
+      result = items
+          .where((r) => !unread || r['read_at'] == null)
+          .skip(offset)
+          .take(limit)
+          .map((r) => Map<String, dynamic>.from(r))
+          .toList();
+    } else {
+      var query = client!.from('notifications').select().eq('user_id', uid);
+      if (unread) query = query.isFilter('read_at', null);
+      result = rows(
+        await query
+            .order('created_at', ascending: false)
+            .order('id')
+            .range(offset, offset + limit - 1),
+      );
     }
-    final result = await client!
-        .from('notifications')
-        .select()
-        .eq('user_id', uid)
-        .order('created_at', ascending: false)
-        .range(offset, offset + limit - 1);
-    final items = rows(result);
-    return unread ? items.where((n) => n['read_at'] == null).toList() : items;
+    for (final type in ['connection', 'mentoring']) {
+      final notices = result
+          .where((r) => r['resource_type'] == type && r['resource_id'] != null)
+          .toList();
+      if (notices.isEmpty) continue;
+      final ids = notices.map((r) => r['resource_id'] as String).toList();
+      final table = type == 'connection'
+          ? 'connection_requests'
+          : 'mentoring_requests';
+      final requests = demo
+          ? (local[table] ?? [])
+          : rows(await client!.from(table).select().inFilter('id', ids));
+      for (final notice in notices) {
+        final request = requests
+            .where((r) => r['id'] == notice['resource_id'])
+            .firstOrNull;
+        notice['_requestStatus'] = request?['status'];
+        notice['_canRespond'] =
+            request?['status'] == 'pending' &&
+            request?[type == 'connection' ? 'recipient_id' : 'mentor_id'] ==
+                uid;
+      }
+    }
+    return result;
+  }
+
+  Future<JsonRow?> resource(String table, String id) async {
+    if (demo) {
+      return (local[table] ?? []).where((r) => r['id'] == id).firstOrNull;
+    }
+    if (!{
+      'connection_requests',
+      'mentoring_requests',
+      'referral_requests',
+      'jobs',
+      'activities',
+      'profiles',
+    }.contains(table)) {
+      throw ArgumentError(table);
+    }
+    final value = await client!.from(table).select().eq('id', id).maybeSingle();
+    return value == null ? null : Map<String, dynamic>.from(value);
   }
 
   Future<void> markRead({String? id}) async {

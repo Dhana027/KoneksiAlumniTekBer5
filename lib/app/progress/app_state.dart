@@ -6,6 +6,7 @@ import '../../core/services/progress_repository.dart';
 import '../../core/figma/design_node.dart';
 import '../../core/config/app_config.dart';
 import '../../core/config/academic_options.dart';
+import '../../core/errors/data_failure.dart';
 import 'form_bindings.dart';
 import 'data_binding.dart';
 
@@ -17,12 +18,47 @@ class AppState extends ChangeNotifier {
   final forms = <String, Map<String, String>>{};
   final data = <String, List<JsonRow>>{};
   final dataErrors = <String, String>{};
+  Object? directoryFailure;
+  DirectoryFailureMessage get directoryFailureMessage =>
+      DirectoryFailureMessage.from(directoryFailure);
   final selected = <String, JsonRow>{};
   final dirty = <String>{};
   final filters = <String, String>{};
   final chosenSkills = <String>{};
   final filterSkills = <String>{};
   String directoryType = 'alumni';
+  List<JsonRow> directorySource = [];
+  Iterable<JsonRow> get membersOfType =>
+      directorySource.where((r) => r['account_type'] == directoryType);
+  bool get exampleDirectory => membersOfType.any((r) => r['_sample'] != null);
+  List<String> get directoryYears =>
+      membersOfType
+          .map((r) => r['entry_year']?.toString() ?? '')
+          .where((year) => year.isNotEmpty)
+          .toSet()
+          .toList()
+        ..sort((a, b) => b.compareTo(a));
+  List<String> get skillOptions => <String>{
+    for (final m in membersOfType) ...strings(m['skills']),
+    if (!exampleDirectory || repo.demo)
+      for (final r in data['skills'] ?? <JsonRow>[])
+        if (r['name'] is String) r['name'] as String,
+  }.where((v) => v.trim().isNotEmpty).toList()..sort();
+  Map<String, String> get appliedCriteria => {
+    for (final key in ['year', 'company', 'job_title'])
+      if ((filters[key] ?? '').isNotEmpty) key: filters[key]!,
+    for (final name in chosenSkills) 'skill:$name': name,
+  };
+  void resetDirectory() {
+    filters.clear();
+    chosenSkills.clear();
+    filterSkills.clear();
+    for (final key in forms.keys.where((k) => k.startsWith('DIR-')).toList()) {
+      forms.remove(key);
+    }
+    page = 1;
+  }
+
   final settings = <String, bool>{};
   String role = 'mahasiswa';
   String? error;
@@ -57,6 +93,13 @@ class AppState extends ChangeNotifier {
       for (final key in identity.keys)
         if (profile[key] == null || profile[key].toString().trim().isEmpty)
           key: identity[key],
+      if ((repo.client?.auth.currentUser?.userMetadata?['display_name']
+                  ?.toString()
+                  .trim() ??
+              '')
+          .isNotEmpty)
+        'full_name':
+            repo.client!.auth.currentUser!.userMetadata!['display_name'],
     };
   }
 
@@ -144,8 +187,14 @@ class AppState extends ChangeNotifier {
     } else if (!replace && next != screen) {
       history.add(screen);
     }
+    searchRevision++;
+    if ((next == 'DIR-01' && directoryType != 'mahasiswa') ||
+        (next == 'DIR-03' && directoryType != 'alumni')) {
+      resetDirectory();
+    }
     if (next == 'DIR-01') directoryType = 'mahasiswa';
     if (next == 'DIR-03') directoryType = 'alumni';
+    if (next.startsWith('DIR-') && next != 'DIR-12') directoryFailure = null;
     if (['HOME-01', 'AUTH-12', 'ACC-01'].contains(next) && repo.signedIn) {
       for (final form in forms.values) {
         form.removeWhere((k, v) => k.contains('password'));
@@ -209,7 +258,10 @@ class AppState extends ChangeNotifier {
     final request = ++_request;
     final requestedScreen = screen;
     final keys = <String>{};
-    if (screen.startsWith('DIR-')) keys.addAll(['directory', 'skills']);
+    if (screen.startsWith('DIR-') &&
+        !['DIR-02', 'DIR-10', 'DIR-12'].contains(screen)) {
+      keys.addAll(['directory', 'skills']);
+    }
     if (screen == 'DIR-04') keys.add('search_history');
     if (screen.startsWith('MEN-')) {
       keys.add('mentors');
@@ -249,6 +301,22 @@ class AppState extends ChangeNotifier {
       final entries = await Future.wait(
         keys.map((k) async {
           try {
+            if (k == 'directory') {
+              final rows = await repo.load('directory');
+              return MapEntry(
+                k,
+                directoryType == 'alumni'
+                    ? await repo.withSampleAlumni(rows)
+                    : rows,
+              );
+            }
+            if (k == 'portfolios' &&
+                selected['portfolio_owner']?['_sample'] != null) {
+              final project = selected['portfolio_owner']!['_project'];
+              return MapEntry(k, <JsonRow>[
+                if (project is Map) Map<String, dynamic>.from(project),
+              ]);
+            }
             final loaded =
                 k == 'portfolios' &&
                     selected['portfolio_owner']?['id'] != null &&
@@ -270,16 +338,23 @@ class AppState extends ChangeNotifier {
       for (final key in keys) {
         dataErrors.remove(key);
       }
-      if (keys.contains('directory') &&
-          !failures.containsKey('directory') &&
-          !repo.demo &&
-          !['DIR-02', 'DIR-10', 'DIR-07', 'DIR-08'].contains(screen)) {
-        await refreshDirectory();
+      if (keys.contains('directory')) {
+        directorySource = failures.containsKey('directory')
+            ? []
+            : data['directory']!;
+        if (failures.containsKey('directory')) data['directory'] = [];
+        if (!failures.containsKey('directory') &&
+            !['DIR-07', 'DIR-08'].contains(screen)) {
+          await refreshDirectory();
+          if (request != _request || screen != requestedScreen) return;
+        }
       }
       for (final key in keys) {
         if (failures.containsKey(key)) continue;
         try {
-          data[key] = await hydrate(key, data[key] ?? []);
+          if (key != 'directory' || repo.demo || exampleDirectory) {
+            data[key] = await hydrate(key, data[key] ?? []);
+          }
         } catch (e) {
           failures[key] = e;
         }
@@ -302,6 +377,7 @@ class AppState extends ChangeNotifier {
       refreshSelection();
       if (failures.isNotEmpty) {
         for (final entry in failures.entries) {
+          if (entry.key == 'directory') directoryFailure = entry.value;
           dataErrors[entry.key] = readableError(entry.value);
           debugPrint('KonekSI: ${entry.key}: ${entry.value}');
         }
@@ -314,7 +390,10 @@ class AppState extends ChangeNotifier {
     } catch (e) {
       if (request != _request || screen != requestedScreen) return;
       error = readableError(e);
-      if (screen.startsWith('DIR-') && !repo.demo) screen = 'DIR-12';
+      if (screen.startsWith('DIR-') && !repo.demo) {
+        directoryFailure = e;
+        screen = 'DIR-12';
+      }
     } finally {
       if (request == _request) {
         busy = false;
@@ -368,6 +447,11 @@ class AppState extends ChangeNotifier {
         if (file['mime_type'] != 'application/pdf') {
           images.add(file['_url'] ?? '');
         }
+      }
+      if (files.isEmpty &&
+          (repo.demo || row['id'].toString().startsWith('sample-')) &&
+          row['_cover'] is String) {
+        images.add(row['_cover']);
       }
       row[child] = files;
       row['_images'] = images;
@@ -449,8 +533,11 @@ class AppState extends ChangeNotifier {
   }
 
   void clearSession() {
+    searchRevision++;
+    directorySource = [];
     data.clear();
     dataErrors.clear();
+    directoryFailure = null;
     selected.clear();
     forms.clear();
     settings.clear();
@@ -463,16 +550,6 @@ class AppState extends ChangeNotifier {
     terms = false;
     recovery = false;
     role = 'mahasiswa';
-  }
-
-  /// Bersihkan kriteria filter direktori sekaligus state form filter.
-  void resetDirectoryFilters() {
-    filters.clear();
-    chosenSkills.clear();
-    filterSkills.clear();
-    forms['DIR-07']?.clear();
-    forms['DIR-08']?.clear();
-    dirty.add('directory');
   }
 
   void search(String keyword) {
@@ -490,8 +567,13 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> submitSearch() async {
+    _searchTimer?.cancel();
+    final originalScreen = screen;
     final keyword = value('keyword').trim();
-    if (keyword.isNotEmpty && repo.signedIn) {
+    if (screen.startsWith('DIR-') &&
+        keyword.isNotEmpty &&
+        repo.signedIn &&
+        !exampleDirectory) {
       try {
         await repo.save('search_history', {
           'user_id': repo.uid,
@@ -503,8 +585,10 @@ class AppState extends ChangeNotifier {
         /* Pencarian tetap tersedia jika riwayat tidak tersimpan. */
       }
     }
+    if (originalScreen != screen) return;
     if (screen.startsWith('DIR-')) {
       await refreshDirectory(keyword: keyword);
+      if (originalScreen != screen) return;
       dirty.add('directory');
       final results = directoryResults(keyword);
       final target = results.isEmpty
@@ -525,31 +609,46 @@ class AppState extends ChangeNotifier {
 
   int searchRevision = 0;
   Future<void> refreshDirectory({String? keyword}) async {
-    if (repo.demo) return;
+    if (repo.demo || exampleDirectory) return;
     final revision = ++searchRevision;
     final skillIds = (data['skills'] ?? <JsonRow>[])
         .where((r) => chosenSkills.contains(r['name']))
         .map((r) => r['id'].toString())
         .toList();
     try {
-      final rows = await repo.searchDirectory(
-        query: keyword ?? value('keyword'),
-        accountType: directoryType,
-        year: int.tryParse(filters['year'] ?? ''),
-        company: filters['company']?.isEmpty == true
-            ? null
-            : filters['company'],
-        jobTitle: filters['job_title']?.isEmpty == true
-            ? null
-            : filters['job_title'],
-        skillIds: skillIds,
-      );
+      final rows = <JsonRow>[];
+      while (true) {
+        final pageRows = await repo.searchDirectory(
+          offset: rows.length,
+          query: (keyword ?? value('keyword')).trim(),
+          accountType: directoryType,
+          year: int.tryParse(filters['year'] ?? ''),
+          company: filters['company']?.isEmpty == true
+              ? null
+              : filters['company'],
+          jobTitle: filters['job_title']?.isEmpty == true
+              ? null
+              : filters['job_title'],
+          skillIds: skillIds,
+        );
+        if (revision != searchRevision) return;
+        rows.addAll(pageRows);
+        if (pageRows.length < 100 || rows.length >= directorySource.length) {
+          break;
+        }
+      }
+      final hydrated = await hydrate('directory', rows);
       if (revision == searchRevision) {
-        data['directory'] = await hydrate('directory', rows);
+        data['directory'] = hydrated;
+        directoryFailure = null;
         error = null;
       }
     } catch (e) {
-      if (revision == searchRevision) error = readableError(e);
+      if (revision == searchRevision) {
+        directoryFailure = e;
+        error = readableError(e);
+        screen = 'DIR-12';
+      }
     }
   }
 
@@ -659,6 +758,8 @@ class AppState extends ChangeNotifier {
   @override
   void dispose() {
     _searchTimer?.cancel();
+    _request++;
+    searchRevision++;
     super.dispose();
   }
 }

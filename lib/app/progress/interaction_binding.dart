@@ -112,7 +112,9 @@ DesignNode dynamicChips(
   for (var i = 0; i < labels.length; i++) {
     final label = labels[i];
     if (label.trim().isEmpty) continue;
-    final width = math.min(node.width, math.max(64.0, label.length * 7.2 + 24));
+    final allowsSelection = selected != null;
+    final active = selected?.contains(label) == true;
+    final width = math.min(node.width, math.max(64.0, label.length * 7.8 + 24));
     if (x + width > node.width && x > 0) {
       x = 0;
       y += 36;
@@ -126,12 +128,12 @@ DesignNode dynamicChips(
           'y': y,
           'w': width,
           'h': 28.0,
-          'bg': selected == null
+          'bg': !allowsSelection
               ? 0xffbee9ff
-              : selected.contains(label)
-              ? 0xffbee9ff
+              : active
+              ? 0xff006481
               : 0xffffffff,
-          'border': selected?.contains(label) == true ? 0xff006481 : 0xffbec8cf,
+          'border': active ? 0xff006481 : 0xffbec8cf,
           'radius': 14.0,
           'disabled': selected == null,
         },
@@ -139,12 +141,14 @@ DesignNode dynamicChips(
           DesignNode({
             'id': '${node.baseId}-skilltext$i',
             'name': 'skill',
-            'x': 12.0,
+            'x': 8.0,
             'y': 7.0,
-            'w': width - 24,
+            'w': width - 16.0,
+            'align': 'center',
             'h': 14.0,
             'fontSize': 12.0,
             'weight': 600,
+            'color': active ? 0xffffffff : 0xff191c1d,
             'text': label,
           }),
         ],
@@ -279,163 +283,6 @@ const _filterInputFields = {
   },
 };
 
-List<MapEntry<String, String>> activeFilterEntries(AppState s) {
-  final entries = <MapEntry<String, String>>[];
-  for (final key in ['company', 'year', 'job_title']) {
-    final value = s.filters[key]?.trim() ?? '';
-    if (value.isNotEmpty) entries.add(MapEntry(key, value));
-  }
-  for (final skill in s.chosenSkills) {
-    final value = skill.trim();
-    if (value.isNotEmpty) entries.add(MapEntry('skill', value));
-  }
-  return entries;
-}
-
-DesignNode styleFilterChip(DesignNode chip, bool active) {
-  final label = chip.plainText.trim().replaceFirst(RegExp(r'^✓\s*'), '');
-  if (label.isEmpty) return chip;
-  final children = chip.children
-      .where(
-        (c) => !(c.values['asset']?.toString().endsWith('13bfd.svg') ?? false),
-      )
-      .toList();
-  if (active) {
-    children.insert(
-      0,
-      DesignNode({
-        'id': '${chip.baseId}-check',
-        'name': 'filter-check',
-        'x': 14.0,
-        'y': 9.0,
-        'w': 14.0,
-        'h': 14.0,
-        'asset': 'assets/figma/13bfd.svg',
-      }),
-    );
-  }
-  return chip.copy(
-    values: {
-      'bg': active ? 0xff006481 : 0xffffffff,
-      'border': active ? 0xff006481 : 0xffbec8cf,
-    },
-    children: children.map((child) {
-      return child.map((node) {
-        if (node.text == null || node.name == 'filter-check') return node;
-        return node.copy(
-          values: {
-            'text': label,
-            'x': active ? 34.0 : 17.0,
-            'w': math.max(8.0, chip.width - (active ? 46.0 : 34.0)),
-            'color': active ? 0xffffffff : 0xff191c1d,
-            'weight': 600,
-          },
-        );
-      });
-    }).toList(),
-  );
-}
-
-DesignNode bindDirectoryFilterEditor(AppState s, DesignNode root) {
-  if (!['DIR-07', 'DIR-08'].contains(s.screen)) return root;
-  final pending = s.forms[s.screen] ?? const <String, String>{};
-  root = root.map((n) {
-    final field = _filterInputFields[s.screen]?[n.baseId];
-    if (field == null || (pending[field] ?? '').trim().isEmpty) return n;
-    return n.copy(values: {'border': 0xff006481, 'borderWidth': 2.0});
-  });
-  return root.map(
-    (n) => n.name == 'span.chip'
-        ? styleFilterChip(n, s.filterSkills.contains(n.plainText.trim()))
-        : n,
-  );
-}
-
-DesignNode bindActiveFilterChips(AppState s, DesignNode root) {
-  if (s.screen != 'DIR-09') return root;
-  final row = root.walk.where((n) => n.baseId == '2481:9719').firstOrNull;
-  final template = row?.children
-      .where((n) => n.name == 'span.chip')
-      .firstOrNull;
-  if (row == null || template == null) return root;
-
-  final chips = <DesignNode>[];
-  var x = 0.0;
-  var y = 0.0;
-  for (final entry in activeFilterEntries(s)) {
-    final label = '${entry.value} ✕';
-    final width = math.min(row.width, math.max(96.0, label.length * 8.2 + 16));
-    if (x + width > row.width && x > 0) {
-      x = 0;
-      y += 44.0;
-    }
-    chips.add(
-      DesignNode(
-        {
-          ...template.values,
-          'id': 'filter-${entry.key}-${entry.value}',
-          'x': x,
-          'y': y,
-          'w': width,
-          'filterField': entry.key,
-          'filterValue': entry.value,
-        },
-        template.children
-            .map(
-              (c) => c.copy(
-                values: {
-                  'id': 'filter-${entry.key}-text',
-                  'text': label,
-                  'x': 16.0,
-                  'w': math.max(8.0, width - 32.0),
-                },
-              ),
-            )
-            .toList(),
-      ),
-    );
-    x += width + 8;
-  }
-  final height = chips.isEmpty ? 0.0 : y + template.height;
-  return replaceSized(
-    root,
-    row.baseId,
-    row.copy(values: {'h': height}, children: chips),
-  );
-}
-
-DesignNode bindDirectoryFilterSummary(AppState s, DesignNode root) {
-  if (s.screen != 'DIR-09') return root;
-  final active = activeFilterEntries(s).length;
-  final count = s.directoryResults().length;
-  return root.map((n) {
-    switch (n.baseId) {
-      case '2481:9717':
-        return n.copy(values: {'bg': active == 0 ? 0x00000000 : 0xff006481});
-      case '2481:9718':
-        return n.copy(values: {'text': active == 0 ? '' : active.toString()});
-      case '2481:9728':
-        return n.copy(
-          values: {
-            'text': count == 0
-                ? 'Tidak ada alumni ditemukan'
-                : '$count alumni ditemukan',
-          },
-        );
-      case '2481:9748':
-        return n.copy(
-          values: {
-            'text': count == 0
-                ? 'Coba kata kunci atau filter lain.'
-                : 'Seluruh hasil telah ditampilkan.',
-          },
-        );
-      default:
-        return n;
-    }
-  });
-}
-
 DesignNode bindFunctionality(AppState s, DesignNode root) {
   if (s.screen == 'AUTH-07') {
     root = root.map((n) {
@@ -502,10 +349,7 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
   root = root.map((parent) {
     final isIksCategoryRow =
         s.screen == 'IKS-01' &&
-        parent.children.any((c) {
-          final t = c.plainText.trim();
-          return const ['Semua', 'Seminar', 'Workshop', 'Career'].contains(t);
-        });
+        parent.children.any((c) => c.baseId == '2481:12669');
     if (parent.name == 'div.scrollx' ||
         s.screen == 'HOME-02' && parent.baseId == '2481:6806' ||
         s.screen == 'PRT-01' && parent.baseId == '2481:10217' ||
@@ -552,29 +396,29 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
         : n,
   );
   if (['DIR-07', 'DIR-08'].contains(s.screen)) {
-    final all = (s.data['skills'] ?? [])
-        .map((r) => r['name'].toString())
-        .where((v) => v.isNotEmpty)
-        .toList();
+    final all = s.skillOptions;
     final group = root.walk
         .where((n) => n.children.where((c) => c.name == 'span.chip').length > 2)
         .firstOrNull;
-    if (group != null && all.isNotEmpty) {
+    if (group != null) {
       root = replaceSized(
         root,
         group.baseId,
         dynamicChips(group, all, selected: s.filterSkills),
       );
     }
-    root = root.map(
-      (n) => n.text?.startsWith('Tampilkan ') == true
-          ? n.copy(
-              values: {
-                'text': 'Tampilkan ${s.directoryResults().length} alumni',
-              },
-            )
-          : n,
-    );
+    root = root.map((n) {
+      final field = _filterInputFields[s.screen]?[n.baseId];
+      if (field != null && s.value(field).trim().isNotEmpty) {
+        return n.copy(values: {'border': 0xff006481, 'borderWidth': 2.0});
+      }
+      if (n.text?.startsWith('Tampilkan ') == true) {
+        return n.copy(
+          values: {'text': 'Tampilkan ${s.directoryResults().length} hasil'},
+        );
+      }
+      return n;
+    });
   }
   final person = s.selected['person'];
   final portfolio = s.selected['portfolio'];
@@ -873,47 +717,59 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
     }
   }
   if (activity != null && s.screen == 'IKS-02') {
-    final images = strings(activity['_images']);
-    final link = (activity['activity_links'] as List? ?? [])
-        .map((e) => e?['url']?.toString() ?? '')
-        .where((v) => v.isNotEmpty)
+    final images = strings(activity['_images'])
+        .where((s) => s.isNotEmpty)
+        .toList();
+    final related = (activity['activity_links'] as List? ?? [])
+        .whereType<Map>()
+        .where((item) => str(item['url'], '').trim().isNotEmpty)
         .firstOrNull;
     final hero = root.find('2481:12846');
-    if (hero != null && images.isNotEmpty) {
+    if (hero != null) {
       root = replaceSized(root, hero.baseId, galleryNode(hero, images));
     }
-    root = root.map((n) {
-      if (n.baseId == '2481:12900' ||
-          n.name == 'span.link' ||
-          (n.text?.contains('http') == true && link != null)) {
-        return n.copy(
-          values: {'clickable': true, 'action': 'link', 'url': link},
-        );
-      }
-      if (n.baseId == '2481:12899') {
-        return n.copy(
-          values: {'text': images.length > 2 ? '+${images.length - 2}' : ''},
-        );
-      }
-      return n;
-    });
+    final linkCard = root.find('2481:12900');
+    if (linkCard != null) {
+      root = related == null
+          ? replaceSized(
+              root,
+              linkCard.baseId,
+              linkCard.copy(values: {'h': 0.0}, children: []),
+            )
+          : root.map(
+              (n) => switch (n.baseId) {
+                '2481:12900' => n.copy(
+                  values: {'action': 'link', 'url': related['url']},
+                ),
+                '2481:12908' => n.copy(
+                  values: {'text': str(related['title'], 'Link terkait')},
+                ),
+                _ => n,
+              },
+            );
+    }
     final doc = root.find('2481:12885');
-    if (doc != null && images.isNotEmpty) {
+    if (doc != null) {
       final thumbs = DesignNode({
         'id': 'activity-thumbnails',
-        'name': 'gallery',
+        'name': 'thumbnails',
         'x': 0.0,
         'y': 38.0,
         'w': 358.0,
         'h': 96.0,
         'images': images,
         'action': 'gallery',
-        'clickable': true,
       });
       root = replaceSized(
         root,
         doc.baseId,
-        doc.copy(children: [...doc.children.where((n) => n.y < 30), thumbs]),
+        doc.copy(
+          values: {'h': images.isEmpty ? 22.0 : doc.height},
+          children: [
+            ...doc.children.where((n) => n.y < 30),
+            if (images.isNotEmpty) thumbs,
+          ],
+        ),
       );
     }
   }
@@ -1223,6 +1079,7 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
                 'clickable': true,
                 'action': 'cv-link',
                 'storagePath': noticeRequest!['cv_storage_path'],
+                'fileName': noticeRequest['cv_file_name'],
                 'color': 0xff006481,
               },
             )
@@ -1238,6 +1095,7 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
                 'clickable': true,
                 'action': 'cv-link',
                 'storagePath': s.selected['referral']!['cv_storage_path'],
+                'fileName': s.selected['referral']?['cv_file_name'],
                 'color': 0xff006481,
               },
             )
