@@ -188,11 +188,11 @@ Direktori target: `lib/features/mentoring/screens/`
 
 | Kode | Frame Figma | Node ID | File Dart |
 | --- | --- | --- | --- |
-| MEN-01 | Mentoring Hub (Daftar Mentor) | `2481:10881` | `mentoring_01_hub_screen.dart` |
-| MEN-02 | Formulir Pengajuan Mentoring | `2481:11072` | `mentoring_02_request_form_screen.dart` |
-| MEN-03 | Konfirmasi Pengajuan Mentoring | `2481:11190` | `mentoring_03_request_confirmation_screen.dart` |
-| MEN-04 | Daftar Pengajuan Mentoring | `2481:11251` | `mentoring_04_my_requests_screen.dart` |
-| MEN-05 | Detail / Status Mentoring | `2481:11455` | `mentoring_05_request_detail_screen.dart` |
+| MEN-01 | Mentoring Hub | `2481:10881` | `mentoring_01_hub_screen.dart` |
+| MEN-02 | Form Pengajuan Mentoring | `2481:11072` | `mentoring_02_form_pengajuan_screen.dart` |
+| MEN-03 | Konfirmasi Pengajuan Mentoring | `2481:11190` | `mentoring_03_konfirmasi_pengajuan_screen.dart` |
+| MEN-04 | Daftar Pengajuan Mentoring | `2481:11251` | `mentoring_04_daftar_pengajuan_screen.dart` |
+| MEN-05 | Status Mentoring | `2481:11455` | `mentoring_05_status_mentoring_screen.dart` |
 
 **Integrasi yang harus dibuat:**
 
