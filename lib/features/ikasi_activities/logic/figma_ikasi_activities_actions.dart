@@ -39,4 +39,52 @@ mixin ActivityActions on FigmaActionHost {
       toast('Kegiatan dipublikasikan.');
     });
   }
+
+  @override
+  Future<void> activityFilter() async {
+    final picked = await showModalBottomSheet<String>(
+      context: ui,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final current = s.category;
+        Widget item(String label, String value) {
+          final active = current == value;
+          return ListTile(
+            title: Text(label),
+            trailing: active
+                ? const Icon(Icons.check, color: Color(0xFF006481))
+                : null,
+            onTap: () => Navigator.pop(sheetContext, value),
+          );
+        }
+
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Filter Kategori',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+              item('Semua', 'Semua'),
+              item('Seminar', 'Seminar'),
+              item('Workshop', 'Workshop'),
+              item('Career', 'Career'),
+              const SizedBox(height: 8),
+            ],
+          ),
+        );
+      },
+    );
+    if (picked == null || !mounted) return;
+    await s.chooseCategory(picked);
+    s.dirty.add('activities');
+    s.update();
+  }
 }

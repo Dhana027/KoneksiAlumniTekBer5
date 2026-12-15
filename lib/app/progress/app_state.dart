@@ -465,6 +465,16 @@ class AppState extends ChangeNotifier {
     role = 'mahasiswa';
   }
 
+  /// Bersihkan kriteria filter direktori sekaligus state form filter.
+  void resetDirectoryFilters() {
+    filters.clear();
+    chosenSkills.clear();
+    filterSkills.clear();
+    forms['DIR-07']?.clear();
+    forms['DIR-08']?.clear();
+    dirty.add('directory');
+  }
+
   void search(String keyword) {
     field('keyword', keyword);
     page = 1;

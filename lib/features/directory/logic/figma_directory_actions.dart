@@ -45,10 +45,8 @@ mixin DirectoryActions on FigmaActionHost {
       await s.go('DIR-07');
       return true;
     }
-    if (label == 'Reset') {
-      s.filters.clear();
-      s.chosenSkills.clear();
-      s.forms[s.screen] = {};
+    if (label == 'Reset' && ['DIR-07', 'DIR-08'].contains(s.screen)) {
+      s.resetDirectoryFilters();
       s.update();
       return true;
     }
@@ -56,15 +54,42 @@ mixin DirectoryActions on FigmaActionHost {
       s.filters
         ..clear()
         ..addAll(s.forms[s.screen] ?? {});
+      s.chosenSkills
+        ..clear()
+        ..addAll(s.filterSkills);
       s.dirty.add('directory');
       await s.go('DIR-09');
       return true;
     }
-    if (['DIR-07', 'DIR-08'].contains(s.screen) && n.name == 'span.chip') {
-      if (s.chosenSkills.contains(label)) {
-        s.chosenSkills.remove(label);
+    if (s.screen == 'DIR-09' && label == 'Hapus semua filter') {
+      s.resetDirectoryFilters();
+      await s.refreshDirectory();
+      s.update();
+      return true;
+    }
+    if (s.screen == 'DIR-09' && n.name == 'span.chip') {
+      final field = n.values['filterField']?.toString();
+      final value = n.values['filterValue']?.toString();
+      if (field == null || value == null || value.isEmpty) return true;
+      if (field == 'skill') {
+        s.chosenSkills.remove(value);
+        s.filterSkills.remove(value);
       } else {
-        s.chosenSkills.add(label);
+        s.filters.remove(field);
+        s.forms['DIR-07']?.remove(field);
+        s.forms['DIR-08']?.remove(field);
+      }
+      s.dirty.add('directory');
+      await s.refreshDirectory();
+      s.update();
+      return true;
+    }
+    if (['DIR-07', 'DIR-08'].contains(s.screen) && n.name == 'span.chip') {
+      final skill = label.replaceFirst(RegExp(r'^✓\s*'), '').trim();
+      if (s.filterSkills.contains(skill)) {
+        s.filterSkills.remove(skill);
+      } else {
+        s.filterSkills.add(skill);
       }
       s.update();
       return true;

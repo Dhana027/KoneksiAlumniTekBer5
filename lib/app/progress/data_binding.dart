@@ -197,7 +197,8 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
               'career': 'Career',
             }[r['category']] ??
             str(r['category']),
-        '2481:12691': '${(r['activity_photos'] as List? ?? []).length} foto',
+        '2481:12691':
+            '${math.max((r['activity_photos'] as List? ?? []).length, (r['_images'] as List? ?? []).length)} foto',
         '2481:12694': str(r['title']),
         '2481:12708': date(r['starts_at']),
         '2481:12713': str(r['location']),
@@ -670,7 +671,8 @@ DesignNode bindScreen(AppState s, DesignNode root) {
                 .format(DateTime.parse(act['starts_at']).toLocal()),
       '2481:12878': str(act['location']),
       '2481:12884': str(act['description']),
-      '2481:12890': '${(act['activity_photos'] as List? ?? []).length} foto',
+      '2481:12890':
+          '${math.max((act['activity_photos'] as List? ?? []).length, (act['_images'] as List? ?? []).length)} foto',
     });
   }
   final req = s.selected['mentoring'];

@@ -89,6 +89,29 @@ extension DirectoryProgressData on KoneksiRepository {
             }[status] ??
             status,
       );
+
+  /// Status koneksi antara user aktif dan anggota yang sedang dilihat.
+  Future<JsonRow?> connectionState(String recipient) async {
+    if (demo) {
+      final found = (local['connection_requests'] ?? <JsonRow>[]).where(
+        (r) =>
+            (r['sender_id'] == uid && r['recipient_id'] == recipient) ||
+            (r['sender_id'] == recipient && r['recipient_id'] == uid),
+      );
+      return found.isEmpty ? null : Map<String, dynamic>.from(found.last);
+    }
+    final result = await client!
+        .from('connection_requests')
+        .select()
+        .or(
+          'and(sender_id.eq.$uid,recipient_id.eq.$recipient),and(sender_id.eq.$recipient,recipient_id.eq.$uid)',
+        )
+        .order('created_at', ascending: false)
+        .limit(1)
+        .maybeSingle();
+    return result == null ? null : Map<String, dynamic>.from(result);
+  }
+
   Future<String> conversation(String recipient) async {
     if (demo) {
       final record = await save('conversations', {
