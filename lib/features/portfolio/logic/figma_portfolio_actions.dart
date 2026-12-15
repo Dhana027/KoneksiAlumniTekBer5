@@ -94,7 +94,7 @@ mixin PortfolioActions on FigmaActionHost {
       s.forms.remove(s.screen);
       s.selected.remove('portfolio');
       s.changed('portfolios');
-      await s.go('PRT-01', root: true);
+      await returnToPortfolioList();
       toast('Portofolio tersimpan.');
     });
   }
@@ -153,8 +153,16 @@ mixin PortfolioActions on FigmaActionHost {
       clearPortfolioDraft();
       s.selected.remove('portfolio');
       s.changed('portfolios');
-      await s.go('PRT-01', root: true);
+      await returnToPortfolioList();
       toast('Portofolio dihapus.');
     });
+  }
+
+  Future<void> returnToPortfolioList() async {
+    while (s.history.isNotEmpty && s.history.last.startsWith('PRT-')) {
+      s.history.removeLast();
+    }
+
+    await s.go('PRT-01', replace: true);
   }
 }

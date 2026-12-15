@@ -7,6 +7,7 @@ import '../../core/services/progress_repository.dart';
 import '../../core/figma/design_node.dart';
 import 'app_state.dart';
 import 'form_bindings.dart';
+import 'experience_timeline_builder.dart';
 part 'interaction_binding.dart';
 part 'directory_binding.dart';
 

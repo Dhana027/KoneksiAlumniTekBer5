@@ -559,48 +559,73 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
     });
   }
   if (person != null && ['DIR-02', 'DIR-10'].contains(s.screen)) {
-    final ids = s.screen == 'DIR-02'
-        ? [
-            '2481:8762',
-            '2481:8764',
-            '2481:8766',
-            '2481:8768',
-            '2481:8770',
-            '2481:8772',
-          ]
-        : ['2481:9869', '2481:9871', '2481:9873'];
-    final group = root.walk
-        .where((n) => n.children.any((c) => ids.contains(c.baseId)))
-        .firstOrNull;
-    if (group != null) {
+  final ids = s.screen == 'DIR-02'
+      ? [
+          '2481:8762',
+          '2481:8764',
+          '2481:8766',
+          '2481:8768',
+          '2481:8770',
+          '2481:8772',
+        ]
+      : ['2481:9869', '2481:9871', '2481:9873'];
+
+  final group = root.walk
+      .where((n) => n.children.any((c) => ids.contains(c.baseId)))
+      .firstOrNull;
+
+  if (group != null) {
+    root = replaceSized(
+      root,
+      group.baseId,
+      dynamicChips(group, strings(person['skills'])),
+    );
+  }
+
+  // Timeline riwayat pengalaman khusus halaman DIR-02.
+  if (s.screen == 'DIR-02') {
+    final timeline = root.find('2481:8784');
+
+    if (timeline != null) {
       root = replaceSized(
         root,
-        group.baseId,
-        dynamicChips(group, strings(person['skills'])),
+        timeline.baseId,
+        buildExperienceTimeline(
+          timeline,
+          (person['experiences'] as List? ?? [])
+              .map((row) => Map<String, dynamic>.from(row as Map))
+              .toList(),
+        ),
       );
     }
-    root = root.map((n) {
-      if (n.plainText == 'Connect') {
-        final label = {
-          'pending': 'Menunggu',
-          'accepted': 'Terhubung',
-        }[person['connection_status']];
-        if (label != null) {
-          return withText(n, label).copy(values: {'disabled': true});
-        }
-      }
-      if (n.baseId == '2481:8734' || n.baseId == '2481:8735') {
-        return n.copy(
-          values: {
-            'clickable': true,
-            'action': 'link',
-            'url': person['linkedin_url'],
-          },
-        );
-      }
-      return n;
-    });
   }
+
+  root = root.map((n) {
+    if (n.plainText == 'Connect') {
+      final label = {
+        'pending': 'Menunggu',
+        'accepted': 'Terhubung',
+      }[person['connection_status']];
+
+      if (label != null) {
+        return withText(n, label).copy(values: {'disabled': true});
+      }
+    }
+
+    if (n.baseId == '2481:8734' || n.baseId == '2481:8735') {
+      return n.copy(
+        values: {
+          'clickable': true,
+          'action': 'link',
+          'url': person['linkedin_url'],
+        },
+      );
+    }
+
+    return n;
+  });
+}
+
   if (portfolio != null && s.screen == 'PRT-02') {
     final hero = root.find('2481:10368');
     if (hero != null) {

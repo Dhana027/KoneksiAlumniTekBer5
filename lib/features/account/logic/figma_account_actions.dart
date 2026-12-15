@@ -58,7 +58,7 @@ mixin AccountActions on FigmaActionHost {
       await s.refresh('profiles');
       s.changed('profiles');
       toast('Perubahan tersimpan.');
-      await s.go('ACC-02');
+      await s.go('ACC-01', root: true);
     });
   }
 

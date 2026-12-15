@@ -7,6 +7,7 @@ import '../../core/figma/design_node.dart';
 import '../../core/config/app_config.dart';
 import '../../core/config/academic_options.dart';
 import '../../core/errors/data_failure.dart';
+import 'account_revision_helpers.dart';
 import 'form_bindings.dart';
 import 'data_binding.dart';
 
@@ -217,6 +218,11 @@ class AppState extends ChangeNotifier {
       await go(next, replace: true);
     } else {
       await go(screen.startsWith('AUTH-') ? 'AUTH-02' : 'HOME-01', root: true);
+    }
+
+    if (isAccountDetailScreen(screen)) {
+      await go(accountOverviewScreen, root: true);
+      return;
     }
   }
 

@@ -2,7 +2,6 @@
 // Material remains compatible with the Flutter version used by the project.
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -87,14 +86,7 @@ class DesignCanvas extends StatelessWidget {
         final logicalHeight = constraints.maxHeight / scale;
         Widget fixed(DesignNode n) =>
             SizedBox(width: 390, height: n.height, child: render(n));
-        final top = header
-            .where(
-              (n) =>
-                  kIsWeb ||
-                  const bool.fromEnvironment('SHOW_DESIGN_STATUS') ||
-                  n.name != 'div.status',
-            )
-            .toList();
+        final top = header.where((n) => n.name != 'div.status').toList();
         return Center(
           child: SizedBox(
             width: width,
