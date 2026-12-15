@@ -205,8 +205,12 @@ Map<String, String> cardText(String key, JsonRow r, AppState s) {
       };
     case 'MEN-04':
       final mentor = s.record('mentor', r['mentor_id']) ?? {};
+      // Perubahan 15 Des: alumni melihat nama mahasiswa yang mengajukan.
+      final asMentor = r['mentor_id'] == s.repo.uid;
       return {
-        '2481:11302': str(mentor['full_name'], 'Mentor alumni'),
+        '2481:11302': asMentor
+            ? 'Dari: ${str(r['student_name'], 'Mahasiswa')}'
+            : str(r['mentor_name'], str(mentor['full_name'], 'Mentor alumni')),
         '2481:11304': str(r['goals']),
         '2481:11311': status(r['status']),
         '2481:11325': date(
@@ -672,19 +676,41 @@ DesignNode bindScreen(AppState s, DesignNode root) {
   final req = s.selected['mentoring'];
   if (req != null && s.screen == 'MEN-05') {
     final mentor = s.record('mentor', req['mentor_id']) ?? {};
+    // Perubahan 15 Des: tampilan dari sisi alumni menampilkan data mahasiswa,
+    // durasi dihitung dari jadwal, dan "Media" menunjukkan tautan pertemuan.
+    final asMentor = req['mentor_id'] == s.repo.uid;
+    final start = DateTime.tryParse(
+      '${req['confirmed_start'] ?? req['proposed_start'] ?? ''}',
+    );
+    final end = DateTime.tryParse(
+      '${req['confirmed_end'] ?? req['proposed_end'] ?? ''}',
+    );
+    final minutes = start != null && end != null
+        ? end.difference(start).inMinutes
+        : null;
     overrides.addAll({
-      '2481:11488': str(mentor['full_name'], 'Mentor alumni'),
-      '2481:11490': str(mentor['headline']),
+      '2481:11488': asMentor
+          ? str(req['student_name'], 'Mahasiswa')
+          : str(req['mentor_name'], str(mentor['full_name'], 'Mentor alumni')),
+      '2481:11490': asMentor
+          ? 'Mahasiswa pengaju sesi'
+          : str(mentor['headline']),
       '2481:11495': status(req['status']),
       '2481:11501': str(req['goals']),
       '2481:11506': date(
         req['confirmed_start'] ?? req['proposed_start'],
         time: true,
       ),
-      '2481:11511': 'Sesuai jadwal mentor',
-      '2481:11516': req['meeting_url'] == null
-          ? 'Menunggu informasi mentor'
-          : 'Pertemuan online',
+      '2481:11511': minutes == null || minutes <= 0
+          ? 'Menunggu jadwal'
+          : minutes % 60 == 0
+          ? '${minutes ~/ 60} jam'
+          : '$minutes menit',
+      '2481:11516': str(req['meeting_url'], '').isEmpty
+          ? (req['status'] == 'accepted'
+                ? 'Tautan belum diisi mentor'
+                : 'Menunggu persetujuan mentor')
+          : str(req['meeting_url']),
       '2481:11538': date(req['created_at'], time: true),
       '2481:11549': date(req['responded_at'], time: true),
       '2481:11560': req['status'] == 'accepted'

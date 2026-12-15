@@ -343,12 +343,24 @@ class _FigmaAppState extends FigmaActionHost
       return;
     }
     if (s.screen == 'MEN-02' && n.values['slotId'] != null) {
+      // Perubahan 15 Des: chip "Usulkan waktu lain" membuka pemilih tanggal & jam.
+      if (n.values['slotId'] == mentoringUsulanSlot) {
+        await proposeMentoringTime();
+        return;
+      }
       s.field('slot_id', n.values['slotId']);
       s.update();
       return;
     }
     if (s.screen == 'MEN-05' &&
-        ['Terima', 'Tolak', 'Selesaikan', 'Atur pertemuan'].contains(label)) {
+        // Perubahan 15 Des: + "Batalkan sesi" untuk mentor.
+        [
+          'Terima',
+          'Tolak',
+          'Selesaikan',
+          'Atur pertemuan',
+          'Batalkan sesi',
+        ].contains(label)) {
       await manageMentoring(label);
       return;
     }
@@ -634,6 +646,8 @@ class _FigmaAppState extends FigmaActionHost
       }
     }
     if (label == 'Ajukan Sesi') {
+      // Perubahan 15 Des: alumni tidak bisa mengajukan sesi (aturan RPC).
+      if (!await canRequestMentoring()) return;
       selectCard(n, 'mentor');
       await s.go('MEN-02');
       return;
@@ -871,6 +885,8 @@ class _FigmaAppState extends FigmaActionHost
         'experience_history',
       );
     }
+    // Perubahan 15 Des: kartu mentor membuka form pengajuan, khusus mahasiswa.
+    if (kind == 'mentor' && !await canRequestMentoring()) return;
     if (next != null) await s.go(next);
   }
 
@@ -945,6 +961,10 @@ class _FigmaAppState extends FigmaActionHost
               (r) => MapEntry(str(r['id']), date(r['starts_at'], time: true)),
             )
             .toList();
+        // Perubahan 15 Des: mahasiswa juga bisa mengusulkan waktu sendiri.
+        options.add(
+          const MapEntry(mentoringUsulanSlot, 'Usulkan waktu lain…'),
+        );
       } catch (e) {
         toast(AppState.readableError(e));
         return;
@@ -989,6 +1009,11 @@ class _FigmaAppState extends FigmaActionHost
         ),
       ),
     );
+    // Perubahan 15 Des: pilihan "Usulkan waktu lain" membuka tanggal & jam.
+    if (key == 'slot_id' && choice == mentoringUsulanSlot) {
+      await proposeMentoringTime();
+      return;
+    }
     if (choice != null) {
       s.field(key, choice);
       s.update();

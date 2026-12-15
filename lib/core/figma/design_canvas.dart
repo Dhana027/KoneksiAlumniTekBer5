@@ -703,15 +703,18 @@ class NodeWidget extends StatelessWidget {
               value;
         }
         if (key == 'slot_id') {
+          // Perubahan 15 Des: tampilkan jadwal dalam format yang mudah dibaca
+          // (bukan teks ISO mentah) dan dukung waktu usulan mahasiswa.
           final slot = (state.data['mentor_slots'] ?? [])
               .where((r) => r['id'] == value)
               .firstOrNull;
-          display = slot == null
+          final usulan = value == 'usulan';
+          final when = DateTime.tryParse(
+            '${usulan ? state.value('proposed_start') : slot?['starts_at'] ?? ''}',
+          );
+          display = when == null
               ? 'Jadwal dipilih'
-              : slot['starts_at']
-                    .toString()
-                    .replaceFirst('T', ' ')
-                    .replaceFirst('Z', '');
+              : '${usulan ? 'Usulan: ' : ''}${mentoringSlotLabel(when)}';
         }
         bool replaced = false;
         decorated = node.map((n) {
@@ -1017,4 +1020,17 @@ class _NativeDesignInputState extends State<NativeDesignInput> {
       ),
     );
   }
+}
+
+// Perubahan 15 Des: label jadwal mentoring, mis. "Sab, 22 Nov · 10.00".
+String mentoringSlotLabel(DateTime value) {
+  const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+    'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+  ];
+  final d = value.toLocal();
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${days[d.weekday - 1]}, ${d.day} ${months[d.month - 1]} · '
+      '${two(d.hour)}.${two(d.minute)}';
 }
