@@ -857,6 +857,14 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
           : n,
     );
   }
+  if (s.screen == 'JOB-05') {
+    final total = (s.data['referral_requests'] ?? []).length;
+    root = root.map(
+      (n) => n.baseId == '2481:12206'
+          ? n.copy(values: {'text': 'Semua ($total)'})
+          : n,
+    );
+  }
   if (s.screen == 'MEN-02') {
     root = root.map(
       (n) => n.baseId == '2481:11144' && s.value('cv_file_name').isNotEmpty
