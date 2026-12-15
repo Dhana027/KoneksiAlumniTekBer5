@@ -19,7 +19,7 @@ mixin JobReferralActions on FigmaActionHost {
           'Unggah CV melalui menu CV & dokumen terlebih dahulu.',
         );
       }
-      await s.repo.insert('referral_requests', {
+      final created = await s.repo.insert('referral_requests', {
         'job_id': j['id'],
         'student_id': s.repo.uid,
         'alumni_id': j['posted_by'],
@@ -29,8 +29,27 @@ mixin JobReferralActions on FigmaActionHost {
         'cv_storage_path': cv['storage_path'],
         'status': 'pending',
       });
+      s.selected['referral'] = created;
+      s.forms.remove('JOB-03');
       s.changed('referral_requests');
       await s.go('JOB-04');
+    });
+  }
+
+  @override
+  Future<void> manageReferral(String action) async {
+    final r = s.selected['referral'];
+    if (r == null || r['alumni_id'] != s.repo.uid) return;
+    await run(() async {
+      await s.repo.update('referral_requests', r['id'], {
+        'status': {
+          'Tinjau': 'in_review',
+          'Referensikan': 'approved',
+          'Tolak': 'rejected',
+        }[action],
+      });
+      await s.loadScreen();
+      s.refreshSelection();
     });
   }
 
