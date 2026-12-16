@@ -206,7 +206,8 @@
                               "fontSize": 16.0,
                               "weight": 700,
                               "text": "Budi Santoso",
-                              "lineHeight": 21.6
+                              "lineHeight": 21.6,
+                              "color": 4279835677
                             }
                           ]
                         },
@@ -557,7 +558,8 @@
             }
           ]
         }
-      ]
+      ],
+      "color": 4279835677
     },
     {
       "id": "2481:6998",

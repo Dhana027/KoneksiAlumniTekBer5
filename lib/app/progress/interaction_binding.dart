@@ -249,7 +249,24 @@ DesignNode galleryNode(
 
 DesignNode notificationCard(DesignNode card, JsonRow row) {
   final rid = row['id'];
-  final children = [...card.children];
+  var cardHeight = card.height;
+  final children = card.children.map((n) {
+    if (n.name != 'div.col') return n;
+    final filtered = n.children
+        .where(
+          (c) =>
+              !(c.name == 'div.row:margin' &&
+                  c.children.any((g) => g.name == 'span.tag')),
+        )
+        .toList();
+    if (filtered.length == n.children.length) return n;
+    final bottom = filtered.isEmpty
+        ? 0.0
+        : filtered.map((c) => c.y + c.height).reduce((a, b) => a > b ? a : b);
+    final newH = bottom;
+    cardHeight = cardHeight - (n.height - newH);
+    return n.copy(values: {'h': newH}, children: filtered);
+  }).toList();
   children.removeWhere((n) => n.name == 'div.row' && n.y > 40);
   if (row['_canRespond'] == true) {
     children.add(
@@ -258,7 +275,7 @@ DesignNode notificationCard(DesignNode card, JsonRow row) {
           'id': 'notice-actions@$rid',
           'name': 'div.row',
           'x': 68.0,
-          'y': card.height - 16,
+          'y': cardHeight - 16,
           'w': 260.0,
           'h': 36.0,
         },
@@ -296,15 +313,16 @@ DesignNode notificationCard(DesignNode card, JsonRow row) {
         ],
       ),
     );
-    return card.copy(values: {'h': card.height + 36}, children: children);
+    return card.copy(values: {'h': cardHeight + 36}, children: children);
   }
   if (row['_requestStatus'] != null) {
+    final statusY = cardHeight + 4;
     children.add(
       DesignNode({
         'id': 'notice-status@$rid',
         'name': 'text',
         'x': 68.0,
-        'y': card.height - 20,
+        'y': statusY,
         'w': 260.0,
         'h': 18.0,
         'fontSize': 12.0,
@@ -312,8 +330,9 @@ DesignNode notificationCard(DesignNode card, JsonRow row) {
         'text': status(row['_requestStatus']),
       }),
     );
+    return card.copy(values: {'h': statusY + 30}, children: children);
   }
-  return card.copy(children: children);
+  return card.copy(values: {'h': cardHeight + 8}, children: children);
 }
 
 const _filterInputFields = {
@@ -576,6 +595,22 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
       if (n.values['recordKind'] == 'notification' &&
           ['2481:6829', '2481:6831'].contains(n.baseId)) {
         return n.copy(values: {'text': ''});
+      }
+      if (n.values['recordKind'] == 'notification' &&
+          [
+            '2481:6826',
+            '2481:6827',
+            '2481:6828',
+            '2481:6830',
+          ].contains(n.baseId)) {
+        return n.copy(
+          values: {
+            'h': 0.0,
+            'bg': 0x00000000,
+            'border': 0x00000000,
+            'radius': 0.0,
+          },
+        );
       }
       return n;
     });
