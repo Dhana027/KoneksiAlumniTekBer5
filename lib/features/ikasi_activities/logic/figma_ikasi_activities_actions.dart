@@ -179,47 +179,61 @@ class _ActivityFilterPageState extends State<_ActivityFilterPage> {
     );
     return Scaffold(
       backgroundColor: const Color(0xFFF4F8FA),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        title: const Text(
-          'Filter Kegiatan IKASI',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => setState(() {
-              category = 'Semua';
-              timeRange = 'Semua';
-              location = 'Semua';
-            }),
-            child: const Text('Reset'),
-          ),
-        ],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 430),
-          child: Material(color: Colors.white, child: content),
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.all(16),
+      body: SafeArea(
         child: Center(
-          heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 430),
-            child: FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF006481),
-                minimumSize: const Size.fromHeight(48),
+            child: Material(
+              color: Colors.white,
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: kToolbarHeight,
+                    child: Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.arrow_back),
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                        const Expanded(
+                          child: Text(
+                            'Filter Kegiatan IKASI',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => setState(() {
+                            category = 'Semua';
+                            timeRange = 'Semua';
+                            location = 'Semua';
+                          }),
+                          child: const Text('Reset'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Expanded(child: content),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF006481),
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      onPressed: () => Navigator.pop(context, {
+                        'category': category,
+                        'timeRange': timeRange,
+                        'location': location,
+                      }),
+                      child: const Text('Terapkan filter'),
+                    ),
+                  ),
+                ],
               ),
-              onPressed: () => Navigator.pop(context, {
-                'category': category,
-                'timeRange': timeRange,
-                'location': location,
-              }),
-              child: const Text('Terapkan filter'),
             ),
           ),
         ),
