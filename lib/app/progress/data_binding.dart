@@ -949,7 +949,10 @@ DesignNode bindScreen(AppState s, DesignNode root) {
       '2481:10419': at(strings(pr['technologies']), 0),
       '2481:10421': at(strings(pr['technologies']), 1),
       '2481:10423': at(strings(pr['technologies']), 2),
-      '2481:10439': str(pr['project_url'], 'Belum ada tautan'),
+      if (pr['_brief'] != null) '2481:10433': 'Dokumen proyek',
+      '2481:10439': pr['_brief'] == null
+          ? str(pr['project_url'], 'Belum ada tautan')
+          : 'Lihat ringkasan proyek (PDF)',
     });
   }
   final act = s.selected['activity'];

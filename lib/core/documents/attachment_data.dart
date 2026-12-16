@@ -8,15 +8,19 @@ Future<Uint8List> assetBytes(String path) async {
   return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 }
 
+Future<Attachment> samplePdf(String base, String filename) async {
+  return Attachment(
+    filename,
+    await assetBytes('$base.pdf'),
+    preview: await assetBytes('$base.png'),
+  );
+}
+
 extension AttachmentData on KoneksiRepository {
-  Future<Attachment> sampleCv(JsonRow person) async {
+  Future<Attachment> sampleCv(JsonRow person) {
     final key = person['_sample'];
-    final base = 'assets/samples/$key-cv';
-    return Attachment(
-      "CV_${person['full_name'].toString().replaceAll(' ', '_')}.pdf",
-      await assetBytes('$base.pdf'),
-      preview: await assetBytes('$base.png'),
-    );
+    final name = person['full_name'].toString().replaceAll(' ', '_');
+    return samplePdf('assets/samples/$key-cv', 'CV_$name.pdf');
   }
 
   Future<Attachment> storedAttachment(

@@ -761,11 +761,17 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
               .toList(),
         );
       }
-      if (n.baseId == '2481:10424') {
+      if (n.baseId == '2481:10439' && portfolio['_brief'] != null) {
+        return n.copy(values: {'w': 290.0});
+      }
+      if (n.baseId == '2481:10424' ||
+          (n.baseId == '2481:10434' && portfolio['_brief'] != null)) {
         return n.copy(
           values: {
             'clickable': true,
-            'action': 'link',
+            'action': portfolio['_brief'] == null
+                ? 'link'
+                : 'sample-project-brief',
             'url': portfolio['project_url'],
           },
         );

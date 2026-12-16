@@ -121,6 +121,38 @@ DesignNode bindDocumentsAndDirectory(AppState s, DesignNode root) {
           : n,
     );
   }
+  if (screen == 'DIR-12' && s.directoryType == 'alumni') {
+    final buttons = root.find('2481:10129');
+    if (buttons != null) {
+      root = replaceSized(
+        root,
+        buttons.baseId,
+        buttons.copy(
+          values: {'h': buttons.height + 60},
+          children: [
+            ...buttons.children,
+            DesignNode({
+              'id': 'directory-open-examples',
+              'name': 'div.btn',
+              'action': 'directory-open-examples',
+              'text': 'Lihat data contoh',
+              'x': 0.0,
+              'y': buttons.height + 12,
+              'w': buttons.width,
+              'h': 48.0,
+              'fontSize': 14.0,
+              'weight': 600,
+              'align': 'center',
+              'radius': 8.0,
+              'color': 0xff006481,
+              'bg': 0xffe8f5f8,
+              'border': 0xffbed3db,
+            }),
+          ],
+        ),
+      );
+    }
+  }
   if (screen.startsWith('DIR-') && screen != 'DIR-12') {
     final count = s.directoryResults().length;
     final kind = s.directoryType == 'alumni' ? 'alumni' : 'mahasiswa';
@@ -226,12 +258,6 @@ DesignNode bindDocumentsAndDirectory(AppState s, DesignNode root) {
           },
         );
       }
-      if (sample &&
-          screen == 'DIR-10' &&
-          !s.repo.demo &&
-          ['2481:9835', '2481:9842'].contains(n.baseId)) {
-        return n.copy(values: {'disabled': true, 'opacity': 0.45});
-      }
       return n;
     });
     if (s.exampleDirectory &&
@@ -244,7 +270,10 @@ DesignNode bindDocumentsAndDirectory(AppState s, DesignNode root) {
           'x': 16.0,
           'w': 358.0,
           'h': 36.0,
-          'text': 'Data contoh · Profil fiktif',
+          'text': s.directoryExamplesOnly
+              ? 'Data contoh · Coba muat data asli'
+              : 'Data contoh · Profil fiktif',
+          if (s.directoryExamplesOnly) 'action': 'directory-reload-live',
           'fontSize': 13.0,
           'weight': 600,
           'align': 'center',
@@ -254,6 +283,17 @@ DesignNode bindDocumentsAndDirectory(AppState s, DesignNode root) {
         }),
         first: true,
       );
+    }
+  }
+  if (screen == 'DIR-10' && sample) {
+    for (final id in [
+      '2481:9826',
+      '2481:9894',
+      '2481:9896',
+      '2481:9904',
+      '2481:9906',
+    ]) {
+      root = _fitText(root, id);
     }
   }
   if ((['DIR-02', 'DIR-10'].contains(screen) && person != null) ||

@@ -89,7 +89,7 @@ void main() {
       s.dispose();
     },
   );
-  test('Each sample has its own readable CV and portfolio asset', () async {
+  test('Sample profiles have their own documents and previews', () async {
     final repo = fixture();
     final names = <String>{};
     for (final r in repo.local['directory']!) {
@@ -97,6 +97,15 @@ void main() {
       expect(names.add(a.name), true);
       expect(utf8.decode(a.bytes.take(5).toList()), '%PDF-');
       expect(a.preview!.take(4), [137, 80, 78, 71]);
+      if (r['account_type'] == 'alumni') {
+        for (final base in [r['_biography'], r['_project']['_brief']]) {
+          final attachment = await samplePdf(base, 'Contoh.pdf');
+          expect(utf8.decode(attachment.bytes.take(5).toList()), '%PDF-');
+          expect(attachment.preview!.take(4), [137, 80, 78, 71]);
+        }
+        expect(r['_sample_greeting'], isNotEmpty);
+        expect(r['experiences'], hasLength(2));
+      }
       expect((await assetBytes(r['_project']['_cover'])).take(4), [
         137,
         80,
@@ -168,7 +177,7 @@ void main() {
     },
   );
   testWidgets(
-    'Open profile, save PDF and PNG, and view the selected portfolio',
+    'Open sample biography, CV and project documents and try local chat',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -193,7 +202,44 @@ void main() {
       await tester.tap(find.text('Lihat profil').first);
       await tester.pumpAndSettle();
       expect(s.screen, 'DIR-10');
-      expect(find.text('Lihat biografi'), findsOneWidget);
+      await tester.tap(find.text('Lihat biografi'));
+      await tester.pumpAndSettle();
+      expect(find.text('Biografi_Raka_Pratama.pdf'), findsOneWidget);
+      await tester.tap(find.text('Unduh PDF'));
+      await tester.pumpAndSettle();
+      expect(
+        saved.content,
+        File('assets/samples/raka-biography.pdf').readAsBytesSync(),
+      );
+      await tester.tap(find.text('Simpan PNG'));
+      await tester.pumpAndSettle();
+      expect(
+        saved.content,
+        File('assets/samples/raka-biography.png').readAsBytesSync(),
+      );
+      await tester.tap(find.byTooltip('Tutup pratinjau'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Connect'));
+      await tester.pumpAndSettle();
+      expect(find.text('Menunggu'), findsOneWidget);
+      expect(s.sampleInteractions.local['connection_requests'], hasLength(1));
+
+      await tester.tap(find.text('Message'));
+      await tester.pumpAndSettle();
+      expect(find.text('Raka Pratama · Contoh'), findsOneWidget);
+      expect(find.textContaining('Ini percakapan contoh.'), findsOneWidget);
+      await tester.enterText(
+        find.byType(TextField),
+        'Bagaimana proyek dashboard ini?',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(s.sampleInteractions.local['messages'], hasLength(2));
+      expect(s.repo.local['messages'], isEmpty);
+      Navigator.of(tester.element(find.text('Raka Pratama · Contoh'))).pop();
+      await tester.pumpAndSettle();
+
       await tester.tap(find.text('Lihat CV'));
       await tester.pumpAndSettle();
       expect(find.byType(AttachmentViewer), findsOneWidget);
@@ -228,6 +274,25 @@ void main() {
         saved.content,
         File('assets/samples/raka-project.png').readAsBytesSync(),
       );
+      await tester.tap(find.byTooltip('Tutup foto'));
+      await tester.pumpAndSettle();
+      final briefLink = find.text('Lihat ringkasan proyek (PDF)');
+      await tester.ensureVisible(briefLink);
+      await tester.pumpAndSettle();
+      await tester.tap(briefLink);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Proyek_Dashboard_retensi_pengguna.pdf'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Unduh PDF'));
+      await tester.pumpAndSettle();
+      expect(
+        saved.content,
+        File('assets/samples/raka-project-brief.pdf').readAsBytesSync(),
+      );
+      await tester.tap(find.byTooltip('Tutup pratinjau'));
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       s.dispose();

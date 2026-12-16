@@ -88,6 +88,41 @@ void main() {
     },
   );
 
+  testWidgets('An unavailable alumni directory can open offline examples', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final repo = RetryDirectoryRepository();
+    final state = AppState(repo, catalog, initial: 'DIR-03');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMessageHandler('flutter/assets', (message) async {
+      final name = utf8.decode(
+        message!.buffer.asUint8List(
+          message.offsetInBytes,
+          message.lengthInBytes,
+        ),
+      );
+      if (name != 'assets/design/demo-data.json') return null;
+      return ByteData.sublistView(File(name).readAsBytesSync());
+    });
+    await tester.pumpWidget(FigmaApp(state: state));
+    await tester.pumpAndSettle();
+    expect(state.screen, 'DIR-12');
+    await tester.tap(find.text('Lihat data contoh'));
+    await tester.pumpAndSettle();
+    expect(state.screen, 'DIR-03');
+    expect(state.directoryResults(), hasLength(6));
+    await tester.tap(find.text('Data contoh · Coba muat data asli'));
+    await tester.pumpAndSettle();
+    expect(state.screen, 'DIR-12');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    state.dispose();
+  });
+
   testWidgets(
     'Directory retry preserves the selected directory type and clears the failure',
     (tester) async {

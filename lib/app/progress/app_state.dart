@@ -13,6 +13,7 @@ import 'data_binding.dart';
 
 class AppState extends ChangeNotifier {
   final KoneksiRepository repo;
+  final sampleInteractions = KoneksiRepository(local: {});
   final DesignCatalog catalog;
   String screen;
   final history = <String>[];
@@ -28,6 +29,7 @@ class AppState extends ChangeNotifier {
   final chosenSkills = <String>{};
   final filterSkills = <String>{};
   String directoryType = 'alumni';
+  bool directoryExamplesOnly = false;
   List<JsonRow> directorySource = [];
   Iterable<JsonRow> get membersOfType =>
       directorySource.where((r) => r['account_type'] == directoryType);
@@ -195,6 +197,10 @@ class AppState extends ChangeNotifier {
         (next == 'DIR-03' && directoryType != 'alumni')) {
       resetDirectory();
     }
+    if (next == 'DIR-01' ||
+        !(next.startsWith('DIR-') || next.startsWith('PRT-'))) {
+      directoryExamplesOnly = false;
+    }
     if (next == 'DIR-01') directoryType = 'mahasiswa';
     if (next == 'DIR-03') directoryType = 'alumni';
     if (next.startsWith('DIR-') && next != 'DIR-12') directoryFailure = null;
@@ -315,6 +321,14 @@ class AppState extends ChangeNotifier {
       final entries = await Future.wait(
         keys.map((k) async {
           try {
+            if (directoryExamplesOnly && screen.startsWith('DIR-')) {
+              return MapEntry(
+                k,
+                k == 'directory'
+                    ? await repo.withSampleAlumni([])
+                    : <JsonRow>[],
+              );
+            }
             if (k == 'directory') {
               final rows = await repo.load('directory');
               return MapEntry(
@@ -554,6 +568,8 @@ class AppState extends ChangeNotifier {
   }
 
   void clearSession() {
+    sampleInteractions.local.clear();
+    directoryExamplesOnly = false;
     searchRevision++;
     directorySource = [];
     data.clear();

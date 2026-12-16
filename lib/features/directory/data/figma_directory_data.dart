@@ -29,7 +29,7 @@ extension DirectoryProgressData on KoneksiRepository {
     }
   }
 
-  // Hanya untuk direktori kosong yang berhasil dimuat, sebelum filter apa pun.
+  // Siapkan contoh untuk daftar kosong atau saat pengguna memilih mode contoh.
   Future<List<JsonRow>> withSampleAlumni(List<JsonRow> members) async {
     if (members.any((r) => r['account_type'] == 'alumni')) return members;
     final source = jsonDecode(
@@ -180,6 +180,8 @@ extension DirectoryProgressData on KoneksiRepository {
       if (demo) {
         return (local['messages'] ?? [])
             .where((r) => r['conversation_id'] == key)
+            .toList()
+            .reversed
             .toList();
       }
       var id = key;

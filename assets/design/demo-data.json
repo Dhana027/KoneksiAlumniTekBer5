@@ -54,6 +54,13 @@
           "organization": "Nusa Digital",
           "description": "Menyatukan data kunjungan dan transaksi untuk melihat kapan pengguna berhenti kembali.",
           "start_date": "2022-06-01"
+        },
+        {
+          "position": "Data Analyst Intern",
+          "organization": "Nusa Digital",
+          "description": "Merapikan data survei dan menulis kueri SQL untuk laporan mingguan.",
+          "start_date": "2021-07-01",
+          "end_date": "2021-12-31"
         }
       ],
       "show_cv": true,
@@ -76,8 +83,11 @@
         "started_on": "2022-06-01",
         "finished_on": "2022-09-01",
         "is_published": true,
-        "_cover": "assets/samples/raka-project.png"
-      }
+        "_cover": "assets/samples/raka-project.png",
+        "_brief": "assets/samples/raka-project-brief"
+      },
+      "_biography": "assets/samples/raka-biography",
+      "_sample_greeting": "Halo! Saya Raka. Ini percakapan contoh. Kamu bisa mencoba bertanya tentang proyek Dashboard retensi pengguna."
     },
     {
       "id": "00000000-0000-4000-8000-000000000011",
@@ -112,6 +122,13 @@
           "organization": "Arunika Studio",
           "description": "Menguji prototipe pemesanan jadwal dan merapikan alur konfirmasi bagi pasien baru.",
           "start_date": "2022-06-01"
+        },
+        {
+          "position": "Product Design Intern",
+          "organization": "Arunika Studio",
+          "description": "Membuat prototipe alur pendaftaran dan menguji navigasi bersama pengguna.",
+          "start_date": "2021-07-01",
+          "end_date": "2021-12-31"
         }
       ],
       "show_cv": true,
@@ -134,8 +151,11 @@
         "started_on": "2022-06-01",
         "finished_on": "2022-09-01",
         "is_published": true,
-        "_cover": "assets/samples/nadia-project.png"
-      }
+        "_cover": "assets/samples/nadia-project.png",
+        "_brief": "assets/samples/nadia-project-brief"
+      },
+      "_biography": "assets/samples/nadia-biography",
+      "_sample_greeting": "Halo! Saya Nadia. Ini percakapan contoh. Kamu bisa mencoba bertanya tentang proyek Reservasi klinik kampus."
     },
     {
       "id": "00000000-0000-4000-8000-000000000012",
@@ -170,6 +190,13 @@
           "organization": "Nusa Digital",
           "description": "Membangun pencarian halte dan penyimpanan rute favorit yang dapat dibuka kembali secara luring.",
           "start_date": "2024-06-01"
+        },
+        {
+          "position": "Flutter Developer Intern",
+          "organization": "Nusa Digital",
+          "description": "Membuat tampilan jadwal dan menyimpan pengaturan aplikasi secara lokal.",
+          "start_date": "2023-07-01",
+          "end_date": "2023-12-31"
         }
       ],
       "show_cv": true,
@@ -192,8 +219,11 @@
         "started_on": "2024-06-01",
         "finished_on": "2024-09-01",
         "is_published": true,
-        "_cover": "assets/samples/arga-project.png"
-      }
+        "_cover": "assets/samples/arga-project.png",
+        "_brief": "assets/samples/arga-project-brief"
+      },
+      "_biography": "assets/samples/arga-biography",
+      "_sample_greeting": "Halo! Saya Arga. Ini percakapan contoh. Kamu bisa mencoba bertanya tentang proyek Penunjuk rute kampus."
     },
     {
       "id": "contoh-4",
@@ -226,6 +256,13 @@
           "organization": "Ruang Karya",
           "description": "Mengelompokkan usulan pelanggan dan menyepakati urutan rilis bersama tim desain serta teknik.",
           "start_date": "2023-06-01"
+        },
+        {
+          "position": "Product Operations Intern",
+          "organization": "Ruang Karya",
+          "description": "Merangkum masukan pengguna dan membantu menata daftar prioritas tim.",
+          "start_date": "2022-07-01",
+          "end_date": "2022-12-31"
         }
       ],
       "show_cv": true,
@@ -248,8 +285,11 @@
         "started_on": "2023-06-01",
         "finished_on": "2023-09-01",
         "is_published": true,
-        "_cover": "assets/samples/laras-project.png"
-      }
+        "_cover": "assets/samples/laras-project.png",
+        "_brief": "assets/samples/laras-project-brief"
+      },
+      "_biography": "assets/samples/laras-biography",
+      "_sample_greeting": "Halo! Saya Laras. Ini percakapan contoh. Kamu bisa mencoba bertanya tentang proyek Peta prioritas fitur."
     },
     {
       "id": "contoh-5",
@@ -282,6 +322,13 @@
           "organization": "Saku Bisnis",
           "description": "Menyusun laporan penjualan harian dengan perbandingan produk, periode, dan lokasi toko.",
           "start_date": "2025-06-01"
+        },
+        {
+          "position": "Reporting Intern",
+          "organization": "Saku Bisnis",
+          "description": "Memeriksa rekap transaksi dan membuat visual sederhana untuk laporan penjualan.",
+          "start_date": "2024-07-01",
+          "end_date": "2024-12-31"
         }
       ],
       "show_cv": true,
@@ -304,8 +351,11 @@
         "started_on": "2025-06-01",
         "finished_on": "2025-09-01",
         "is_published": true,
-        "_cover": "assets/samples/bima-project.png"
-      }
+        "_cover": "assets/samples/bima-project.png",
+        "_brief": "assets/samples/bima-project-brief"
+      },
+      "_biography": "assets/samples/bima-biography",
+      "_sample_greeting": "Halo! Saya Bima. Ini percakapan contoh. Kamu bisa mencoba bertanya tentang proyek Analisis penjualan ritel."
     },
     {
       "id": "contoh-6",
@@ -338,6 +388,13 @@
           "organization": "Arunika Studio",
           "description": "Menjalankan wawancara dan uji pemahaman untuk memperbaiki instruksi pada alur pendaftaran.",
           "start_date": "2026-06-01"
+        },
+        {
+          "position": "UX Research Intern",
+          "organization": "Arunika Studio",
+          "description": "Menyiapkan panduan wawancara dan mendokumentasikan temuan uji kegunaan.",
+          "start_date": "2025-07-01",
+          "end_date": "2025-12-31"
         }
       ],
       "show_cv": true,
@@ -360,8 +417,11 @@
         "started_on": "2026-06-01",
         "finished_on": "2026-09-01",
         "is_published": true,
-        "_cover": "assets/samples/dini-project.png"
-      }
+        "_cover": "assets/samples/dini-project.png",
+        "_brief": "assets/samples/dini-project-brief"
+      },
+      "_biography": "assets/samples/dini-biography",
+      "_sample_greeting": "Halo! Saya Dini. Ini percakapan contoh. Kamu bisa mencoba bertanya tentang proyek Riset pengalaman orientasi."
     },
     {
       "id": "00000000-0000-4000-8000-000000000013",

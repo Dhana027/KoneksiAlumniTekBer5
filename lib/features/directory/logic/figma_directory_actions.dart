@@ -3,6 +3,14 @@ part of '../../../app/progress/app_view.dart';
 mixin DirectoryActions on FigmaActionHost {
   @override
   Future<bool> directoryAction(DesignNode n, String label) async {
+    final action = n.values['action'];
+    if (action == 'directory-open-examples' ||
+        action == 'directory-reload-live') {
+      s.directoryExamplesOnly = action == 'directory-open-examples';
+      s.resetDirectory();
+      await s.go('DIR-03', replace: true);
+      return true;
+    }
     if (s.screen == 'DIR-04' && n.name == 'div.between' && label.isNotEmpty) {
       s.field('keyword', n.values['historyKeyword'] ?? label);
       await s.submitSearch();
@@ -150,16 +158,34 @@ mixin DirectoryActions on FigmaActionHost {
       return;
     }
     try {
-      final conversation = await s.repo.conversation(id);
+      final greeting = s.screen == 'DIR-10'
+          ? (person?['_sample_greeting'] as String?)
+          : null;
+      final chatRepo = greeting == null ? s.repo : s.sampleInteractions;
+      final conversation = greeting == null
+          ? await chatRepo.conversation(id)
+          : 'sample:$id';
+      if (greeting != null) {
+        chatRepo.local.putIfAbsent('messages', () => []);
+        final messages = chatRepo.local['messages']!;
+        if (!messages.any((row) => row['conversation_id'] == conversation)) {
+          await chatRepo.insert('messages', {
+            'conversation_id': conversation,
+            'sender_id': id,
+            'body': greeting,
+          });
+        }
+      }
       if (!mounted) return;
+      final name = str(person?['full_name'], 'Pesan alumni');
       await showModalBottomSheet(
         context: ui,
         isScrollControlled: true,
         showDragHandle: true,
         builder: (context) => ChatPanel(
-          repo: s.repo,
+          repo: chatRepo,
           conversation: conversation,
-          title: str(person?['full_name'], 'Pesan alumni'),
+          title: greeting == null ? name : '$name · Contoh',
         ),
       );
     } catch (e) {

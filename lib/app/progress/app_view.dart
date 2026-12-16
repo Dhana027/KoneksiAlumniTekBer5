@@ -305,9 +305,12 @@ class _FigmaAppState extends FigmaActionHost
       final person = s.screen == 'ACC-02' ? s.me : s.selected['person'];
       if (person == null) return;
       await run(() async {
-        final png = await profilePng(person);
         final name = str(person['full_name'], 'KonekSI').replaceAll(' ', '_');
-        await showAttachment(Attachment('Biografi_$name.png', png));
+        final sample = person['_biography'] as String?;
+        final file = sample == null
+            ? Attachment('Biografi_$name.png', await profilePng(person))
+            : await samplePdf(sample, 'Biografi_$name.pdf');
+        await showAttachment(file);
       });
       return;
     }
@@ -322,6 +325,16 @@ class _FigmaAppState extends FigmaActionHost
             n.values['fileName'],
           ),
         );
+      });
+      return;
+    }
+    if (n.values['action'] == 'sample-project-brief') {
+      final project = s.selected['portfolio'];
+      final base = project?['_brief'] as String?;
+      if (base == null) return;
+      await run(() async {
+        final name = str(project?['title']).replaceAll(' ', '_');
+        await showAttachment(await samplePdf(base, 'Proyek_$name.pdf'));
       });
       return;
     }
@@ -644,6 +657,7 @@ class _FigmaAppState extends FigmaActionHost
     }
     if (s.screen.startsWith('DIR-') &&
         s.selected['person']?['_sample'] != null &&
+        s.selected['person']?['_biography'] == null &&
         const ['Connect', 'Message', 'Kirim Pesan'].contains(label) &&
         !s.repo.demo) {
       toast('Profil contoh tidak menerima pesan atau koneksi.');
@@ -653,11 +667,15 @@ class _FigmaAppState extends FigmaActionHost
       await run(() async {
         final person = s.selected['person'];
         if (person == null) throw StateError('Pilih profil terlebih dahulu.');
-        final r = await s.repo.connect(person['id']);
+        final sample = s.screen == 'DIR-10' && person['_biography'] != null;
+        final connectionRepo = sample ? s.sampleInteractions : s.repo;
+        final r = await connectionRepo.connect(person['id']);
         person['connection_status'] = r['status'];
         s.update();
         toast(
-          r['status'] == 'accepted'
+          sample
+              ? 'Permintaan koneksi contoh dicatat.'
+              : r['status'] == 'accepted'
               ? 'Sudah terhubung'
               : 'Permintaan koneksi dikirim.',
         );
@@ -908,10 +926,15 @@ class _FigmaAppState extends FigmaActionHost
       'activity': 'IKS-02',
       'notification': 'HOME-03',
     }[kind];
+    final selectedPerson = s.selected['person'];
+    if (kind == 'person' && selectedPerson?['_biography'] != null) {
+      selectedPerson!['connection_status'] = (await s.sampleInteractions
+          .connectionState(selectedPerson['id']))?['status'];
+    }
     if (kind == 'person' &&
         !s.repo.demo &&
-        s.selected['person'] != null &&
-        s.selected['person']?['_sample'] == null) {
+        selectedPerson != null &&
+        selectedPerson['_sample'] == null) {
       final person = s.selected['person']!;
       person['connection_status'] = (await s.repo.connectionState(
         person['id'],
