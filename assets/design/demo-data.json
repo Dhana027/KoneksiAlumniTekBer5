@@ -723,7 +723,10 @@
       "status": "published",
       "activity_photos": [],
       "activity_links": [],
-      "_cover": "assets/samples/ikasi-0.png"
+      "_cover": "assets/samples/ikasi-0.png",
+      "_images": [
+        "assets/images/demo/si_expert_talk.png"
+      ]
     },
     {
       "id": "00000000-0000-4000-8000-000000000071",
@@ -735,7 +738,10 @@
       "status": "published",
       "activity_photos": [],
       "activity_links": [],
-      "_cover": "assets/samples/ikasi-1.png"
+      "_cover": "assets/samples/ikasi-1.png",
+      "_images": [
+        "assets/images/demo/uiux_workshop.png"
+      ]
     },
     {
       "id": "00000000-0000-4000-8000-000000000072",
@@ -747,7 +753,10 @@
       "status": "published",
       "activity_photos": [],
       "activity_links": [],
-      "_cover": "assets/samples/ikasi-2.png"
+      "_cover": "assets/samples/ikasi-2.png",
+      "_images": [
+        "assets/images/demo/si_career_day.png"
+      ]
     }
   ],
   "portfolios": [

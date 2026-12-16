@@ -116,9 +116,7 @@ DesignNode reflowJobDetail(DesignNode root, JsonRow j) {
     '2481:11916': descriptionHeight,
     '2481:11903': 30.01 + descriptionHeight,
   };
-  final cardHeights = <String, double>{
-    '2481:11902': 64.01 + descriptionHeight,
-  };
+  final cardHeights = <String, double>{'2481:11902': 64.01 + descriptionHeight};
   final hidden = <String>{};
   final listItems = <String, List<String>>{};
   final rowHeights = <String, List<double>>{};
@@ -131,7 +129,8 @@ DesignNode reflowJobDetail(DesignNode root, JsonRow j) {
       for (final item in l.items)
         wrapLines(item, itemWidth, charWidth) * itemLine,
     ];
-    final ulHeight = rows.fold<double>(0, (a, b) => a + b) + 4 * (rows.length - 1);
+    final ulHeight =
+        rows.fold<double>(0, (a, b) => a + b) + 4 * (rows.length - 1);
     listItems[l.ul] = l.items;
     rowHeights[l.ul] = rows;
     heights[l.ul] = ulHeight;
@@ -151,10 +150,7 @@ DesignNode reflowJobDetail(DesignNode root, JsonRow j) {
         kept.add(card.copy(values: {'y': card.y + shift, 'h': newHeight}));
         shift += newHeight - card.height;
       }
-      return node.copy(
-        values: {'h': node.height + shift},
-        children: kept,
-      );
+      return node.copy(values: {'h': node.height + shift}, children: kept);
     }
     final items = listItems[node.baseId];
     if (items != null && node.children.length > 1) {
@@ -191,6 +187,7 @@ DesignNode reflowJobDetail(DesignNode root, JsonRow j) {
     return h == null ? node : node.copy(values: {'h': h});
   });
 }
+
 String date(dynamic value, {bool time = false}) {
   final d = DateTime.tryParse(value?.toString() ?? '');
   return d == null
@@ -494,6 +491,30 @@ DesignNode bindScreen(AppState s, DesignNode root) {
             .toList();
       }
     }
+    if (binding.key == 'activities') {
+      final tr = s.activityTimeRange;
+      if (tr != 'Semua') {
+        rows = rows.where((r) {
+          final raw = r['starts_at']?.toString();
+          final dt = raw == null ? null : DateTime.tryParse(raw)?.toLocal();
+          final h = dt?.hour;
+          if (h == null) return false;
+          return switch (tr) {
+            'Pagi (06:00-10:59)' => h >= 6 && h <= 10,
+            'Siang (11:00-14:59)' => h >= 11 && h <= 14,
+            'Sore (15:00-17:59)' => h >= 15 && h <= 17,
+            'Malam (18:00-21:59)' => h >= 18 && h <= 21,
+            _ => true,
+          };
+        }).toList();
+      }
+      final loc = s.activityLocation;
+      if (loc != 'Semua' && loc.isNotEmpty) {
+        rows = rows
+            .where((r) => (r['location'] ?? '').toString() == loc)
+            .toList();
+      }
+    }
     if (binding.key == 'notifications' && s.category == 'Belum dibaca') {
       rows = rows.where((r) => r['read_at'] == null).toList();
     }
@@ -537,7 +558,10 @@ DesignNode bindScreen(AppState s, DesignNode root) {
                   patch['w'] = tags.locationWidth - 16;
                 }
                 if (n.baseId == '2481:11729') {
-                  patch.addAll({'x': tags.locationWidth + 8, 'w': tags.typeWidth});
+                  patch.addAll({
+                    'x': tags.locationWidth + 8,
+                    'w': tags.typeWidth,
+                  });
                 }
                 if (n.baseId == '2481:11730') patch['w'] = tags.typeWidth - 16;
               }
@@ -1033,7 +1057,9 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     // data asli (lokasi, tipe, nama referrer) tidak terpotong.
     double chipWidth(String text) => (text.length * 7.7 + 24).ceilToDouble();
     final firstChip = chipWidth(str(j['workplace']));
-    final secondChip = chipWidth(str(j['employment_type']).replaceAll('_', ' '));
+    final secondChip = chipWidth(
+      str(j['employment_type']).replaceAll('_', ' '),
+    );
     root = root.map((n) {
       switch (n.baseId) {
         case '2481:11861':
@@ -1075,9 +1101,8 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     final reviewed = ['in_review', 'approved', 'rejected'].contains(refStatus);
     final referred = refStatus == 'approved';
     const doneGrey = 4292994020;
-    DesignNode pending(DesignNode n) => n.copy(
-      values: {'bg': 4294967295, 'border': doneGrey},
-    );
+    DesignNode pending(DesignNode n) =>
+        n.copy(values: {'bg': 4294967295, 'border': doneGrey});
     DesignNode greyLine(DesignNode n) => n.copy(values: {'bg': doneGrey});
     root = root.map((n) {
       switch (n.baseId) {

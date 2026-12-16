@@ -65,6 +65,8 @@ class AppState extends ChangeNotifier {
   String? error;
   bool busy = false, terms = false, recovery = false;
   String category = 'Semua';
+  String activityTimeRange = 'Semua';
+  String activityLocation = 'Semua';
   int page = 1;
   bool notificationHasMore = true;
   final draftUploads = <String, List<JsonRow>>{};
@@ -466,8 +468,15 @@ class AppState extends ChangeNotifier {
         images.add(row['_cover']);
       }
       row[child] = files;
-      row['_images'] = images;
-      row['_image'] = images.firstOrNull;
+      final existing = (row['_images'] as List? ?? [])
+          .map((e) => e.toString())
+          .where((e) => e.isNotEmpty)
+          .toList();
+      final resolved = images.where((e) => e.isNotEmpty).toList();
+      row['_images'] = resolved.isNotEmpty ? resolved : existing;
+      row['_image'] = (row['_images'] as List).isNotEmpty
+          ? (row['_images'] as List).first
+          : null;
     }
     return rows;
   }
@@ -559,6 +568,8 @@ class AppState extends ChangeNotifier {
     dirty.clear();
     draftUploads.clear();
     filterCategories.clear();
+    activityTimeRange = 'Semua';
+    activityLocation = 'Semua';
     terms = false;
     recovery = false;
     role = 'mahasiswa';
