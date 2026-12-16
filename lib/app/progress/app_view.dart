@@ -444,6 +444,16 @@ class _FigmaAppState extends FigmaActionHost
       await s.back();
       return;
     }
+
+    // Di prototype Figma, tombol kembali ACC-10 mengarah ke ACC-09.
+    // Jangan memakai s.back() untuk kasus ini karena AppState dapat
+    // mengarahkan seluruh detail akun kembali ke ACC-01.
+    if (s.screen == 'ACC-10' &&
+        path.any((x) => x.name == 'div.back') &&
+        (n.name == 'div.back' || n.name == 'div.iconbtn')) {
+      await s.go('ACC-09', root: true);
+      return;
+    }
     if (path.any((x) => x.name == 'div.back') &&
         (n.name == 'div.back' || n.name == 'div.iconbtn')) {
       if (['PRT-03', 'PRT-04'].contains(s.screen)) clearPortfolioDraft();
@@ -533,6 +543,8 @@ class _FigmaAppState extends FigmaActionHost
       'CV & dokumen': (s.data['cv_documents'] ?? []).isEmpty
           ? 'ACC-06'
           : 'ACC-07',
+      'Privasi & notifikasi': 'ACC-09',
+      // Alias untuk tetap mendukung label lama yang mungkin masih ada di cache.
       'Privasi akun': 'ACC-09',
       'Preferensi notifikasi': 'ACC-10',
       'Notifikasi': 'ACC-10',

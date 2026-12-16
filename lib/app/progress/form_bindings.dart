@@ -87,15 +87,17 @@ const formFields = <String, List<String>>{
     'link',
   ],
 };
+
 const settingFields = <String, List<String>>{
   'ACC-09': ['show_in_directory', 'show_cv', 'allow_community_messages'],
   'ACC-10': [
     'notify_connections',
     'notify_mentoring',
     'notify_career',
-    'notify_activities',
+    'notify_email',
   ],
 };
+
 const statuses = {
   'pending': 'Menunggu',
   'accepted': 'Diterima',

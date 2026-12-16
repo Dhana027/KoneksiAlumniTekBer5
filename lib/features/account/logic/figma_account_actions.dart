@@ -15,12 +15,20 @@ mixin AccountActions on FigmaActionHost {
         return;
       }
       if (['ACC-09', 'ACC-10'].contains(s.screen)) {
+        final settingsScreen = s.screen;
         await s.repo.save('profile_settings', {
           'user_id': s.repo.uid,
-          ...{for (final k in settingFields[s.screen]!) k: s.setting(k)},
+          ...{for (final k in settingFields[settingsScreen]!) k: s.setting(k)},
         }, conflict: 'user_id');
         await s.refresh('profile_settings');
         toast('Pengaturan tersimpan.');
+
+        // Samakan tujuan tombol Simpan dengan prototype Figma:
+        // ACC-09 kembali ke ACC-01, sedangkan ACC-10 kembali ke ACC-09.
+        await s.go(
+          settingsScreen == 'ACC-09' ? 'ACC-01' : 'ACC-09',
+          root: true,
+        );
         return;
       }
       final row = <String, dynamic>{'id': s.repo.uid};

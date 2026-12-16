@@ -386,23 +386,20 @@ class NodeWidget extends StatelessWidget {
     }
     if (fields.containsKey(n.baseId)) return _input(context, fields[n.baseId]!);
     if (toggles.containsKey(n.baseId)) {
+      final settingKey = toggles[n.baseId]!;
       return Semantics(
-        label: toggles[n.baseId],
-        toggled: state.setting(toggles[n.baseId]!),
+        label: settingKey,
+        toggled: state.setting(settingKey),
         child: GestureDetector(
-          onTap: () {
-            final key = toggles[n.baseId]!;
-            state.settings[key] = !state.setting(key);
-            state.update();
-          },
+          onTap: () => _toggleSetting(settingKey),
           child: Container(
             decoration: BoxDecoration(
-              color: state.setting(toggles[n.baseId]!)
+              color: state.setting(settingKey)
                   ? const Color(0xff006481)
                   : const Color(0xffbec8cf),
               borderRadius: BorderRadius.circular(20),
             ),
-            alignment: state.setting(toggles[n.baseId]!)
+            alignment: state.setting(settingKey)
                 ? Alignment.centerRight
                 : Alignment.centerLeft,
             padding: const EdgeInsets.all(3),
@@ -674,7 +671,33 @@ class NodeWidget extends StatelessWidget {
         ),
       );
     }
+
+    // Label dan area baris pengaturan juga bisa ditekan, bukan hanya switch.
+    // Pengait dibatasi pada ACC-09/ACC-10 agar interaksi layar lain tetap sama.
+    final settingsRowKey =
+        ['ACC-09', 'ACC-10'].contains(state.screen) && n.name == 'div.between'
+        ? n.children
+              .map((child) => toggles[child.baseId])
+              .whereType<String>()
+              .firstOrNull
+        : null;
+    if (settingsRowKey != null) {
+      result = MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _toggleSetting(settingsRowKey),
+          child: result,
+        ),
+      );
+    }
+
     return result;
+  }
+
+  void _toggleSetting(String key) {
+    state.settings[key] = !state.setting(key);
+    state.update();
   }
 
   Widget _initials(DesignNode n) => ColoredBox(
