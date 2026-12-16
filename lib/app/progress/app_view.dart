@@ -967,12 +967,7 @@ class _FigmaAppState extends FigmaActionHost
                       'workshop': 'Workshop',
                       'career': 'Career',
                     }
-                  : {
-                      'UI/UX': 'UI/UX',
-                      'Web Dev': 'Web Dev',
-                      'Data': 'Data',
-                      'Lainnya': 'Lainnya',
-                    })
+                  : {for (final o in portfolioPickerOptions) o: o})
               .entries
               .toList();
     } else if (key == 'slot_id') {
@@ -1042,6 +1037,11 @@ class _FigmaAppState extends FigmaActionHost
     }
     if (choice != null) {
       s.field(key, choice);
+      if (key == 'category' &&
+          s.screen.startsWith('PRT-') &&
+          choice != 'Lainnya') {
+        s.field('category_other', '');
+      }
       s.update();
     }
   }

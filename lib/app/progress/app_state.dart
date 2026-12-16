@@ -251,6 +251,12 @@ class AppState extends ChangeNotifier {
               ? (selected['portfolio']![key] as List).join(', ')
               : selected['portfolio']?[key]?.toString() ?? '',
       };
+      final form = forms[screen]!;
+      final current = form['category'] ?? '';
+      if (current.isNotEmpty && !portfolioPickerOptions.contains(current)) {
+        form['category'] = 'Lainnya';
+        form['category_other'] = current;
+      }
     }
     if (['DIR-07', 'DIR-08'].contains(screen)) {
       forms[screen] = {...filters};

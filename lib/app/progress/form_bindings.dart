@@ -47,6 +47,7 @@ const formFields = <String, List<String>>{
     'team',
     'tools',
     'technologies',
+    'category_other',
   ],
   'PRT-04': [
     'title',
@@ -59,6 +60,7 @@ const formFields = <String, List<String>>{
     'team',
     'tools',
     'technologies',
+    'category_other',
   ],
   'MEN-01': ['keyword'],
   'MEN-02': ['goals', 'topic', 'preparation', 'slot_id', 'availability_notes'],

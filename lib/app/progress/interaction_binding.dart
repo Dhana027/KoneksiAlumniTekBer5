@@ -98,6 +98,52 @@ DesignNode appendFields(
   );
 }
 
+DesignNode withCategoryOther(AppState s, DesignNode root) {
+  final keys = formFields[s.screen] ?? <String>[];
+  final inputs = root.walk
+      .where((n) => ['div.input', 'div.textarea'].contains(n.name))
+      .toList();
+  final keyed = <String, String>{
+    for (var i = 0; i < math.min(inputs.length, keys.length); i++)
+      inputs[i].baseId: inputs[i].values['field'] as String? ?? keys[i],
+  };
+  root = root.map(
+    (n) => keyed.containsKey(n.baseId) && n.values['field'] == null
+        ? n.copy(values: {'field': keyed[n.baseId]})
+        : n,
+  );
+  if (s.value('category') != 'Lainnya') return root;
+  final dropdown = root.walk
+      .where((n) => n.values['field'] == 'category')
+      .firstOrNull;
+  if (dropdown == null) return root;
+  final field = root.walk
+      .where((n) => n.children.any((c) => c.baseId == dropdown.baseId))
+      .firstOrNull;
+  if (field == null) return root;
+  final label = dropdown.children
+      .where((c) => c.text != null || c.children.any((g) => g.text != null))
+      .firstOrNull;
+  if (label == null) return root;
+  const gap = 8.0;
+  final other = dropdown.copy(
+    values: {
+      'id': 'category-other',
+      'field': 'category_other',
+      'y': dropdown.y + dropdown.height + gap,
+    },
+    children: [withText(label, 'Masukkan pilihan...')],
+  );
+  return replaceSized(
+    root,
+    field.baseId,
+    field.copy(
+      values: {'h': field.height + gap + dropdown.height},
+      children: [...field.children, other],
+    ),
+  );
+}
+
 DesignNode dynamicChips(
   DesignNode node,
   List<String> labels, {
@@ -329,6 +375,7 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
     });
   }
   if (['PRT-03', 'PRT-04'].contains(s.screen)) {
+    root = withCategoryOther(s, root);
     root = appendFields(
       root,
       {
@@ -627,6 +674,14 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
 }
 
   if (portfolio != null && s.screen == 'PRT-02') {
+    root = fitCategoryChip(
+      root,
+      str(portfolio['category'], 'Lainnya'),
+      chipId: '2481:10377',
+      textId: '2481:10378',
+      capId: '2481:10379',
+      maxChip: 255,
+    );
     final hero = root.find('2481:10368');
     if (hero != null) {
       root = replaceSized(
@@ -704,6 +759,14 @@ DesignNode bindFunctionality(AppState s, DesignNode root) {
               },
             )
           : n,
+    );
+    root = fitCategoryChip(
+      root,
+      str(portfolio['category'], 'Lainnya'),
+      chipId: '2481:10754',
+      textId: '2481:10755',
+      capId: '2481:10756',
+      maxChip: 255,
     );
     // Lebarkan kolom nilai agar teks seperti "Dipublikasikan" tidak terpotong.
     root = root.map((n) {

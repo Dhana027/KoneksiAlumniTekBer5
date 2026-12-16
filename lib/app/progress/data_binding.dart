@@ -239,6 +239,8 @@ String joined(dynamic v, [String fallback = '—']) {
   return items.isEmpty ? fallback : items.join(', ');
 }
 
+const portfolioPickerOptions = ['UI/UX', 'Web Dev', 'Data', 'Lainnya'];
+
 const portfolioCategories = [
   'UI/UX',
   'Web Dev',
@@ -570,6 +572,26 @@ DesignNode bindScreen(AppState s, DesignNode root) {
                   n.baseId == '2481:10226' &&
                   r['_image'] != null;
               if (cover) patch['remoteImage'] = r['_image'];
+              if (b.key == 'portfolios') {
+                patch.addAll(
+                  categoryChipPatch(
+                    n.baseId,
+                    str(r['category'], 'Lainnya'),
+                    n,
+                    chipId: '2481:10237',
+                    textId: '2481:10238',
+                    capId: '2481:10239',
+                    maxChip: 295,
+                  ),
+                );
+                if (n.baseId == '2481:10238') {
+                  patch['text'] = clipCategory(
+                    str(r['category'], 'Lainnya'),
+                    295,
+                    16,
+                  );
+                }
+              }
               return n.copy(values: patch, children: cover ? [] : null);
             })
             .copy(values: {'y': y, 'x': old.first.x});
@@ -1125,4 +1147,57 @@ DesignNode bindScreen(AppState s, DesignNode root) {
     return n;
   });
   return bindDocumentsAndDirectory(s, bindFunctionality(s, root));
+}
+
+double categoryTextWidth(String text) => text.length * 6.8;
+
+String clipCategory(String text, double maxChip, double extra) {
+  final maxChars = ((maxChip - extra) / 6.8).floor();
+  return text.length <= maxChars
+      ? text
+      : '${text.substring(0, math.max(1, maxChars - 1))}…';
+}
+
+Map<String, dynamic> categoryChipPatch(
+  String baseId,
+  String category,
+  DesignNode node, {
+  required String chipId,
+  required String textId,
+  required String capId,
+  required double maxChip,
+}) {
+  if (![chipId, textId, capId].contains(baseId)) return const {};
+  final text = clipCategory(category, maxChip, 16);
+  final textWidth = math.max(34.0, categoryTextWidth(text));
+  final chipWidth = textWidth + 16;
+  if (baseId == chipId) return {'w': math.max(node.width, chipWidth)};
+  if (baseId == textId) return {'w': math.max(node.width, textWidth)};
+  return {'x': math.max(node.x, chipWidth + 8)};
+}
+
+DesignNode fitCategoryChip(
+  DesignNode root,
+  String category, {
+  required String chipId,
+  required String textId,
+  required String capId,
+  required double maxChip,
+}) {
+  final chip = root.find(chipId);
+  final text = root.find(textId);
+  final cap = root.find(capId);
+  if (chip == null || text == null || cap == null) return root;
+  final extra = chip.width - text.width;
+  final shown = clipCategory(category, maxChip, extra);
+  final textWidth = math.max(text.width, categoryTextWidth(shown));
+  final chipWidth = textWidth + extra;
+  return root.map((n) {
+    if (n.baseId == chipId) return n.copy(values: {'w': chipWidth});
+    if (n.baseId == textId) {
+      return n.copy(values: {'w': textWidth, 'text': shown});
+    }
+    if (n.baseId == capId) return n.copy(values: {'x': chipWidth + 8});
+    return n;
+  });
 }

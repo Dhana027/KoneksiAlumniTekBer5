@@ -19,6 +19,14 @@ mixin PortfolioActions on FigmaActionHost {
       if (team != null && team.length > 120) {
         throw StateError('Nama tim maksimal 120 karakter.');
       }
+      final chosenCategory = emptyNull(s.value('category'))?.trim() ?? 'Lainnya';
+      final customCategory = s.value('category_other').trim();
+      final category = chosenCategory == 'Lainnya' && customCategory.isNotEmpty
+          ? customCategory
+          : chosenCategory;
+      if (category.length > 40) {
+        throw StateError('Kategori maksimal 40 karakter.');
+      }
       final tools = _limitedList('Tools', s.value('tools'));
       final skills = _limitedList('Keahlian', s.value('technologies'));
       final changes = <String, dynamic>{
@@ -31,9 +39,7 @@ mixin PortfolioActions on FigmaActionHost {
             : normalizeUrl(s.value('project_url')),
         'started_on': emptyNull(s.value('started_on')),
         'finished_on': emptyNull(s.value('finished_on')),
-        'category': s.value('category').isEmpty
-            ? 'Lainnya'
-            : s.value('category'),
+        'category': category,
         'team': team,
         'tools': tools,
         'technologies': skills,
