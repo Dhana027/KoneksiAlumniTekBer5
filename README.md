@@ -225,13 +225,14 @@ Folder fitur pada `lib/features/` meliputi `account`, `authentication`, `directo
 
 **Kelompok 5 - Teknologi Berkembang B**
 
-- Pradhana Tafindya Putra
-- Ary Ratna Aida Safa
-- Muhammad Sandhika Setiawan
-- Tazkia Oktaviana Mardhotillah
-- Ruminureast Channing
-- Dziky Fajryan Noersyafitrah
-- Yossi Kurniawan
+- Pradhana Tafindya Putra - 5026241027 - Dhana027
+- Ary Ratna Aida Safa - 5026241029 - Aida41104
+- Muhammad Sandhika Setiawan - 5026241043 - Shandika-005
+- Tazkia Oktaviana Mardhotillah - 5026241078 - tazkiavn
+- Ruminureast Channing - 5026241125 - aromiio
+- Dziky Fajryan Noersyafitrah - 5026241151 - Dziky05
+- Yossi Kurniawan - 5026241202 - YossiKrn
+
 
 ---
 
